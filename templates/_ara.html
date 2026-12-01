@@ -1,0 +1,9 @@
+{% macro arama(kimlik, cls="", yer="Ürün ara, örneğin Roborock") %}
+<form class="ara {{ cls }}" role="search" data-ara onsubmit="return false">
+  <label class="sr" for="{{ kimlik }}">Ürün ara</label>
+  <svg class="ikon ara-ikon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+  <input id="{{ kimlik }}" type="search" placeholder="{{ yer }}" autocomplete="off" spellcheck="false"
+         role="combobox" aria-expanded="false" aria-controls="{{ kimlik }}-sonuc" aria-autocomplete="list">
+  <ul class="ara-sonuc" id="{{ kimlik }}-sonuc" role="listbox" aria-label="Arama sonuçları" hidden></ul>
+</form>
+{% endmacro %}

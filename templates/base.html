@@ -1,3 +1,4 @@
+{% from "_ara.html" import arama %}
 <!doctype html>
 <html lang="tr" data-root="{{ root }}" data-explicit="{{ '1' if explicit else '0' }}">
 <head>
@@ -41,17 +42,10 @@
       <svg class="ikon logo-ikon" aria-hidden="true"><use href="#ic-etiket"/></svg>
       <span>ucuz<b>ucuz</b></span>
     </a>
-    <form class="ara" role="search" data-ara onsubmit="return false">
-      <label class="sr" for="ara-q">Model veya marka ara</label>
-      <svg class="ikon ara-ikon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
-      <input id="ara-q" type="search" placeholder="Model veya marka ara" autocomplete="off" spellcheck="false"
-             role="combobox" aria-expanded="false" aria-controls="ara-sonuc" aria-autocomplete="list">
-      <ul class="ara-sonuc" id="ara-sonuc" role="listbox" aria-label="Arama sonuçları" hidden></ul>
-    </form>
+    {% if body_page != 'home' %}{{ arama("ara-q") }}{% endif %}
     <nav class="menu" aria-label="Ana menü">
-      <a href="{{ link('takip/') }}"{% if body_page == 'takip' %} aria-current="page"{% endif %}>Takip listem<span class="rozet-sayi" data-takip-sayi hidden></span></a>
+      <a href="{{ link('takip/') }}"{% if body_page == 'takip' %} aria-current="page"{% endif %}>Takip<span class="rozet-sayi" data-takip-sayi hidden></span></a>
       <a href="{{ link('karsilastir/') }}"{% if body_page == 'karsilastir' %} aria-current="page"{% endif %}>Karşılaştır</a>
-      <a class="menu-uzun" href="{{ link('nasil-calisiyoruz/') }}"{% if body_page == 'about' %} aria-current="page"{% endif %}>Nasıl çalışıyoruz</a>
     </nav>
   </div>
   <nav class="kat-serit" aria-label="Kategoriler">
@@ -69,8 +63,8 @@
 </main>
 <footer class="alt">
   <div class="wrap alt-ic">
-    <p><strong>{{ cfg.site_name }}</strong> {{ year }}. Fiyatlar satıcıların sayfalarından alınır ve her teklifin yanında kontrol tarihi yazar.</p>
-    <p><a href="{{ link('nasil-calisiyoruz/') }}">Nasıl hesaplıyoruz</a>{% if cfg.iletisim %}, <a href="mailto:{{ cfg.iletisim }}">{{ cfg.iletisim }}</a>{% endif %}</p>
+    <p><strong>{{ cfg.site_name }}</strong> {{ year }}. Fiyatlar Trendyol ve Hepsiburada'dan alınır.</p>
+    <p><a href="{{ link('nasil-calisiyoruz/') }}">Nasıl çalışıyoruz</a>{% if cfg.iletisim %}, <a href="mailto:{{ cfg.iletisim }}">{{ cfg.iletisim }}</a>{% endif %}</p>
   </div>
 </footer>
 <div class="kbar" data-cmpbar hidden>

@@ -356,6 +356,8 @@ def load_catalog(cfg, today):
             "garanti_tipi": gt, "garanti_ay": int(ay) if ay else None,
             "stok": stok == "1", "son_kontrol": d, "gun": gun, "not": r.get("not", ""),
         }
+        o["renk"] = next((x.split(":", 1)[1].strip().lower() for x in o["not"].split(". ")
+                          if x.startswith("Renk:")), "")
         o["eski"] = gun > cfg["stale_days_exclude"]
         o["gecerli"] = o["stok"] and not o["eski"]
         if gun <= cfg["fresh_days"]:

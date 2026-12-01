@@ -1,55 +1,47 @@
 {% extends "base.html" %}
-{% from "_macros.html" import satir with context %}
+{% from "_macros.html" import kart with context %}
 {% block main %}
 <section class="sayfa-baslik">
   <div class="wrap">
-    <h1>{{ kat.baslik }}</h1>
-    <p class="lead">{{ kat.aciklama }}</p>
+    <h1>{{ kat.ad }}</h1>
+    <p class="lead">{{ urunler|length }} model. Fiyatlar kargo dahil, en ucuz satıcıya göre.</p>
   </div>
 </section>
 
 <section class="bolum bolum-ilk">
   <div class="wrap">
     <form class="filtre" data-filters onsubmit="return false">
-      <label class="alan alan-ara"><span>Model ara</span>
+      <label class="alan alan-ara"><span class="sr">Bu kategoride ara</span>
         <input type="search" name="q" placeholder="Marka veya model" autocomplete="off">
       </label>
-      <fieldset class="secenekler">
-        <legend>Göster</legend>
-        {% for f in kat.filtreler %}
-        <label><input type="checkbox" data-fkey="{{ f.key }}" data-op="{{ f.op }}" data-val="{{ f.deger }}"> {{ f.ad }}</label>
-        {% endfor %}
-        <label><input type="checkbox" name="resmi"> Resmi garantili teklifi olanlar</label>
-        <label><input type="checkbox" name="guv"> {{ cfg.guvenilir_puan|puan }}+ puanlı satıcısı olanlar</label>
-      </fieldset>
-      <label class="alan"><span>Sırala</span>
+      <label class="alan"><span class="sr">Sırala</span>
         <select name="sort">
-          <option value="fiyat">En düşük toplam fiyat</option>
-          {% if kat.deger %}
-          <option value="deger">En düşük TL ({{ kat.deger.etiket }})</option>
-          {% endif %}
-          <option value="fark">Teklifler arası fark en büyük</option>
-          <option value="satici">En çok teklifi olan</option>
+          <option value="fiyat">Ucuzdan pahalıya</option>
+          <option value="pahali">Pahalıdan ucuza</option>
+          <option value="satici">En çok satıcı</option>
           {% for o in kat.ozellikler if o.tip == 'sayi' and o.iyi %}
-          <option value="sp:{{ o.key }}:{{ o.iyi }}">{{ o.ad }} ({{ 'en yüksek' if o.iyi == 'max' else 'en düşük' }}{{ ', üretici iddiası' if o.iddia }})</option>
+          <option value="sp:{{ o.key }}:{{ o.iyi }}">{{ o.ad }}: {{ 'en yüksek' if o.iyi == 'max' else 'en düşük' }}</option>
           {% endfor %}
         </select>
       </label>
+      <fieldset class="secenekler cipli">
+        <legend class="sr">Süz</legend>
+        {% for f in kat.filtreler %}
+        <label><input type="checkbox" data-fkey="{{ f.key }}" data-op="{{ f.op }}" data-val="{{ f.deger }}"> {{ f.ad }}</label>
+        {% endfor %}
+        <label><input type="checkbox" name="resmi"> Resmi garantili</label>
+        <label><input type="checkbox" name="guv"> {{ cfg.guvenilir_puan|puan }}+ puanlı satıcı</label>
+      </fieldset>
     </form>
 
-    <p class="sayac" data-count aria-live="polite">{{ urunler|length }} model</p>
-    <ol class="liste" data-list>
-      {% for p in urunler %}
-      {{ satir(p, maks_fark, kat) }}
-      {% endfor %}
-    </ol>
-    <p class="bos" data-empty hidden>Bu filtrelerle eşleşen model yok. Filtreleri gevşetmeyi dene.</p>
+    <p class="sayac sr" data-count aria-live="polite">{{ urunler|length }} model</p>
+    <ul class="ukart-izgara" data-list>
+      {% for p in urunler %}{{ kart(p, kat) }}{% endfor %}
+    </ul>
+    <p class="bos" data-empty hidden>Bu seçimle eşleşen model yok.</p>
     {% set iddialar = kat.ozellikler|selectattr('iddia')|map(attribute='ad')|list %}
-    {% if iddialar or kat.deger %}
-    <p class="dipnot">
-      {% if iddialar %}{{ iddialar|join(', ') }} değerleri üreticinin iddiasıdır; kullanım koşullarına göre değişir. {% endif %}
-      {% if kat.deger %}"TL {{ kat.deger.etiket }}", en düşük toplam fiyatın bu değere bölünmesiyle bulunur.{% endif %}
-    </p>
+    {% if iddialar %}
+    <p class="dipnot">{{ iddialar|join(', ') }} üreticinin verdiği değerdir.</p>
     {% endif %}
   </div>
 </section>

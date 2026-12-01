@@ -31,8 +31,7 @@
   var TKEY = 'ucuzucuz-takip';
 
   /* üstteki arama: data.js içindeki modellerde, Türkçe karakter duyarsız */
-  var araForm = document.querySelector('[data-ara]');
-  if (araForm) {
+  all('[data-ara]').forEach(function (araForm) {
     var araIn = araForm.querySelector('input');
     var araList = araForm.querySelector('[role=listbox]');
     var araSec = -1, araSonuc = [];
@@ -44,7 +43,7 @@
     var isaretle = function (i) {
       all('[role=option]', araList).forEach(function (li, j) { li.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
       araSec = i;
-      if (i >= 0) araIn.setAttribute('aria-activedescendant', 'ara-s-' + i); else araIn.removeAttribute('aria-activedescendant');
+      if (i >= 0) araIn.setAttribute('aria-activedescendant', araIn.id + '-s-' + i); else araIn.removeAttribute('aria-activedescendant');
     };
     var ara = function () {
       var q = norm(araIn.value).trim();
@@ -57,7 +56,7 @@
       } else {
         araList.innerHTML = araSonuc.map(function (p, i) {
           var c = D.categories[p.kategori];
-          return '<li role="option" id="ara-s-' + i + '" aria-selected="false" data-i="' + i + '">' + foto(p) +
+          return '<li role="option" id="' + araIn.id + '-s-' + i + '" aria-selected="false" data-i="' + i + '">' + foto(p) +
             '<span class="ara-ad">' + esc(p.ad) + '<span class="sat-tip">' + esc(c ? c.ad : '') + '</span></span>' +
             '<span class="ara-fiyat">' + (p.best ? esc(tl(p.best)) : 'Fiyat yok') + '</span></li>';
         }).join('');
@@ -81,7 +80,7 @@
       if (li) { e.preventDefault(); git(+li.getAttribute('data-i')); }
     });
     araIn.addEventListener('blur', function () { setTimeout(kapat, 120); });
-  }
+  });
 
   /* takip listesi: { id: { f: eklendiğindeki fiyat, t: tarih } } */
   var takip = store.get(TKEY) || {};
@@ -222,6 +221,7 @@
     var sortKey = function () {
       var v = form.sort.value;
       if (v === 'deger') return ['deger', 1];
+      if (v === 'pahali') return ['price', -1];
       if (v === 'fark') return ['spread', -1];
       if (v === 'satici') return ['sellers', -1];
       if (v.indexOf('sp:') === 0) { var s = v.split(':'); return ['spec-' + s[1], s[2] === 'max' ? -1 : 1]; }
@@ -255,7 +255,7 @@
         if (bv == null) return -1;
         return (av - bv) * kk[1];
       }).forEach(function (li) { list.appendChild(li); });
-      countEl.textContent = vis + ' model';
+      if (countEl) countEl.textContent = vis + ' model';
       if (emptyEl) emptyEl.hidden = vis !== 0;
     };
     form.addEventListener('input', apply);
