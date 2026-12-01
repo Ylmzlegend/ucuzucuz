@@ -29,7 +29,6 @@
         {% for f in kat.filtreler %}
         <label><input type="checkbox" data-fkey="{{ f.key }}" data-op="{{ f.op }}" data-val="{{ f.deger }}"> {{ f.ad }}</label>
         {% endfor %}
-        <label><input type="checkbox" name="resmi"> Resmi garantili</label>
         <label><input type="checkbox" name="guv"> {{ cfg.guvenilir_puan|puan }}+ puanlı satıcı</label>
       </fieldset>
     </form>

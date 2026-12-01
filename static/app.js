@@ -149,7 +149,7 @@
     var ESIK = parseFloat(tform.getAttribute('data-esik')) || 9;
     var KISA = 10, acik = false;
     var tuygula = function () {
-      var r = tform.resmi.checked, pu = tform.puan.checked, kg = tform.kargo.checked;
+      var r = tform.resmi && tform.resmi.checked, pu = tform.puan.checked, kg = tform.kargo.checked;
       var plats = all('input[name=plat]:checked', tform).map(function (x) { return x.value; });
       var eslesen = rows.filter(function (tr) {
         if (r && tr.getAttribute('data-resmi') !== '1') return false;
@@ -229,7 +229,7 @@
     };
     var apply = function () {
       var q = norm(form.q.value || '').trim();
-      var resmi = form.resmi.checked;
+      var resmi = form.resmi && form.resmi.checked;
       var guv = form.guv && form.guv.checked;
       var vis = 0;
       items.forEach(function (li) {
@@ -302,7 +302,6 @@
       var C = D.categories[kat];
       var rows = [
         { ad: 'En düşük toplam fiyat', get: function (p) { return p.best; }, f: tl, iyi: 'min' },
-        { ad: 'Resmi garantili en düşük', get: function (p) { return p.best_resmi; }, f: tl, iyi: 'min' },
         { ad: 'Yüksek puanlı satıcıdan en düşük', get: function (p) { return p.best_guvenilir; }, f: tl, iyi: 'min' },
         { ad: 'Trendyol\'da en düşük', get: function (p) { return p.plat.Trendyol; }, f: tl, iyi: 'min' },
         { ad: 'Hepsiburada\'da en düşük', get: function (p) { return p.plat.Hepsiburada; }, f: tl, iyi: 'min' },

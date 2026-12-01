@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import ikon, gorsel, puan, kart, garanti_kisa, git, git_kisa with context %}
+{% from "_macros.html" import ikon, gorsel, puan, kart, git, git_kisa with context %}
 {% block head %}
 {% if ld %}
 <script type="application/ld+json">{{ ld }}</script>
@@ -44,21 +44,20 @@
 </div>
 
 {% if p.best %}
-{% set digerleri = p.secimler[1:]|selectattr('o')|rejectattr('o.id', 'equalto', p.best.id)|list %}
+{% set g = p.best_guvenilir if (p.best_guvenilir and p.best_guvenilir.id != p.best.id) else none %}
 {% set k = p.platform_kiyas %}
 <section class="wrap secenek" aria-labelledby="h-secenek">
   <h2 id="h-secenek" class="sr">Diğer seçenekler</h2>
   <div class="secenek-izgara">
-    {% set ayni = digerleri|length == 2 and digerleri[0].o.id == digerleri[1].o.id %}
-    {% for s in (digerleri[:1] if ayni else digerleri) %}
-    <article class="secim secim-{{ s.key }}">
-      <h3>{% if ayni %}Resmi garantili, puanı yüksek satıcıda{% elif s.key == 'resmi' %}Resmi garantili en ucuz{% else %}Puanı yüksek satıcıda en ucuz{% endif %}</h3>
-      <p class="secim-fiyat">{{ s.o.toplam|tl }}</p>
-      <p class="secim-fark">En ucuzdan {{ (s.o.toplam - p.best.toplam)|tl }} fazla</p>
-      <p class="secim-satici"><strong>{{ s.o.satici.ad }}</strong> {{ puan(s.o) }}<span class="sat-tip">{{ s.o.satici.platform }}</span></p>
-      {{ git(s.o, "btn btn-kucuk btn-tam") }}
+    {% if g %}
+    <article class="secim secim-guvenilir">
+      <h3>Puanı yüksek satıcıda en ucuz</h3>
+      <p class="secim-fiyat">{{ g.toplam|tl }}</p>
+      <p class="secim-fark">En ucuzdan {{ (g.toplam - p.best.toplam)|tl }} fazla</p>
+      <p class="secim-satici"><strong>{{ g.satici.ad }}</strong> {{ puan(g) }}<span class="sat-tip">{{ g.satici.platform }}</span></p>
+      {{ git(g, "btn btn-kucuk btn-tam") }}
     </article>
-    {% endfor %}
+    {% endif %}
     {% if k %}
     <article class="secim secim-platform">
       <h3>Platformlara göre en ucuz</h3>
@@ -71,11 +70,7 @@
     </article>
     {% endif %}
   </div>
-  {% set iyi = [] %}
-  {% if p.best_resmi and p.best_resmi.id == p.best.id %}{% set _ = iyi.append('resmi garantili') %}{% endif %}
-  {% if p.best_guvenilir and p.best_guvenilir.id == p.best.id %}{% set _ = iyi.append('puanı yüksek bir satıcı') %}{% endif %}
-  {% if iyi %}<p class="iyi-haber">En ucuz satıcı aynı zamanda {{ iyi|join(' ve ') }}.</p>{% endif %}
-  {% if not p.resmi_var %}<p class="dikkat">Hiçbir satıcı resmi garanti yazmıyor. Almadan önce garantiyi satıcıya sor.</p>{% endif %}
+  {% if p.best_guvenilir and p.best_guvenilir.id == p.best.id %}<p class="iyi-haber">En ucuz satıcının puanı da yüksek.</p>{% endif %}
 </section>
 {% endif %}
 
@@ -89,7 +84,6 @@
   <form class="teklif-filtre" data-tfiltre data-esik="{{ cfg.guvenilir_puan }}" onsubmit="return false">
     <fieldset class="secenekler cipli">
       <legend class="sr">Satıcıları süz</legend>
-      <label><input type="checkbox" name="resmi"> Resmi garantili</label>
       <label><input type="checkbox" name="puan"> {{ cfg.guvenilir_puan|puan }}+ puan</label>
       <label><input type="checkbox" name="kargo"> Kargo ücretsiz</label>
       {% if platlar|length > 1 %}
@@ -104,8 +98,8 @@
     <thead>
       <tr>
         <th scope="col">Satıcı</th>
-        <th scope="col">Garanti</th>
         <th scope="col" class="sag">Fiyat</th>
+        <th scope="col" class="sag">Fark</th>
         <th scope="col"><span class="sr">Satıcıya git</span></th>
       </tr>
     </thead>
@@ -118,11 +112,11 @@
           <span class="satici-ad"><strong>{{ o.satici.ad }}</strong> {{ puan(o) }}</span>
           <span class="sat-tip">{{ o.satici.platform }}{% if o.renk %}, {{ o.renk }}{% endif %}</span>
         </td>
-        <td data-label="Garanti">{{ garanti_kisa(o) }}</td>
         <td data-label="Fiyat" class="sag fiyat-hucre">
           <strong class="sayi">{{ o.toplam|tl }}</strong>
           <span class="sat-tip">{% if not o.stok %}Stokta yok{% elif o.eski %}Fiyat eski{% elif o.kargo is none %}+ kargo olabilir{% elif o.kargo %}+ {{ o.kargo|tl }} kargo dahil{% else %}Kargo ücretsiz{% endif %}{% if o.not and 'Sepette' in o.not %}, sepette indirimli{% endif %}</span>
         </td>
+        <td data-label="Fark" class="sag fark-hucre">{% if not o.gecerli or not p.best %}-{% elif o.id == p.best.id %}<span class="fark-ucuz">En ucuz</span>{% elif o.toplam - p.best.toplam < 1 %}<span class="fark-ucuz">Aynı fiyat</span>{% else %}+{{ (o.toplam - p.best.toplam)|tl }}{% endif %}</td>
         <td class="git">{{ git_kisa(o) }}</td>
       </tr>
       {% endfor %}

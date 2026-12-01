@@ -523,7 +523,8 @@ a:hover{color:var(--blue-d)}
 .fiyat-hucre strong{font:800 1.12rem/1.2 var(--font-d)}
 .garanti-yok{color:var(--ink2);font-size:.88rem}
 .tablo-sade .rozet-resmi_uretici{white-space:nowrap}
-.tablo tr.en-ucuz .garanti-yok{color:var(--ink)}
+.fark-hucre{white-space:nowrap;color:var(--ink2);font-variant-numeric:tabular-nums}
+.fark-ucuz{font-weight:800;color:var(--ink)}
 
 @media (max-width:980px){
   .adimlar{grid-template-columns:1fr;gap:16px}
@@ -544,8 +545,9 @@ a:hover{color:var(--blue-d)}
   .tablo-sade td{display:block;padding:0;text-align:left;width:auto}
   .tablo-sade td::before{content:none}
   .tablo-sade td:nth-child(1){grid-area:s}
-  .tablo-sade td:nth-child(2){grid-area:g}
-  .tablo-sade td:nth-child(3){grid-area:f;text-align:right;align-self:center}
+  .tablo-sade td:nth-child(2){grid-area:f;text-align:right;align-self:center}
+  .tablo-sade td.fark-hucre{grid-area:g;text-align:left;font-size:.88rem}
+  .tablo-sade td.fark-hucre:not(:has(.fark-ucuz))::before{content:"En ucuzdan ";color:var(--ink2)}
   .tablo-sade td.git{grid-area:b;padding-top:4px}
   .tablo-sade .fiyat-hucre .sat-tip{max-width:9.5em;margin-left:auto}
 }
