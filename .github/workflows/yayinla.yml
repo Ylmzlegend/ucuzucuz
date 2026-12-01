@@ -1,3 +1,4 @@
+# Her push'ta siteyi derleyip GitHub Pages'e yayınlar.
 name: Siteyi yayınla
 on:
   push:

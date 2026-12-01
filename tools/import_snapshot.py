@@ -11,7 +11,9 @@ Kullanım:
 - price_history.csv'ye o günün fiyatları eklenir (eski kayıtlar korunur).
 
 Anlık görüntü biçimi: her teklif
-  [platform (TY/HB), satıcı, fiyat, kargo (0 = ücretsiz, null = bilinmiyor), garanti_tipi, garanti_ay, yol, not]
+  [platform (TY/HB), satıcı, fiyat, kargo (0 = ücretsiz, null = bilinmiyor), garanti_tipi, garanti_ay, yol, not,
+   satıcı puanı (isteğe bağlı, 10 üzerinden), stok (isteğe bağlı, 1/0)]
+Ürünlerde isteğe bağlı "gorsel": ürün fotoğrafının adresi.
 """
 import json
 import sys
@@ -53,33 +55,40 @@ def main():
         rows = []
         for u in urunler:
             r = {"id": u["id"], "marka": u["marka"], "model": u["model"], "gtin": u.get("gtin", ""),
-                 "aciklama": u.get("aciklama", "")}
+                 "gorsel": u.get("gorsel", ""), "aciklama": u.get("aciklama", "")}
             for k, v in u.get("specs", {}).items():
                 if k not in keys:
                     sys.exit(f"{u['id']}: '{k}' özelliği {kat} kategorisinde tanımlı değil")
                 r[k] = v
             rows.append(r)
-        write_table(URUNLER / f"{kat}.csv", ["id", "marka", "model"] + keys + ["gtin", "aciklama"], rows)
+        write_table(URUNLER / f"{kat}.csv", ["id", "marka", "model"] + keys + ["gtin", "gorsel", "aciklama"], rows)
 
     # satıcılar ve teklifler
     sellers, offers, hist_new = {}, [], []
     for u in snap["urunler"]:
-        for plat, ad, fiyat, kargo, gt, ay, yol, notu in u["teklifler"]:
+        for t in u["teklifler"]:
+            plat, ad, fiyat, kargo, gt, ay, yol, notu = t[:8]
+            puan = t[8] if len(t) > 8 else None
+            stok = t[9] if len(t) > 9 else 1
             p_ad, p_web = PLATFORMLAR[plat]
             sid = f"{plat}-{slugify(ad)}"
-            sellers.setdefault(sid, {"id": sid, "ad": ad, "tip": satici_tipi(ad, p_ad), "web": "", "platform": p_ad})
+            s = sellers.setdefault(sid, {"id": sid, "ad": ad, "tip": satici_tipi(ad, p_ad), "web": "",
+                                         "platform": p_ad, "puan": ""})
+            if puan:
+                s["puan"] = f"{puan:g}"
             oid = f"{u['id']}-{plat}-{slugify(ad)}"
             if any(o["id"] == oid for o in offers):
                 sys.exit(f"{oid}: aynı ürün için aynı satıcı iki kez var")
             offers.append({
                 "id": oid, "urun_id": u["id"], "satici_id": sid, "url": p_web + yol,
                 "fiyat_tl": f"{fiyat:g}", "kargo_tl": "" if kargo is None else f"{kargo:g}",
-                "garanti_tipi": gt, "garanti_ay": ay or "", "stok": 1, "son_kontrol": tarih, "not": notu,
+                "garanti_tipi": gt, "garanti_ay": ay or "", "stok": stok, "son_kontrol": tarih, "not": notu,
             })
-            hist_new.append({"offer_id": oid, "tarih": tarih,
-                             "toplam_tl": f"{fiyat + (kargo or 0):g}"})
+            if stok:
+                hist_new.append({"offer_id": oid, "tarih": tarih,
+                                 "toplam_tl": f"{fiyat + (kargo or 0):g}"})
 
-    write_table(DATA / "sellers.csv", ["id", "ad", "tip", "platform", "web"], list(sellers.values()))
+    write_table(DATA / "sellers.csv", ["id", "ad", "tip", "platform", "puan", "web"], list(sellers.values()))
     write_table(DATA / "offers.csv", ["id", "urun_id", "satici_id", "url", "fiyat_tl", "kargo_tl", "garanti_tipi",
                                       "garanti_ay", "stok", "son_kontrol", "not"], offers)
 

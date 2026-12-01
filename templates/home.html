@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import ikon, fark with context %}
+{% from "_macros.html" import ikon, gorsel, fark with context %}
 {% set body_page = 'home' %}
 {% block main %}
 <section class="hero">
@@ -7,33 +7,43 @@
     <div class="hero-metin">
       <h1>Etiket fiyatı değil, kasada ödeyeceğin fiyat.</h1>
       {% set adlar = aktif|map(attribute='kat.ad')|map('lower')|list %}
-      <p class="lead">{{ ((adlar[:-1]|join(', ') ~ ' ve ' ~ adlar[-1]) if adlar|length > 1 else adlar|join(''))|capitalize }} tekliflerini Trendyol ve Hepsiburada genelinde, kargo, garanti türü ve kontrol tarihiyle yan yana koyuyoruz. Listenin en üstündeki, toplamda en ucuz tekliftir.</p>
-      <div class="cta-grup">
-        <a class="btn btn-ana" href="#kategoriler">Kategorilere bak</a>
-        <a class="btn btn-ikinci" href="{{ link('nasil-calisiyoruz/') }}">Nasıl hesaplıyoruz</a>
-      </div>
+      <p class="lead">{{ ((adlar[:-1]|join(', ') ~ ' ve ' ~ adlar[-1]) if adlar|length > 1 else adlar|join(''))|capitalize }} tekliflerini Trendyol ve Hepsiburada genelinde yan yana koyuyoruz. Kargoyu fiyata ekliyor, resmi garantili olanı ve puanı yüksek satıcıyı ayrıca gösteriyoruz.</p>
+      <dl class="sayilar">
+        <div><dt>model</dt><dd>{{ ist.model }}</dd></div>
+        <div><dt>güncel teklif</dt><dd>{{ ist.teklif }}</dd></div>
+        <div><dt>satıcı</dt><dd>{{ ist.satici }}</dd></div>
+      </dl>
+      <p class="sayilar-not">Son kontrol {{ ist.son|tarih }}.</p>
     </div>
     {% if fis %}
     <a class="fis fis-link" href="{{ link(fis.path) }}" aria-label="{{ fis.ad }} tekliflerine git">
       <div class="fis-baslik">
-        <strong>{{ fis.ad }}</strong>
-        <span>{{ fis.satici_sayisi }} teklif, {{ fis.gecerli_teklifler[0].son_kontrol|tarih }}</span>
+        {{ gorsel(fis, 160, "foto-fis") }}
+        <div>
+          <strong>{{ fis.ad }}</strong>
+          <span>{{ fis.satici_sayisi }} teklif, {{ fis.gecerli_teklifler[0].son_kontrol|tarih }}</span>
+        </div>
       </div>
       <ul class="fis-satirlar">
-        {% for o in fis.gecerli_teklifler[:4] %}
+        {% set uzun = fis.satici_sayisi > 4 %}
+        {% for o in (fis.gecerli_teklifler[:3] if uzun else fis.gecerli_teklifler) %}
         <li class="{{ 'en-ucuz' if o.id == fis.best.id }}">
           <span class="fs-ad">{{ o.satici.ad }}</span>
           <span class="fs-detay">{{ o.satici.platform }}{% if o.kargo is none %}, kargo belirtilmemiş{% elif o.kargo %}, + {{ o.kargo|tl }} kargo{% else %}, kargo ücretsiz{% endif %}</span>
           <span class="fs-toplam">{{ o.toplam|tl }}</span>
         </li>
         {% endfor %}
+        {% if uzun %}
+        {% set son = fis.gecerli_teklifler[-1] %}
+        <li class="fs-ara"><span>{{ fis.satici_sayisi - 4 }} teklif daha</span></li>
+        <li class="fs-pahali">
+          <span class="fs-ad">{{ son.satici.ad }}</span>
+          <span class="fs-detay">{{ son.satici.platform }}, en pahalı teklif</span>
+          <span class="fs-toplam">{{ son.toplam|tl }}</span>
+        </li>
+        {% endif %}
       </ul>
-      {% if fis.fark_tl and not fis.etiket_farki %}
-      <p class="fis-not">Aynı model için en pahalı teklif {{ fis.fark_tl|tl }} daha fazla.</p>
-      {% endif %}
-      {% if fis.etiket_farki %}
-      <p class="fis-not">En düşük etiket fiyatı <strong>{{ fis.etiket_en_dusuk.satici.ad }}</strong> ({{ fis.etiket_en_dusuk.fiyat|tl }}), kargoyla {{ fis.etiket_en_dusuk.toplam|tl }} ediyor. Kasada {{ fis.etiket_farki|tl }} fazla ödenirdi.</p>
-      {% endif %}
+      <p class="fis-not">Aynı model, aynı gün: doğru satıcıyı seçmek <strong>{{ fis.fark_tl|tl }}</strong> fark ediyor.</p>
     </a>
     {% endif %}
   </div>
@@ -56,6 +66,44 @@
   </div>
 </section>
 
+{% if ist.skor %}
+<section class="bolum">
+  <div class="wrap">
+    <h2>Trendyol mu, Hepsiburada mı?</h2>
+    <p class="bolum-alt">İki platformda da satılan {{ ist.kiyas }} modelin bugünkü en düşük fiyatları. Hangi platformun ucuz olduğu modelden modele değişiyor; tek bir sitede aramak yetmiyor. Kargosu belirtilmemiş ilanlarda tutara kargo eklenebilir.</p>
+    <div class="skor">
+      {% for s in ist.skor %}
+      <div class="skor-kutu">
+        <p class="skor-sayi">{{ s.sayi }}</p>
+        <p class="skor-metin"><strong>modelde {{ s.platform }}</strong> daha ucuz, ortalama {{ s.ort|tl }} farkla</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if ucuzlayan %}
+<section class="bolum">
+  <div class="wrap">
+    <h2>Önceki kontrolden bu yana ucuzlayanlar</h2>
+    <p class="bolum-alt">Bugünkü en düşük toplam fiyat, bir önceki kontroldekiyle kıyaslanır.</p>
+    <ul class="kartlar">
+      {% for p in ucuzlayan %}
+      <li>
+        <a class="kart" href="{{ link(p.path) }}">
+          {{ gorsel(p, 320, "foto-kart") }}
+          <span class="kart-ad">{{ p.ad }}</span>
+          <span class="kart-fiyat sayi">{{ p.best.toplam|tl }}</span>
+          <span class="kart-dus">−{{ p.degisim.fark|abs|tl }}, %{{ p.degisim.pct|abs|round|int }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
 {% if farkli %}
 <section class="bolum">
   <div class="wrap">
@@ -64,7 +112,7 @@
     <ol class="liste">
       {% for p in farkli %}
       <li class="satir satir-ince">
-        <div class="satir-ikon">{{ ikon(cfg.categories[p.kategori].ikon) }}</div>
+        <a class="satir-foto" href="{{ link(p.path) }}" tabindex="-1" aria-hidden="true">{{ gorsel(p, 200) }}</a>
         <div class="satir-ad">
           <h3><a href="{{ link(p.path) }}">{{ p.ad }}</a></h3>
           <p class="ozet">{{ cfg.categories[p.kategori].ad }}, {{ p.satici_sayisi }} teklif, en düşük {{ p.best.toplam|tl }}</p>
@@ -85,7 +133,7 @@
     <ol class="liste">
       {% for p in dusenler %}
       <li class="satir satir-ince">
-        <div class="satir-ikon">{{ ikon(cfg.categories[p.kategori].ikon) }}</div>
+        <a class="satir-foto" href="{{ link(p.path) }}" tabindex="-1" aria-hidden="true">{{ gorsel(p, 200) }}</a>
         <div class="satir-ad">
           <h3><a href="{{ link(p.path) }}">{{ p.ad }}</a></h3>
           <p class="ozet">Şimdi {{ p.best.toplam|tl }}</p>
@@ -103,11 +151,14 @@
 
 <section class="bolum bolum-kural">
   <div class="wrap">
-    <h2>Sıralamayı neye göre yapıyoruz</h2>
+    <h2>Akakçe ve Cimri'den farkımız</h2>
     <dl class="kurallar">
-      <div><dt>Toplam maliyet</dt><dd>Ürün fiyatına kargo eklenir. Etiketi ucuz, kargosu pahalı teklif listede ucuz görünmez.</dd></div>
-      <div><dt>Garanti türü</dt><dd>Resmi, ithalatçı ve satıcı garantisi ayrı yazılır. En ucuz teklif resmi garantili değilse, resmi garantili en düşük fiyatı da gösteririz.</dd></div>
-      <div><dt>Fiyatın tazeliği</dt><dd>Her teklifin yanında son kontrol tarihi var. {{ cfg.stale_days_exclude }} günden eski veya stokta olmayan teklif "en ucuz" hesabına girmez.</dd></div>
+      <div><dt>Kasadaki tutar</dt><dd>Ürün fiyatına kargo eklenir. Etiketi ucuz, kargosu pahalı teklif listede ucuz görünmez.</dd></div>
+      <div><dt>Garanti türü</dt><dd>Resmi garantili teklif ayrı işaretlenir. En ucuzu resmi garantili değilse, resmi garantili en ucuzu ve aradaki farkı gösteririz.</dd></div>
+      <div><dt>Satıcı puanı</dt><dd>Her satıcının kendi platformundaki puanı yanında yazar. Yüksek puanlı satıcıdan almanın kaç lira fark ettiğini görürsün.</dd></div>
+      <div><dt>Platform kıyası</dt><dd>Aynı modelin Trendyol ve Hepsiburada'daki en düşük fiyatı yan yana durur.</dd></div>
+      <div><dt>Fiyatın tazeliği</dt><dd>Her teklifin yanında kontrol tarihi var. {{ cfg.stale_days_exclude }} günden eski veya stokta olmayan teklif "en ucuz" hesabına girmez.</dd></div>
+      <div><dt>Takip listesi</dt><dd>Beğendiğin modeli takibe al; bir sonraki gelişinde fiyatın ne kadar değiştiğini gör. Üyelik gerekmez.</dd></div>
     </dl>
     <p><a href="{{ link('nasil-calisiyoruz/') }}">Hesaplama ayrıntıları</a></p>
   </div>

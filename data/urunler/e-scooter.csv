@@ -1,0 +1,7 @@
+﻿id,marka,model,motor_w,batarya_wh,menzil_km,hiz_kmh,agirlik_kg,jant_inc,katlanabilir,gtin,gorsel,aciklama
+P20,Xiaomi,Scooter 4 Pro (2. Nesil),400,,60,25,,10,1,6941812765760,https://cdn.dsmcdn.com/ty1549/product/media/images/ty1550/prod/QC/20240916/08/cd58737c-4753-30e3-b75f-1cfc1b5f610e/1_org_zoom.jpg,
+P21,Xiaomi,Elektrikli Scooter 6 Lite,500,,25,25,,10,1,6932554477738,https://cdn.dsmcdn.com/ty1000423/product/media/images/prod/PIM/20260728/22/637f3290-4ab6-45d3-9178-19049383301d/1_org_zoom.jpg,Motor gücü ilandaki değerdir.
+P22,Xiaomi,Elektrikli Scooter 6,800,,45,25,,12,1,,https://cdn.dsmcdn.com/ty1000423/product/media/images/prod/PIM/20260728/22/ffd19873-eac8-43fd-b54d-ef713d056c06/1_org_zoom.jpg,Motor gücü ilandaki değerdir.
+P23,Segway,Ninebot F3 Pro,1200,,70,25,,10,1,8721008535852,https://cdn.dsmcdn.com/ty1781/prod/QC_PREP/20251023/15/91b71342-869a-3fd9-8853-418cf36be1aa/1_org_zoom.jpg,Motor gücü ilandaki değerdir; azami güç olabilir.
+P24,Segway,Ninebot E2 Plus II,,,30,25,,,1,8721008535975,https://cdn.dsmcdn.com/ty1823/prod/QC_ENRICHMENT/20260206/17/325e5894-545c-3834-8003-04791f344d62/1_org_zoom.jpg,
+P25,Segway,Ninebot Max G3,2000,,90,25,,11,1,8721008535920,https://cdn.dsmcdn.com/ty1688/prod/QC_PREP/20250603/18/a3279f78-9f83-32a8-823f-bebdacc7f703/1_org_zoom.jpg,Motor gücü ilandaki değerdir; azami güç olabilir.

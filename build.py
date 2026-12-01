@@ -14,6 +14,7 @@ import argparse
 import csv
 import io
 import json
+import re
 import shutil
 import sys
 from datetime import date, datetime, timedelta
@@ -32,7 +33,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
          "Eylül", "Ekim", "Kasım", "Aralık"]
 AYLAR_KISA = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 OZELLIK_TIPLERI = ("sayi", "evet_hayir", "metin")
-TEMEL_SUTUNLAR = ("id", "marka", "model", "gtin", "aciklama")
+TEMEL_SUTUNLAR = ("id", "marka", "model", "gtin", "gorsel", "aciklama")
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -76,6 +77,49 @@ def f_gun_once(n):
     if n == 1:
         return "dün kontrol edildi"
     return f"{n} gün önce kontrol edildi"
+
+
+def gorsel_url(url, w=400):
+    """Mağaza CDN'indeki ürün fotoğrafının istenen genişlikteki kopyası (bant genişliği için)."""
+    if not url:
+        return ""
+    if "cdn.dsmcdn.com/" in url and "/mnresize/" not in url:
+        return url.replace("cdn.dsmcdn.com/", f"cdn.dsmcdn.com/mnresize/{w}/-/", 1)
+    m = re.match(r"(https://productimages\.hepsiburada\.net/s/\d+/)\d+(/.*)", url)
+    if m:
+        return f"{m.group(1)}{w}{m.group(2)}"
+    return url
+
+
+def _tr_kucuk(s):
+    return s.replace("I", "ı").replace("İ", "i").lower()
+
+
+def _son_unlu(s):
+    for ch in reversed(_tr_kucuk(s)):
+        if ch in "aeıioöuü":
+            return ch
+    return "e"
+
+
+def ek_de(ad):
+    """Bulunma eki: Trendyol'da, Hepsiburada'da, Teknosa'da, Vatan'da."""
+    w = _tr_kucuk(ad.strip())
+    v = _son_unlu(w)
+    sert = bool(w) and w[-1] in "fstkçşhp"
+    return f"{ad}'{'t' if sert else 'd'}{'a' if v in 'aıou' else 'e'}"
+
+
+def ek_in(ad):
+    """İlgi eki: Trendyol'un, Hepsiburada'nın."""
+    w = _tr_kucuk(ad.strip())
+    v = _son_unlu(w)
+    u = {"a": "ı", "ı": "ı", "e": "i", "i": "i", "o": "u", "u": "u", "ö": "ü", "ü": "ü"}[v]
+    return f"{ad}'{'n' if w and w[-1] in 'aeıioöuü' else ''}{u}n"
+
+
+def f_puan(v):
+    return f"{v:.1f}".replace(".", ",") if v else ""
 
 
 def spec_deger(o, v):
@@ -198,8 +242,14 @@ def load_catalog(cfg, today):
         tip = r.get("tip", "magaza")
         if tip not in cfg["satici_tipleri"]:
             errors.append(f"{w}: tip '{tip}' geçersiz (pazaryeri, magaza, uretici)")
+        praw = (r.get("puan") or "").replace(",", ".")
+        try:
+            puan = float(praw) if praw else None
+        except ValueError:
+            errors.append(f"{w}: puan sayı olmalı (10 üzerinden, örn. 9.4)")
+            puan = None
         sellers[sid] = {"id": sid, "ad": r.get("ad", sid), "tip": tip, "web": r.get("web", ""),
-                        "platform": r.get("platform", "")}
+                        "platform": r.get("platform", ""), "puan": puan or None}
 
     if URUNLER.exists():
         for f in URUNLER.glob("*.csv"):
@@ -253,6 +303,7 @@ def load_catalog(cfg, today):
                 "ad": ad, "slug": slug, "path": f"urun/{slug}/", "ara": ascii_ara(ad),
                 "specs": specs, "ozet": spec_ozet(specs, kat),
                 "gtin": r.get("gtin", ""), "aciklama": r.get("aciklama", ""),
+                "gorsel": r.get("gorsel", "") if cfg.get("gorseller", True) else "",
             }
 
     offers = []
@@ -435,6 +486,40 @@ def enrich(cfg, products, offers, hist, today):
                 and not p["etiket_en_dusuk"]["kargo_bilinmiyor"]):
             p["etiket_farki"] = p["etiket_en_dusuk"]["toplam"] - p["best"]["toplam"]
 
+        # güvenilir satıcı: platformun kendi satıcı puanı eşiğin üstünde
+        esik = cfg.get("guvenilir_puan", 9.0)
+        guv = [o for o in gec if (o["satici"]["puan"] or 0) >= esik]
+        p["best_guvenilir"] = guv[0] if guv else None
+
+        # platform kıyası: her platformun en düşük geçerli teklifi
+        pl = {}
+        for o in gec:
+            k = o["satici"]["platform"]
+            if k and k not in pl:
+                pl[k] = o
+        p["platform_en"] = pl
+        p["platform_kiyas"] = None
+        if len(pl) >= 2:
+            sira = sorted(pl.items(), key=lambda kv: kv[1]["toplam"])
+            say = {k: sum(1 for o in gec if o["satici"]["platform"] == k) for k in pl}
+            p["platform_kiyas"] = {
+                "ucuz": sira[0][0], "pahali": sira[-1][0],
+                "fark": sira[-1][1]["toplam"] - sira[0][1]["toplam"],
+                "satirlar": [{"platform": k, "o": o, "sayi": say[k]} for k, o in sira],
+                "kargo_belirsiz": any(o["kargo_bilinmiyor"] for _, o in sira),
+            }
+
+        # akıllı seçim: üç öncelik, üç cevap
+        p["secimler"] = []
+        if p["best"]:
+            p["secimler"] = [
+                {"key": "ucuz", "ad": "En ucuz", "aciklama": "Kasada ödeyeceğin en düşük tutar", "o": p["best"]},
+                {"key": "resmi", "ad": "Resmi garantili en ucuz",
+                 "aciklama": "İlanında resmi veya Türkiye garantisi yazan", "o": p["best_resmi"]},
+                {"key": "guvenilir", "ad": f"{f_puan(esik)}+ puanlı satıcıdan en ucuz",
+                 "aciklama": "Platformun kendi satıcı puanına göre", "o": p["best_guvenilir"]},
+            ]
+
         # değer metriği (örn. TL/Wh, TL/inç)
         dg = kat.get("deger")
         dv = p["specs"].get(dg["key"]) if dg else None
@@ -452,7 +537,14 @@ def enrich(cfg, products, offers, hist, today):
 
         # fiyat geçmişi
         hs = [hist[o["id"]] for o in offs if o["id"] in hist]
-        p["grafik"] = p["son30"] = p["dusus_pct"] = None
+        p["grafik"] = p["son30"] = p["dusus_pct"] = p["degisim"] = None
+        if hs and p["best"]:
+            onceki = sorted({d for h in hs for d, _ in h if d < today})
+            if onceki:
+                ov = daily_series(hs, onceki[-1], onceki[-1])[0][1]
+                if ov:
+                    p["degisim"] = {"tarih": onceki[-1], "onceki": ov, "fark": p["best"]["toplam"] - ov,
+                                    "pct": (p["best"]["toplam"] - ov) / ov * 100}
         if hs:
             first = min(h[0][0] for h in hs)
             start = max(today - timedelta(days=win - 1), first)
@@ -524,7 +616,8 @@ def main():
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html", "xml"]),
                       trim_blocks=True, lstrip_blocks=True)
-    env.filters.update(tl=f_tl, num=f_num, tarih=f_tarih, gun_once=f_gun_once)
+    env.filters.update(tl=f_tl, num=f_num, tarih=f_tarih, gun_once=f_gun_once, img=gorsel_url, puan=f_puan,
+                       de=ek_de, in_=ek_in)
     env.globals.update(cfg=cfg, demo=cfg["demo"], today=today, year=today.year,
                        explicit=args.preview, aktif=aktif, spec_deger=spec_deger)
 
@@ -539,19 +632,37 @@ def main():
         target = out / rel_dir / "index.html" if tpl != "404.html" else out / "404.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
-        if tpl != "404.html":
+        if tpl != "404.html" and not ctx.get("noindex"):
             pages.append(rel_dir + ("/" if rel_dir else ""))
 
     # ana sayfa
-    adaylar = sorted([p for p in plist if p["best"] and p["etiket_farki"]], key=lambda p: -p["etiket_farki"])
-    if not adaylar:  # kargo farkı gösterecek örnek yoksa: iki pazaryerinde de satılan, teklifleri en çok ayrışan model
-        adaylar = sorted([p for p in plist if p["satici_sayisi"] >= 3 and len(p["platformlar"]) >= 2],
-                         key=lambda p: -(p["fark_tl"] or 0))
+    # vitrindeki fiş: iki platformda da satılan, bol teklifli ve teklifleri en çok ayrışan model
+    adaylar = sorted([p for p in plist if p["satici_sayisi"] >= 6 and len(p["platformlar"]) >= 2],
+                     key=lambda p: -(p["fark_tl"] or 0))
     fis = adaylar[0] if adaylar else next((p for p in plist if p["satici_sayisi"] >= 2), None)
     farkli = sorted([p for p in plist if p["fark_pct"] is not None], key=lambda p: -p["fark_pct"])[:6]
     dusenler = sorted([p for p in plist if p["dusus_pct"]], key=lambda p: -p["dusus_pct"])[:5]
+    # son kontrole göre en çok ucuzlayanlar (fiyat geçmişi 30 güne ulaşana kadar asıl "düşenler" listesi bu)
+    ucuzlayan = sorted([p for p in plist if p["degisim"] and p["degisim"]["pct"] <= -cfg["drop_min_pct"]],
+                       key=lambda p: p["degisim"]["pct"])[:6]
+    # platform skor tablosu
+    kiyas = [p for p in plist if p["platform_kiyas"]]
+    skor = {}
+    for p in kiyas:
+        k = p["platform_kiyas"]
+        skor.setdefault(k["ucuz"], []).append(k["fark"])
+    skor = sorted(({"platform": k, "sayi": len(v), "ort": sum(v) / len(v)} for k, v in skor.items()),
+                  key=lambda x: -x["sayi"])
+    tum_gecerli = [o for p in plist for o in p["gecerli_teklifler"]]
+    istatistik = {
+        "model": len(plist), "teklif": len(tum_gecerli),
+        "satici": len({o["satici"]["id"] for o in tum_gecerli}),
+        "son": max((o["son_kontrol"] for o in tum_gecerli), default=today),
+        "kiyas": len(kiyas), "skor": skor,
+        "resmi_degil": sum(1 for p in plist if p["resmi_fark"]),
+    }
     render("home.html", "", title=None, description=cfg["tagline"], fis=fis, farkli=farkli,
-           dusenler=dusenler, canonical=cfg["base_url"] + "/")
+           dusenler=dusenler, ucuzlayan=ucuzlayan, ist=istatistik, canonical=cfg["base_url"] + "/")
 
     # kategori sayfaları
     for a in aktif:
@@ -585,6 +696,9 @@ def main():
     render("compare.html", "karsilastir", title="Modelleri karşılaştır",
            description="Aynı kategoriden seçtiğin modelleri özellik ve toplam fiyat olarak yan yana koy.",
            canonical=cfg["base_url"] + "/karsilastir/")
+    render("takip.html", "takip", title="Takip listem",
+           description="Takibe aldığın modellerin fiyatı, eklediğin günden bu yana nasıl değişti.",
+           canonical=cfg["base_url"] + "/takip/", noindex=True)
     render("about.html", "nasil-calisiyoruz", title="Nasıl çalışıyoruz",
            description="Toplam maliyet, garanti ve fiyat tazeliği nasıl hesaplanıyor.",
            canonical=cfg["base_url"] + "/nasil-calisiyoruz/")
@@ -593,14 +707,18 @@ def main():
     # karşılaştırma verisi
     js = {
         "categories": {a["key"]: {
-            "ad": a["kat"]["ad"],
+            "ad": a["kat"]["ad"], "ikon": a["kat"]["ikon"],
             "deger": a["kat"].get("deger"),
             "ozellikler": [{k: o.get(k) for k in ("key", "ad", "birim", "tip", "iyi", "iddia")}
                            for o in a["kat"]["ozellikler"]],
         } for a in aktif},
         "products": [{
-            "id": p["id"], "ad": p["ad"], "kategori": p["kategori"], "path": p["path"], "specs": p["specs"],
+            "id": p["id"], "ad": p["ad"], "marka": p["marka"], "kategori": p["kategori"], "path": p["path"],
+            "specs": p["specs"], "img": gorsel_url(p["gorsel"], 160),
             "best": round(p["best"]["toplam"]) if p["best"] else None,
+            "kargo_haric": bool(p["best"] and p["best"]["kargo_bilinmiyor"]),
+            "best_guvenilir": round(p["best_guvenilir"]["toplam"]) if p["best_guvenilir"] else None,
+            "plat": {k: round(o["toplam"]) for k, o in p["platform_en"].items()},
             "best_resmi": round(p["best_resmi"]["toplam"]) if p["best_resmi"] else None,
             "sellers": p["satici_sayisi"],
             "deger": round(p["deger"], 1) if p["deger"] else None,

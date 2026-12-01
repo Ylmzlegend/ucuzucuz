@@ -1,4 +1,4 @@
-/* ucuzucuz: filtre/sıralama, karşılaştırma seçimi, karşılaştırma tablosu. Bağımlılık yok. */
+/* ucuzucuz: arama, takip listesi, teklif süzgeci, filtre/sıralama, karşılaştırma. Bağımlılık yok. */
 (function () {
   'use strict';
   var html = document.documentElement;
@@ -18,6 +18,160 @@
   function tl(n) { return n == null ? '-' : nf0.format(Math.round(n)) + ' TL'; }
   function byId(id) { for (var i = 0; i < D.products.length; i++) if (D.products[i].id === id) return D.products[i]; return null; }
   function all(sel, el) { return [].slice.call((el || document).querySelectorAll(sel)); }
+  function foto(p) {
+    var c = D.categories[p.kategori];
+    return '<span class="foto">' + (c ? '<svg class="ikon" aria-hidden="true"><use href="#ic-' + esc(c.ikon) + '"/></svg>' : '') + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>';
+  }
+
+  /* tarayıcı belleği: bazı ortamlarda kapalı olabilir, o zaman sessizce boş döner */
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  };
+  var TKEY = 'ucuzucuz-takip';
+
+  /* üstteki arama: data.js içindeki modellerde, Türkçe karakter duyarsız */
+  var araForm = document.querySelector('[data-ara]');
+  if (araForm) {
+    var araIn = araForm.querySelector('input');
+    var araList = araForm.querySelector('[role=listbox]');
+    var araSec = -1, araSonuc = [];
+    var index = D.products.map(function (p) {
+      var c = D.categories[p.kategori];
+      return { p: p, t: norm(p.ad + ' ' + (c ? c.ad : '')) };
+    });
+    var kapat = function () { araList.hidden = true; araIn.setAttribute('aria-expanded', 'false'); araIn.removeAttribute('aria-activedescendant'); araSec = -1; };
+    var isaretle = function (i) {
+      all('[role=option]', araList).forEach(function (li, j) { li.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+      araSec = i;
+      if (i >= 0) araIn.setAttribute('aria-activedescendant', 'ara-s-' + i); else araIn.removeAttribute('aria-activedescendant');
+    };
+    var ara = function () {
+      var q = norm(araIn.value).trim();
+      if (q.length < 2) { kapat(); return; }
+      var kel = q.split(/\s+/);
+      araSonuc = index.filter(function (x) { return kel.every(function (k) { return x.t.indexOf(k) >= 0; }); })
+        .map(function (x) { return x.p; }).slice(0, 8);
+      if (!araSonuc.length) {
+        araList.innerHTML = '<li class="ara-yok" role="option" aria-disabled="true">"' + esc(araIn.value) + '" için model bulunamadı</li>';
+      } else {
+        araList.innerHTML = araSonuc.map(function (p, i) {
+          var c = D.categories[p.kategori];
+          return '<li role="option" id="ara-s-' + i + '" aria-selected="false" data-i="' + i + '">' + foto(p) +
+            '<span class="ara-ad">' + esc(p.ad) + '<span class="sat-tip">' + esc(c ? c.ad : '') + '</span></span>' +
+            '<span class="ara-fiyat">' + (p.best ? esc(tl(p.best)) : 'Fiyat yok') + '</span></li>';
+        }).join('');
+      }
+      araList.hidden = false;
+      araIn.setAttribute('aria-expanded', 'true');
+      araSec = -1;
+    };
+    var git = function (i) { var p = araSonuc[i]; if (p) location.href = href(p.path); };
+    araIn.addEventListener('input', ara);
+    araIn.addEventListener('focus', function () { if (araIn.value) ara(); });
+    araIn.addEventListener('keydown', function (e) {
+      if (araList.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); isaretle(Math.min(araSec + 1, araSonuc.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); isaretle(Math.max(araSec - 1, 0)); }
+      else if (e.key === 'Enter') { e.preventDefault(); git(araSec >= 0 ? araSec : 0); }
+      else if (e.key === 'Escape') { kapat(); }
+    });
+    araList.addEventListener('mousedown', function (e) {
+      var li = e.target.closest('[data-i]');
+      if (li) { e.preventDefault(); git(+li.getAttribute('data-i')); }
+    });
+    araIn.addEventListener('blur', function () { setTimeout(kapat, 120); });
+  }
+
+  /* takip listesi: { id: { f: eklendiğindeki fiyat, t: tarih } } */
+  var takip = store.get(TKEY) || {};
+  var sayiEl = document.querySelector('[data-takip-sayi]');
+  var sayiGuncelle = function () {
+    var n = Object.keys(takip).filter(byId).length;
+    if (!sayiEl) return;
+    sayiEl.hidden = n === 0;
+    sayiEl.textContent = n;
+  };
+  sayiGuncelle();
+  all('[data-takip-btn]').forEach(function (b) {
+    var id = b.getAttribute('data-id');
+    var ciz = function () {
+      var on = !!takip[id];
+      b.textContent = on ? 'Takipten çıkar' : 'Fiyatını takip et';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    b.addEventListener('click', function () {
+      if (takip[id]) delete takip[id];
+      else takip[id] = { f: +b.getAttribute('data-fiyat'), t: new Date().toISOString().slice(0, 10) };
+      store.set(TKEY, takip);
+      ciz(); sayiGuncelle();
+    });
+    ciz();
+  });
+  var takipHost = document.querySelector('[data-takip]');
+  if (takipHost) {
+    var takipCiz = function () {
+      var ids = Object.keys(takip).filter(byId);
+      if (!ids.length) {
+        takipHost.innerHTML = '<p class="bos">Listen boş. Bir ürün sayfasında "Fiyatını takip et" düğmesine bas; buraya döndüğünde fiyatın ne kadar değiştiğini görürsün.</p>';
+        return;
+      }
+      var h = '<ul class="takip-liste">';
+      ids.forEach(function (id) {
+        var p = byId(id), k = takip[id];
+        var fark = p.best != null && k.f ? p.best - k.f : null;
+        var d = k.t ? k.t.split('-') : null;
+        var tarih = d ? (+d[2]) + '.' + (+d[1]) + '.' + d[0] : '';
+        var durum = fark == null ? 'Şu an güncel fiyat yok' :
+          (Math.abs(fark) < 1 ? 'Eklediğinden beri değişmedi' :
+            (fark < 0 ? tl(-fark) + ' ucuzladı' : tl(fark) + ' pahalandı'));
+        h += '<li class="takip-satir"><a class="takip-link" href="' + esc(href(p.path)) + '">' + foto(p) +
+          '<span class="takip-ad">' + esc(p.ad) + '<span class="sat-tip">' + tarih + ' tarihinde ' + esc(tl(k.f)) + ' idi</span></span></a>' +
+          '<span class="takip-fiyat"><strong>' + (p.best != null ? esc(tl(p.best)) : '-') + '</strong>' +
+          '<span class="takip-durum ' + (fark < -0.5 ? 'degisim-dus' : (fark > 0.5 ? 'degisim-art' : '')) + '">' + esc(durum) + '</span></span>' +
+          '<button type="button" class="kaldir" data-cikar="' + esc(id) + '">Listeden çıkar</button></li>';
+      });
+      takipHost.innerHTML = h + '</ul>';
+      all('[data-cikar]', takipHost).forEach(function (b) {
+        b.addEventListener('click', function () { delete takip[b.getAttribute('data-cikar')]; store.set(TKEY, takip); takipCiz(); sayiGuncelle(); });
+      });
+    };
+    takipCiz();
+  }
+
+  /* ürün sayfası: teklif süzgeci ve uzun listeyi kısaltma */
+  var tform = document.querySelector('[data-tfiltre]');
+  var ttablo = document.querySelector('[data-ttablo]');
+  if (tform && ttablo) {
+    var rows = all('tbody tr', ttablo);
+    var tsay = document.querySelector('[data-tsayac]');
+    var tbos = document.querySelector('[data-tbos]');
+    var tumu = document.querySelector('[data-ttumu]');
+    var ESIK = parseFloat(tform.getAttribute('data-esik')) || 9;
+    var KISA = 10, acik = false;
+    var tuygula = function () {
+      var r = tform.resmi.checked, pu = tform.puan.checked, kg = tform.kargo.checked;
+      var plats = all('input[name=plat]:checked', tform).map(function (x) { return x.value; });
+      var eslesen = rows.filter(function (tr) {
+        if (r && tr.getAttribute('data-resmi') !== '1') return false;
+        if (pu && parseFloat(tr.getAttribute('data-puan')) < ESIK) return false;
+        if (kg && tr.getAttribute('data-kargo') !== '0') return false;
+        if (plats.length && plats.indexOf(tr.getAttribute('data-plat')) < 0) return false;
+        return true;
+      });
+      var suz = r || pu || kg || plats.length;
+      rows.forEach(function (tr) { tr.hidden = true; });
+      eslesen.forEach(function (tr, i) { tr.hidden = !(acik || suz || i < KISA); });
+      tsay.textContent = suz ? rows.length + ' tekliften ' + eslesen.length + ' tanesi gösteriliyor' : '';
+      tbos.hidden = eslesen.length > 0;
+      var gizli = !suz && !acik && eslesen.length > KISA;
+      tumu.hidden = !gizli;
+      if (gizli) tumu.textContent = 'Tüm teklifleri göster (' + eslesen.length + ')';
+    };
+    tform.addEventListener('change', tuygula);
+    tumu.addEventListener('click', function () { acik = true; tuygula(); });
+    tuygula();
+  }
 
   /* karşılaştırma seçimi: yalnızca aynı kategoriden, en fazla 3 */
   var selected = [];
@@ -76,11 +230,13 @@
     var apply = function () {
       var q = norm(form.q.value || '').trim();
       var resmi = form.resmi.checked;
+      var guv = form.guv && form.guv.checked;
       var vis = 0;
       items.forEach(function (li) {
         var ok = true;
         if (q && li.getAttribute('data-name').indexOf(q) < 0) ok = false;
         if (resmi && li.getAttribute('data-resmi') !== '1') ok = false;
+        if (guv && li.getAttribute('data-guv') !== '1') ok = false;
         fboxes.forEach(function (cb) {
           if (!ok || !cb.checked) return;
           var v = val(li, 'spec-' + cb.getAttribute('data-fkey'));
@@ -147,6 +303,9 @@
       var rows = [
         { ad: 'En düşük toplam fiyat', get: function (p) { return p.best; }, f: tl, iyi: 'min' },
         { ad: 'Resmi garantili en düşük', get: function (p) { return p.best_resmi; }, f: tl, iyi: 'min' },
+        { ad: 'Yüksek puanlı satıcıdan en düşük', get: function (p) { return p.best_guvenilir; }, f: tl, iyi: 'min' },
+        { ad: 'Trendyol\'da en düşük', get: function (p) { return p.plat.Trendyol; }, f: tl, iyi: 'min' },
+        { ad: 'Hepsiburada\'da en düşük', get: function (p) { return p.plat.Hepsiburada; }, f: tl, iyi: 'min' },
         { ad: 'Teklif sayısı', get: function (p) { return p.sellers; }, f: function (v) { return v == null ? '-' : String(v); }, iyi: 'max' }
       ];
       if (C.deger) rows.push({ ad: 'TL (' + C.deger.etiket + ')', get: function (p) { return p.deger; }, f: function (v) { return v == null ? '-' : nf1.format(v) + ' TL'; }, iyi: 'min' });
@@ -160,7 +319,7 @@
       });
       var h = '<p class="kars-kat">' + esc(C.ad) + ' karşılaştırması</p><div class="kars-sar"><table class="kars"><thead><tr><th scope="col"><span class="sr">Özellik</span></th>';
       ps.forEach(function (p) {
-        h += '<th scope="col"><a href="' + esc(href(p.path)) + '">' + esc(p.ad) + '</a><button type="button" class="kaldir" data-del="' + esc(p.id) + '">Çıkar</button></th>';
+        h += '<th scope="col">' + foto(p) + '<a href="' + esc(href(p.path)) + '">' + esc(p.ad) + '</a><button type="button" class="kaldir" data-del="' + esc(p.id) + '">Çıkar</button></th>';
       });
       h += '</tr></thead><tbody>';
       rows.forEach(function (r) {

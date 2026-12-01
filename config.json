@@ -1,9 +1,11 @@
 {
   "site_name": "ucuzucuz",
-  "tagline": "E-bisiklet, robot süpürge ve televizyon tekliflerini Trendyol ve Hepsiburada genelinde, kargo ve garanti türüyle karşılaştır.",
+  "tagline": "E-bisiklet, e-scooter, robot süpürge ve televizyon tekliflerini Trendyol ve Hepsiburada genelinde kargo, garanti ve satıcı puanıyla karşılaştır.",
   "base_url": "https://ucuzucuz.com",
   "demo": false,
   "web_fonts": true,
+  "gorseller": true,
+  "guvenilir_puan": 9.0,
   "fresh_days": 1,
   "stale_days_warn": 7,
   "stale_days_exclude": 14,
@@ -11,7 +13,7 @@
   "drop_window_days": 30,
   "drop_min_pct": 3,
   "iletisim": "",
-  "veri_notu": "Fiyatlar Trendyol ve Hepsiburada ürün sayfalarından, bir kişinin tarayıcıda göreceği haliyle okunuyor; her teklifin yanında kontrol tarihi yazıyor. Hepsiburada'daki sepette indirimli fiyatlar herkese uygulanan fiyattır, yalnızca Premium üyelere özel indirimleri hesaba katmıyoruz. Kargo ücreti ilanda net değilse \"Belirtilmemiş\" yazıyor ve toplam fiyata eklenmiyor. Satıcılar fiyat listesini bize doğrudan da iletebilir.",
+  "veri_notu": "Fiyatlar Trendyol ve Hepsiburada ürün sayfalarından, bir kişinin tarayıcıda göreceği haliyle okunuyor; her teklifin yanında kontrol tarihi yazıyor. Hepsiburada'da sepette uygulanan ve herkese açık indirimler fiyata yansıtılır; yalnızca Premium üyelere özel indirimleri hesaba katmıyoruz. Kargo ücreti ilanda net değilse \"Belirtilmemiş\" yazıyor ve toplam fiyata eklenmiyor. Satıcı puanı, satıcının kendi platformundaki puanıdır. Ürün fotoğrafları satıcı ilanlarından gösterilir. Satıcılar fiyat listesini bize doğrudan da iletebilir.",
   "gelir_notu": "ucuzucuz şu an satıcılardan ücret almıyor.",
   "garanti_tipleri": {
     "resmi_uretici": "Resmi garanti",
@@ -107,6 +109,78 @@
         "kisa": "250 W üzeri, kullanım koşullarını doğrula",
         "not": "Motor gücü {v} W. Satıcı sayfalarında 250 W, ruhsatsız ve ehliyetsiz kullanımın sınırı olarak geçiyor. Bu modelin ehliyet veya plaka gerektirip gerektirmediğini satın almadan önce resmi mevzuattan doğrula."
       }
+    },
+    "e-scooter": {
+      "ad": "E-scooter",
+      "ikon": "scooter",
+      "baslik": "E-scooter fiyatları",
+      "aciklama": "Günlük ulaşım için e-scooter modelleri. Her teklif kargo dahil toplam tutara göre sıralanır.",
+      "ozellikler": [
+        {
+          "key": "motor_w",
+          "ad": "Motor gücü",
+          "birim": "W",
+          "tip": "sayi",
+          "ozet": true
+        },
+        {
+          "key": "batarya_wh",
+          "ad": "Batarya",
+          "birim": "Wh",
+          "tip": "sayi",
+          "iyi": "max",
+          "ozet": true
+        },
+        {
+          "key": "menzil_km",
+          "ad": "Menzil",
+          "birim": "km",
+          "tip": "sayi",
+          "iyi": "max",
+          "ozet": true,
+          "ozet_ek": "menzil",
+          "iddia": true
+        },
+        {
+          "key": "hiz_kmh",
+          "ad": "Azami hız",
+          "birim": "km/s",
+          "tip": "sayi"
+        },
+        {
+          "key": "agirlik_kg",
+          "ad": "Ağırlık",
+          "birim": "kg",
+          "tip": "sayi",
+          "iyi": "min"
+        },
+        {
+          "key": "jant_inc",
+          "ad": "Teker",
+          "birim": "inç",
+          "tip": "sayi"
+        },
+        {
+          "key": "katlanabilir",
+          "ad": "Katlanabilir",
+          "tip": "evet_hayir"
+        }
+      ],
+      "filtreler": [
+        {
+          "ad": "Menzil 40 km ve üstü",
+          "key": "menzil_km",
+          "op": "gte",
+          "deger": 40
+        },
+        {
+          "ad": "10 inç üstü teker",
+          "key": "jant_inc",
+          "op": "gte",
+          "deger": 11
+        }
+      ],
+      "genel_not": "Yaş sınırı, hız ve kullanılabilecek yol türü gibi kullanım koşulları için satın almadan önce güncel mevzuatı kontrol et."
     },
     "robot-supurge": {
       "ad": "Robot süpürge",
@@ -224,76 +298,6 @@
           "deger": 120
         }
       ]
-    },
-    "e-scooter": {
-      "ad": "E-scooter",
-      "ikon": "scooter",
-      "baslik": "E-scooter fiyatları",
-      "aciklama": "Günlük ulaşım için e-scooter modelleri. Her teklif kargo dahil toplam tutara göre sıralanır.",
-      "ozellikler": [
-        {
-          "key": "motor_w",
-          "ad": "Motor gücü",
-          "birim": "W",
-          "tip": "sayi",
-          "ozet": true
-        },
-        {
-          "key": "batarya_wh",
-          "ad": "Batarya",
-          "birim": "Wh",
-          "tip": "sayi",
-          "iyi": "max",
-          "ozet": true
-        },
-        {
-          "key": "menzil_km",
-          "ad": "Menzil",
-          "birim": "km",
-          "tip": "sayi",
-          "iyi": "max",
-          "ozet": true,
-          "ozet_ek": "menzil",
-          "iddia": true
-        },
-        {
-          "key": "hiz_kmh",
-          "ad": "Azami hız",
-          "birim": "km/s",
-          "tip": "sayi"
-        },
-        {
-          "key": "agirlik_kg",
-          "ad": "Ağırlık",
-          "birim": "kg",
-          "tip": "sayi",
-          "iyi": "min"
-        },
-        {
-          "key": "jant_inc",
-          "ad": "Teker",
-          "birim": "inç",
-          "tip": "sayi"
-        },
-        {
-          "key": "katlanabilir",
-          "ad": "Katlanabilir",
-          "tip": "evet_hayir"
-        }
-      ],
-      "deger": {
-        "key": "batarya_wh",
-        "etiket": "her Wh için"
-      },
-      "filtreler": [
-        {
-          "ad": "15 kg ve altı",
-          "key": "agirlik_kg",
-          "op": "lte",
-          "deger": 15
-        }
-      ],
-      "genel_not": "Yaş sınırı, hız ve kullanılabilecek yol türü gibi kullanım koşulları için satın almadan önce güncel mevzuatı kontrol et."
     },
     "telefon": {
       "ad": "Telefon",

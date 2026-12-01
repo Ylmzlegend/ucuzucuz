@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set body_page = 'takip' %}
+{% block main %}
+<section class="sayfa-baslik">
+  <div class="wrap">
+    <h1>Takip listem</h1>
+    <p class="lead">Takibe aldığın modellerin bugünkü en düşük fiyatı, eklediğin günkü fiyatla yan yana. Liste bu tarayıcıda saklanır; üyelik gerekmez.</p>
+  </div>
+</section>
+<section class="bolum bolum-ilk">
+  <div class="wrap">
+    <div data-takip>
+      <noscript><p class="bos">Takip listesi için JavaScript gerekiyor.</p></noscript>
+    </div>
+  </div>
+</section>
+{% endblock %}

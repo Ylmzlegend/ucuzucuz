@@ -1,6 +1,6 @@
-﻿id,marka,model,emis_pa,calisma_dk,haritalama,paspas,istasyon,gtin,aciklama
-P07,Roborock,Q8 Max Pro,,,Lidar,1,,6936905901415,
-P08,Roborock,S8 Pro,10000,,Lidar,1,0,6936905901545,
-P09,Dreame,L10s Pro Gen 2,7000,,Lidar,1,0,6976233674698,
-P10,Xiaomi,Robot Vacuum H40,10000,,Lidar,1,1,6932554432416,
-P11,Xiaomi,Robot Vacuum 5,20000,,Lidar,1,1,6932554439897,
+﻿id,marka,model,emis_pa,calisma_dk,haritalama,paspas,istasyon,gtin,gorsel,aciklama
+P07,Roborock,Q8 Max Pro,,,Lidar,1,,6936905901415,https://cdn.dsmcdn.com/ty1668/prod/QC/20250429/12/2ffe5ae1-c6af-3fca-9fef-f079e4410ce3/1_org_zoom.jpg,
+P08,Roborock,S8 Pro,10000,,Lidar,1,0,6936905901545,https://cdn.dsmcdn.com/ty1670/prod/QC/20250425/18/9e643a50-5bb5-3844-a3a8-caac2c066cf7/1_org_zoom.jpg,
+P09,Dreame,L10s Pro Gen 2,7000,,Lidar,1,0,6976233674698,https://cdn.dsmcdn.com/ty1954/prod/QC_ENRICHMENT/20260904/14/faa41f07-ac92-3df5-bcdf-08758aef523d/1_org_zoom.jpg,
+P10,Xiaomi,Robot Vacuum H40,10000,,Lidar,1,1,6932554432416,https://cdn.dsmcdn.com/ty1853/prod/QC_ENRICHMENT/20260407/13/e5268ce6-b2a3-324e-a24f-b18ef52900c7/1_org_zoom.jpg,
+P11,Xiaomi,Robot Vacuum 5,20000,,Lidar,1,1,6932554439897,https://cdn.dsmcdn.com/ty1000397/product/media/images/prod/PIM/20260515/08/32f5da19-0841-43f1-a488-aa05097fb941/1_org_zoom.jpg,

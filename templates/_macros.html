@@ -2,6 +2,15 @@
 <svg class="ikon {{ cls }}" aria-hidden="true" focusable="false"><use href="#ic-{{ ad }}"/></svg>
 {% endmacro %}
 
+{# ürün fotoğrafı: mağazanın görseli yüklenmezse arkadaki kategori simgesi görünür #}
+{% macro gorsel(p, w=160, cls="") %}
+<span class="foto {{ cls }}">{{ ikon(cfg.categories[p.kategori].ikon) }}{% if p.gorsel %}<img src="{{ p.gorsel|img(w) }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
+{% endmacro %}
+
+{% macro puan(o) %}{% if o.satici.puan %}<span class="puan{{ ' puan-iyi' if o.satici.puan >= cfg.guvenilir_puan }}" title="{{ o.satici.platform }} satıcı puanı, 10 üzerinden">{{ o.satici.puan|puan }}</span>{% endif %}{% endmacro %}
+
+{% macro degisim(p) %}<p class="degisim {{ 'degisim-dus' if p.degisim.fark < 0 else 'degisim-art' }}" title="Önceki kontrol: {{ p.degisim.tarih|tarih }}, en düşük {{ p.degisim.onceki|tl }}">Önceki kontrole göre {{ '−' if p.degisim.fark < 0 else '+' }}{{ p.degisim.fark|abs|tl }}</p>{% endmacro %}
+
 {% macro garanti(o) %}
 <span class="rozet rozet-{{ o.garanti_tipi }}">{{ cfg.garanti_tipleri[o.garanti_tipi] }}{% if o.garanti_ay %}, {{ o.garanti_ay }} ay{% endif %}</span>
 {% endmacro %}
@@ -17,13 +26,13 @@
   <p class="fark-txt"><strong>{{ p.fark_tl|tl }}</strong> fark, en pahalı teklif %{{ p.fark_pct|round|int }} daha yüksek</p>
 </div>
 {% else %}
-<p class="fark-txt muted">Tek teklif var, fark hesaplanamadı</p>
+<p class="fark-txt muted">{{ 'Tek teklif var, fark hesaplanamadı' if p.satici_sayisi == 1 else 'Güncel teklif yok' }}</p>
 {% endif %}
 {% endmacro %}
 
 {% macro kargo(o) %}{% if o.kargo is none %}Belirtilmemiş{% elif o.kargo %}{{ o.kargo|tl }}{% else %}Ücretsiz{% endif %}{% endmacro %}
 
-{% macro git(o, cls="btn btn-kucuk") %}{% if demo %}<span class="{{ cls }} btn-pasif" title="Demo: gerçek bağlantı yok">Mağazaya git</span>{% else %}<a class="{{ cls }}" href="{{ o.url }}" target="_blank" rel="nofollow noopener noreferrer">{% if o.satici.platform %}{{ o.satici.platform }}'da aç{% else %}Mağazaya git{% endif %}</a>{% endif %}{% endmacro %}
+{% macro git(o, cls="btn btn-kucuk") %}{% if demo %}<span class="{{ cls }} btn-pasif" title="Demo: gerçek bağlantı yok">Mağazaya git</span>{% else %}<a class="{{ cls }}" href="{{ o.url }}" target="_blank" rel="nofollow noopener noreferrer">{% if o.satici.platform %}{{ o.satici.platform|de }} aç{% else %}Mağazaya git{% endif %}</a>{% endif %}{% endmacro %}
 
 {% macro satir(p, maks, kat) %}
 {% set degerli = kat.deger or kat.yasal %}
@@ -34,14 +43,18 @@
     data-spread="{{ p.fark_pct|round(1) if p.fark_pct is not none else '' }}"
     data-sellers="{{ p.satici_sayisi }}"
     data-resmi="{{ '1' if p.resmi_var else '0' }}"
+    data-guv="{{ '1' if p.best_guvenilir else '0' }}"
     {% for o in kat.ozellikler if o.tip != 'metin' %}
     {% set v = p.specs[o.key] %}
     data-spec-{{ o.key }}="{{ '' if v is none else ((1 if v else 0) if o.tip == 'evet_hayir' else v) }}"
     {% endfor %}>
-  <div class="satir-ikon">{{ ikon(kat.ikon) }}</div>
+  <a class="satir-foto" href="{{ link(p.path) }}" tabindex="-1" aria-hidden="true">{{ gorsel(p, 200) }}</a>
   <div class="satir-ad">
     <h3><a href="{{ link(p.path) }}">{{ p.ad }}</a></h3>
     <p class="ozet">{{ p.ozet }}</p>
+    {% if p.degisim and p.degisim.fark|abs >= 1 %}
+    {{ degisim(p) }}
+    {% endif %}
   </div>
   {% if degerli %}
   <div class="satir-deger">
@@ -57,7 +70,10 @@
   <div class="satir-fiyat">
     {% if p.best %}
     <p class="fiyat-buyuk">{{ p.best.toplam|tl }}</p>
-    <p class="fiyat-alt">{{ 'kargo hariç' if p.best.kargo_bilinmiyor else 'kargo dahil' }}, {{ p.satici_sayisi }} teklif{% if p.platformlar|length > 1 %}, {{ p.platformlar|join(' ve ') }}{% endif %}</p>
+    <p class="fiyat-alt">{{ 'kargo hariç' if p.best.kargo_bilinmiyor else 'kargo dahil' }}, {{ p.satici_sayisi }} teklif</p>
+    {% if p.platform_kiyas and p.platform_kiyas.fark >= 1 %}
+    <p class="fiyat-alt fiyat-plat">{{ p.platform_kiyas.ucuz|de }} {{ p.platform_kiyas.fark|tl }} daha ucuz</p>
+    {% endif %}
     {% if p.resmi_fark %}
     <p class="fiyat-alt">Resmi garantili en düşük: {{ p.best_resmi.toplam|tl }}</p>
     {% endif %}

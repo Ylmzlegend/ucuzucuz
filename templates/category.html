@@ -20,6 +20,7 @@
         <label><input type="checkbox" data-fkey="{{ f.key }}" data-op="{{ f.op }}" data-val="{{ f.deger }}"> {{ f.ad }}</label>
         {% endfor %}
         <label><input type="checkbox" name="resmi"> Resmi garantili teklifi olanlar</label>
+        <label><input type="checkbox" name="guv"> {{ cfg.guvenilir_puan|puan }}+ puanlı satıcısı olanlar</label>
       </fieldset>
       <label class="alan"><span>Sırala</span>
         <select name="sort">

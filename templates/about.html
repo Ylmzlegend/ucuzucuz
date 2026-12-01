@@ -15,6 +15,21 @@
     <h2>Garanti</h2>
     <p>Her teklifte garanti türü ayrı yazılır. "Resmi garanti", üreticinin veya Türkiye resmi distribütörünün garantisidir ve yalnızca satıcının sayfasında açıkça belirtildiğinde işaretlenir. İthalatçı firmanın verdiği garanti "İthalatçı garantisi", satıcının kendi verdiği garanti "Satıcı garantisi" olarak ayrı gösterilir. Belirtilmemişse "Garanti belirtilmemiş" yazarız. En ucuz teklif resmi garantili değilse, ürün sayfasında resmi garantili en düşük teklifi ve aradaki farkı ayrıca gösteririz.</p>
 
+    <h2>Satıcı puanı</h2>
+    <p>Satıcının yanındaki sayı, satıcının kendi platformundaki puanıdır (Trendyol ve Hepsiburada ikisi de 10 üzerinden puanlar). Az değerlendirmesi olan satıcının puanı yanıltıcı olabileceği için göstermiyoruz. Ürün sayfasındaki "{{ cfg.guvenilir_puan|puan }}+ puanlı satıcıdan en ucuz" kartı, bu eşiğin üstündeki satıcılar arasında en düşük toplam tutarı gösterir.</p>
+
+    <h2>Önceliğine göre en iyi teklif</h2>
+    <p>Her ürün sayfasında üç ayrı cevap var: kargo dahil en ucuz teklif, resmi garantili en ucuz teklif ve yüksek puanlı satıcıdan en ucuz teklif. Üçü aynı teklifse bunu açıkça yazarız; değilse aradaki farkı lira olarak gösteririz. Hangisinin sana uygun olduğuna sen karar verirsin.</p>
+
+    <h2>Platform kıyası</h2>
+    <p>Aynı model iki platformda da satılıyorsa, her platformdaki en düşük teklifi yan yana koyarız. Ana sayfadaki sayılar, iki platformda da satılan modellerin kaçında hangi platformun daha ucuz olduğunu gösterir.</p>
+
+    <h2>Takip listesi</h2>
+    <p>Ürün sayfasında "Fiyatını takip et" dediğin modeller, o günkü fiyatıyla birlikte bu tarayıcıda saklanır. Takip listesi sayfasında bugünkü en düşük fiyatla farkı görürsün. Liste sunucumuza gönderilmez; başka cihazda görünmez.</p>
+
+    <h2>Ürün fotoğrafları</h2>
+    <p>Fotoğraflar satıcıların ilanlarından gösterilir ve ürünü tanıman içindir. Renk ve aksesuarlar ilandan ilana değişebilir; satın almadan önce satıcının sayfasına bak.</p>
+
     <h2>Fiyat ne kadar taze</h2>
     <p>Her teklifin yanında son kontrol tarihi yazar. {{ cfg.stale_days_warn }} günü geçen teklif uyarı işaretiyle gösterilir. {{ cfg.stale_days_exclude }} günden eski veya stokta olmayan teklif listede kalır ama "en ucuz" hesabına girmez. Güncel teklifi kalmayan modelde fiyat göstermeyiz.</p>
 

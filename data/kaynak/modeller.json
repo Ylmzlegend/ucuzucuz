@@ -1,0 +1,592 @@
+{
+ "aciklama": "Takip edilen modeller ve kaynak ilanları. tools/build_snapshot.py bu listeyi ve tarayıcıdan toplanan ham veriyi birleştirir.",
+ "modeller": [
+  {
+   "id": "P01",
+   "kategori": "e-bisiklet",
+   "marka": "RKS",
+   "model": "RS3 Pro X",
+   "gtin": "",
+   "aciklama": "Satıcı ilanlarına göre 36 V 7,5 veya 10 Ah batarya seçenekleriyle satılıyor; batarya değeri 10 Ah'e göre.",
+   "specs": {
+    "motor_w": 250,
+    "batarya_wh": 360,
+    "menzil_km": 40,
+    "hiz_kmh": 25,
+    "agirlik_kg": 24,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/rks/rs3-pro-x-elektrikli-bisiklet-beyaz-p-315058244",
+     "not": "Renk: beyaz"
+    },
+    {
+     "yol": "/rks/rs3-pro-x-elektrikli-bisiklet-siyah-p-120306150",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/rks/rs3-pro-x-elektrikli-bisiklet-gumus-gri-p-793624670",
+     "not": "Renk: gümüş/gri"
+    },
+    {
+     "yol": "/rks/rsiii-rs3-pro-x-elektrikli-bisiklet-p-349297738",
+     "not": ""
+    },
+    {
+     "yol": "/rks/rsiii-rs3-pro-x-elektrikli-bisiklet-p-349296966",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "kategori": "e-bisiklet",
+   "marka": "RKS",
+   "model": "BN5 Pro",
+   "gtin": "",
+   "aciklama": "Satıcı ilanlarında 36 V 7,5 Ah ile 10 Ah arasında farklı batarya seçenekleri geçiyor; batarya değeri 7,5 Ah'e göre.",
+   "specs": {
+    "motor_w": 250,
+    "batarya_wh": 270,
+    "menzil_km": 35,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/rks/elektrikli-bn5-pro-katlanabilir-bisiklet-siyah-p-1161642581",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/rks/elektrikli-bn5-pro-katlanabilir-bisiklet-siyah-p-302662436",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/rks/bn5-pro-elektrikli-bisiklet-gri-p-673828062",
+     "not": "Renk: gri"
+    },
+    {
+     "yol": "/rks/bn5-pro-katlanabilir-elektrikli-bisiklet-gri-p-274260959",
+     "not": "Renk: gri"
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "kategori": "e-bisiklet",
+   "marka": "RKS",
+   "model": "Nitro Pro",
+   "gtin": "",
+   "aciklama": "Kalın tekerli katlanır model.",
+   "specs": {
+    "motor_w": 250,
+    "menzil_km": 50,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/rks/nitro-pro-katlanabilir-elektrikli-bisiklet-p-930470850",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "kategori": "e-bisiklet",
+   "marka": "Skyjet",
+   "model": "Robusto Premium",
+   "gtin": "",
+   "aciklama": "İlanlarda 750 W motor ve 48 V 13 Ah batarya yazıyor.",
+   "specs": {
+    "motor_w": 750,
+    "batarya_wh": 624,
+    "menzil_km": 45,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/skyjet/robusto-premium-elektrikli-bisiklet-750w-p-960197360",
+     "not": "Renk: beyaz"
+    },
+    {
+     "yol": "/skyjet/robusto-premium-elektrikli-bisiklet-750w-p-960197325",
+     "not": "Renk: siyah"
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "kategori": "e-bisiklet",
+   "marka": "Skyjet",
+   "model": "GTIII Pro",
+   "gtin": "",
+   "aciklama": "İlanlar ayna, çanta veya el gazı hediyesiyle satılıyor; motor gücü ilanlarda net değil.",
+   "specs": {
+    "menzil_km": 60,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/skyjet/gtiii-pro-ayna-ve-canta-hediyeli-p-1215831566",
+     "not": "Ayna ve çanta hediyeli"
+    },
+    {
+     "yol": "/skyjet/gtiii-pro-elektrikli-bisiklet-ayna-canta-ve-el-gazi-hediyeli-p-1140497601",
+     "not": "Ayna, çanta ve el gazı hediyeli"
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "kategori": "e-bisiklet",
+   "marka": "Ape Ryder",
+   "model": "Mandrill Ultra",
+   "gtin": "",
+   "aciklama": "Motor gücü ilanlarda 250 W ve 1000 W olarak farklı yazılıyor; satın almadan önce satıcıdan yazılı teyit al. Batarya 48 V 15 Ah.",
+   "specs": {
+    "batarya_wh": 720,
+    "menzil_km": 60,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/ape-ryder/mandrill-ultra-elektrikli-bisiklet-ayna-ve-canta-hediyeli-p-1215929062",
+     "not": "Ayna ve çanta hediyeli"
+    },
+    {
+     "yol": "/ape-ryder/mandrill-ultra-1000w-elektrikli-bisiklet-ayna-canta-ve-el-gazi-hediyeli-p-1128498437",
+     "not": "Ayna, çanta ve el gazı hediyeli"
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "kategori": "robot-supurge",
+   "marka": "Roborock",
+   "model": "Q8 Max Pro",
+   "gtin": "6936905901415",
+   "aciklama": "",
+   "specs": {
+    "haritalama": "Lidar",
+    "paspas": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/roborock/vacuum-q8-max-pro-robot-supurge-beyaz-p-929960380",
+     "not": "Renk: beyaz"
+    },
+    {
+     "yol": "/roborock/vacuum-q8-max-pro-robot-supurge-siyah-p-1100208587",
+     "not": "Renk: siyah"
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "kategori": "robot-supurge",
+   "marka": "Roborock",
+   "model": "S8 Pro",
+   "gtin": "6936905901545",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 10000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/roborock/s8-pro-robot-supurge-10-000-pa-titresimli-mop-beyaz-p-930469542",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "kategori": "robot-supurge",
+   "marka": "Dreame",
+   "model": "L10s Pro Gen 2",
+   "gtin": "6976233674698",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 7000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/dreame/l10s-pro-gen-2-robot-supurge-beyaz-7-000pa-emis-gucu-p-862457991",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "kategori": "robot-supurge",
+   "marka": "Xiaomi",
+   "model": "Robot Vacuum H40",
+   "gtin": "6932554432416",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 10000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/robot-vacuum-h40-akilli-robot-supurge-mop-10000pa-xiaomi-turkiye-garantili-p-969731936",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "kategori": "robot-supurge",
+   "marka": "Xiaomi",
+   "model": "Robot Vacuum 5",
+   "gtin": "6932554439897",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 20000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/robot-vacuum-5-beyaz-akilli-robot-supurge-20000-pa-emis-gucu-xiaomi-turkiye-garantili-p-1102469506",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P12",
+   "kategori": "televizyon",
+   "marka": "Xiaomi",
+   "model": "TV A Pro 55 (2026)",
+   "gtin": "",
+   "aciklama": "Bu model iki farklı barkodla satılıyor; ilan başlıkları ve özellikleri aynı.",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "QLED",
+    "yenileme_hz": 120,
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/tv-a-pro-55-2026-55-inc-140-4k-ultra-hd-qled-google-smart-tv-p-1221253135",
+     "not": ""
+    },
+    {
+     "yol": "/xiaomi/tv-a-pro-55-2026-55-140-4k-ultra-hd-qled-google-smart-120hz-game-boost-uydu-alicili-tv-p-1042492764",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "kategori": "televizyon",
+   "marka": "Xiaomi",
+   "model": "TV A 55 (2026)",
+   "gtin": "",
+   "aciklama": "Bu model iki farklı barkodla satılıyor; ilan başlıkları ve özellikleri aynı.",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "LED",
+    "yenileme_hz": 120,
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/tv-a-55-2026-55-140-4k-ultra-hd-google-smart-120hz-game-boost-airplay-destekli-uydu-alicili-tv-p-1042480233",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "kategori": "televizyon",
+   "marka": "Xiaomi",
+   "model": "TV A 65 (2026)",
+   "gtin": "",
+   "aciklama": "Bu model iki farklı barkodla satılıyor; ilan başlıkları ve özellikleri aynı.",
+   "specs": {
+    "ekran_inc": 65,
+    "cozunurluk": "4K",
+    "panel": "LED",
+    "yenileme_hz": 120,
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/tv-a-65-2026-65-165-4k-ultra-hd-google-smart-120hz-game-boost-airplay-destekli-uydu-alicili-tv-p-1042487377",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P15",
+   "kategori": "televizyon",
+   "marka": "Onvo",
+   "model": "55VQ90F3UA",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "QLED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/onvo/55vq90f3ua-55-140-ekran-uydu-alicili-4k-ultra-hd-google-smart-qled-tv-p-1071837385",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P16",
+   "kategori": "televizyon",
+   "marka": "Thomson",
+   "model": "55QG7C14",
+   "gtin": "8684659112165",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "QLED Pro",
+    "yenileme_hz": 144,
+    "smart": 1
+   },
+   "garanti_ay": 36,
+   "ty": [
+    {
+     "yol": "/thomson/55qg7c14-55-139-ekran-uydu-alicili-4k-ultra-hd-google-smart-144-hz-qled-pro-tv-p-959059130",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "kategori": "televizyon",
+   "marka": "Thomson",
+   "model": "55UG5C14",
+   "gtin": "8684659112059",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "LED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/thomson/55-139-ekran-uydu-alicili-ultra-hd-4k-google-smart-led-tv-55ug5c14-p-898510796",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P18",
+   "kategori": "televizyon",
+   "marka": "Grundig",
+   "model": "65 GQ 800A",
+   "gtin": "8690842832277",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 65,
+    "cozunurluk": "4K",
+    "panel": "QLED",
+    "smart": 1
+   },
+   "garanti_ay": 36,
+   "ty": [
+    {
+     "yol": "/grundig/65-gq-800a-65-164-ekran-uydu-alicili-4k-ultra-hd-google-smart-qled-tv-p-1099240624",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P19",
+   "kategori": "televizyon",
+   "marka": "Samsung",
+   "model": "43U8000H",
+   "gtin": "8806097966043",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 43,
+    "cozunurluk": "4K",
+    "panel": "Crystal UHD (LED)",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/samsung/crystal-uhd-43u8000h-43-109-ekran-uydu-alicili-4k-vision-ai-smart-tv-2026-p-1153332069",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P20",
+   "kategori": "e-scooter",
+   "marka": "Xiaomi",
+   "model": "Scooter 4 Pro (2. Nesil)",
+   "gtin": "6941812765760",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 400,
+    "menzil_km": 60,
+    "hiz_kmh": 25,
+    "jant_inc": 10,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/scooter-4-pro-2-nesil-turkiye-garantili-p-828226508",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P21",
+   "kategori": "e-scooter",
+   "marka": "Xiaomi",
+   "model": "Elektrikli Scooter 6 Lite",
+   "gtin": "6932554477738",
+   "aciklama": "Motor gücü ilandaki değerdir.",
+   "specs": {
+    "motor_w": 500,
+    "menzil_km": 25,
+    "hiz_kmh": 25,
+    "jant_inc": 10,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/elektrikli-scooter-6-lite-500-w-10-lastik-amortisorlu-xiaomi-turkiye-garantili-p-1150322365",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P22",
+   "kategori": "e-scooter",
+   "marka": "Xiaomi",
+   "model": "Elektrikli Scooter 6",
+   "gtin": "",
+   "aciklama": "Motor gücü ilandaki değerdir.",
+   "specs": {
+    "motor_w": 800,
+    "menzil_km": 45,
+    "hiz_kmh": 25,
+    "jant_inc": 12,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/elektrikli-scooter-6-800-w-12-lastik-cift-amortisor-xiaomi-turkiye-garantili-p-1152396099",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P23",
+   "kategori": "e-scooter",
+   "marka": "Segway",
+   "model": "Ninebot F3 Pro",
+   "gtin": "8721008535852",
+   "aciklama": "Motor gücü ilandaki değerdir; azami güç olabilir.",
+   "specs": {
+    "motor_w": 1200,
+    "menzil_km": 70,
+    "hiz_kmh": 25,
+    "jant_inc": 10,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/segway/ninebot-f3-pro-elektrikli-scooter-p-929958891",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P24",
+   "kategori": "e-scooter",
+   "marka": "Segway",
+   "model": "Ninebot E2 Plus II",
+   "gtin": "8721008535975",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 30,
+    "hiz_kmh": 25,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/segway/ninebot-e2-plus-ii-scooter-p-929946599",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "P25",
+   "kategori": "e-scooter",
+   "marka": "Segway",
+   "model": "Ninebot Max G3",
+   "gtin": "8721008535920",
+   "aciklama": "Motor gücü ilandaki değerdir; azami güç olabilir.",
+   "specs": {
+    "motor_w": 2000,
+    "menzil_km": 90,
+    "hiz_kmh": 25,
+    "jant_inc": 11,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/segway/ninebot-max-g3-elektrikli-scooter-p-942371867",
+     "not": ""
+    }
+   ]
+  }
+ ]
+}

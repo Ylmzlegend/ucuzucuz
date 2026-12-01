@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import ikon, garanti, kontrol, kargo, git with context %}
+{% from "_macros.html" import ikon, gorsel, puan, degisim, garanti, kontrol, kargo, git with context %}
 {% block head %}
 {% if ld %}
 <script type="application/ld+json">{{ ld }}</script>
@@ -12,22 +12,93 @@
     <span aria-hidden="true">/</span>
     <a href="{{ link(kat_key ~ '/') }}">{{ kat.ad }}</a>
   </nav>
-  <div class="urun-baslik">
-    <div class="urun-ikon">{{ ikon(kat.ikon) }}</div>
-    <div>
+  <div class="urun-ust">
+    <div class="urun-foto">{{ gorsel(p, 560, "foto-buyuk") }}</div>
+    <div class="urun-ust-metin">
+      <p class="urun-marka">{{ p.marka }}</p>
       <h1>{{ p.ad }}</h1>
       <p class="ozet">{{ p.ozet }}</p>
+      <ul class="cipler">
+        <li>{{ p.satici_sayisi }} güncel teklif</li>
+        {% if p.platformlar %}<li>{{ p.platformlar|join(' ve ') }}</li>{% endif %}
+        {% if p.best %}<li>{{ p.best.son_kontrol|tarih }} kontrol edildi</li>{% endif %}
+      </ul>
+      {% if p.degisim and p.degisim.fark|abs >= 1 %}{{ degisim(p) }}{% endif %}
+      <div class="urun-aksiyon">
+        {% if p.best %}
+        <button type="button" class="btn btn-ikinci btn-kucuk" data-takip-btn data-id="{{ p.id }}" data-fiyat="{{ p.best.toplam|round|int }}" aria-pressed="false">Fiyatını takip et</button>
+        {% endif %}
+        <label class="cmp"><input type="checkbox" data-cmp data-kat="{{ p.kategori }}" value="{{ p.id }}"> Karşılaştırmaya ekle</label>
+      </div>
     </div>
   </div>
 </div>
 
 <div class="wrap urun-izgara">
   <div class="urun-ana">
+    {% if p.secimler %}
+    <section aria-labelledby="h-secim">
+      <h2 id="h-secim">Önceliğine göre en iyi teklif</h2>
+      <p class="bolum-alt">En ucuz teklif her zaman en doğru teklif değildir. Garanti ve satıcı güvenilirliği önemliyse aradaki farkı burada gör.</p>
+      <div class="secim-izgara">
+        {% for s in p.secimler %}
+        <article class="secim secim-{{ s.key }}{{ ' secim-yok' if not s.o }}">
+          <h3>{{ s.ad }}</h3>
+          <p class="secim-aciklama">{{ s.aciklama }}</p>
+          {% if s.o %}
+          <p class="secim-fiyat">{{ s.o.toplam|tl }}</p>
+          <p class="secim-fark">
+            {% if s.key == 'ucuz' %}{{ 'Kargo hariç' if s.o.kargo_bilinmiyor else 'Kargo dahil' }}
+            {% elif s.o.id == p.best.id %}En ucuz teklifle aynı
+            {% else %}En ucuzdan {{ (s.o.toplam - p.best.toplam)|tl }} fazla{% endif %}
+          </p>
+          <p class="secim-satici"><strong>{{ s.o.satici.ad }}</strong> {{ puan(s.o) }}<span class="sat-tip">{{ s.o.satici.platform }}</span></p>
+          {{ git(s.o, "btn btn-kucuk btn-tam") }}
+          {% else %}
+          <p class="secim-bos">{% if s.key == 'resmi' %}Hiçbir ilanda resmi garanti yazmıyor. Almadan önce garanti kapsamını satıcıya sor.{% else %}Bu modelde puanı {{ cfg.guvenilir_puan|puan }} ve üstü olan satıcı yok.{% endif %}</p>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if p.platform_kiyas %}
+    {% set k = p.platform_kiyas %}
+    <section aria-labelledby="h-platform">
+      <h2 id="h-platform">Hangi platformda daha ucuz?</h2>
+      <div class="platform">
+        {% set enp = k.satirlar[-1].o.toplam %}
+        {% for r in k.satirlar %}
+        <div class="platform-satir{{ ' platform-ucuz' if loop.first }}">
+          <div class="platform-ad"><strong>{{ r.platform }}</strong><span class="sat-tip">{{ r.sayi }} teklif, en ucuzu {{ r.o.satici.ad }}</span></div>
+          <div class="platform-bar" aria-hidden="true"><span style="width: {{ (r.o.toplam / enp * 100)|round(1) }}%"></span></div>
+          <div class="platform-fiyat sayi">{{ r.o.toplam|tl }}{% if r.o.kargo_bilinmiyor %}<span class="sat-tip">+ kargo</span>{% endif %}</div>
+        </div>
+        {% endfor %}
+        <p class="platform-sonuc">{% if k.fark >= 1 %}Bu model şu an <strong>{{ k.ucuz|de }} {{ k.fark|tl }} daha ucuz.</strong>{% else %}İki platformda en düşük fiyat aynı.{% endif %}{% if k.kargo_belirsiz %} Kargosu belirtilmemiş ilanlarda tutara kargo eklenebilir.{% endif %}</p>
+      </div>
+    </section>
+    {% endif %}
+
     <section aria-labelledby="h-teklifler">
-      <h2 id="h-teklifler">Teklifler, kasada ödeyeceğin tutara göre</h2>
+      <h2 id="h-teklifler">Tüm teklifler, kasada ödeyeceğin tutara göre</h2>
       {% if p.teklifler %}
+      {% set platlar = p.teklifler|map(attribute='satici.platform')|unique|list %}
+      <form class="teklif-filtre" data-tfiltre data-esik="{{ cfg.guvenilir_puan }}" onsubmit="return false">
+        <fieldset class="secenekler">
+          <legend class="sr">Teklifleri süz</legend>
+          <label><input type="checkbox" name="resmi"> Resmi garantili</label>
+          <label><input type="checkbox" name="puan"> {{ cfg.guvenilir_puan|puan }}+ puanlı satıcı</label>
+          <label><input type="checkbox" name="kargo"> Kargosu ücretsiz</label>
+          {% if platlar|length > 1 %}
+          {% for pl in platlar %}<label><input type="checkbox" name="plat" value="{{ pl }}"> Yalnız {{ pl }}</label>{% endfor %}
+          {% endif %}
+        </fieldset>
+        <p class="sayac" data-tsayac aria-live="polite"></p>
+      </form>
       <div class="tablo-sar">
-      <table class="tablo">
+      <table class="tablo" data-ttablo>
         <caption class="sr">{{ p.ad }} için satıcı teklifleri, toplam maliyete göre sıralı</caption>
         <thead>
           <tr>
@@ -40,11 +111,13 @@
         </thead>
         <tbody>
           {% for o in p.teklifler %}
-          <tr class="{{ 'en-ucuz' if p.best and o.id == p.best.id }}{{ ' pasif' if not o.gecerli }}">
+          <tr class="{{ 'en-ucuz' if p.best and o.id == p.best.id }}{{ ' pasif' if not o.gecerli }}"
+              data-resmi="{{ '1' if o.garanti_tipi == 'resmi_uretici' else '0' }}" data-puan="{{ o.satici.puan or 0 }}"
+              data-kargo="{{ '0' if o.kargo == 0 else '1' }}" data-plat="{{ o.satici.platform }}">
             <td data-label="Satıcı">
               <div class="hucre">
-                <strong>{{ o.satici.ad }}</strong>
-                <span class="sat-tip">{% if o.satici.platform and o.satici.tip == 'pazaryeri' %}{{ o.satici.platform }}'un kendi satışı{% elif o.satici.platform %}{{ o.satici.platform }} satıcısı{% else %}{{ cfg.satici_tipleri[o.satici.tip] }}{% endif %}</span>
+                <span class="satici-ad"><strong>{{ o.satici.ad }}</strong> {{ puan(o) }}</span>
+                <span class="sat-tip">{% if o.satici.platform and o.satici.tip == 'pazaryeri' %}{{ o.satici.platform|in_ }} kendi satışı{% elif o.satici.platform %}{{ o.satici.platform }} satıcısı{% else %}{{ cfg.satici_tipleri[o.satici.tip] }}{% endif %}</span>
                 {{ kontrol(o) }}
                 {% if not o.stok %}<span class="rozet rozet-pasif">Stokta yok</span>
                 {% elif o.eski %}<span class="rozet rozet-pasif">Fiyat eski olabilir, en ucuz hesabına katılmadı</span>{% endif %}
@@ -65,6 +138,9 @@
         </tbody>
       </table>
       </div>
+      <p class="bos" data-tbos hidden>Bu seçimlerle eşleşen teklif yok. Bir kutuyu kaldırmayı dene.</p>
+      <button type="button" class="btn btn-ikinci btn-kucuk tumu" data-ttumu hidden></button>
+      <p class="dipnot">Satıcı puanı, satıcının kendi platformundaki puanıdır (10 üzerinden). Değerlendirme sayısı az olan satıcının puanını göstermiyoruz.</p>
       {% else %}
       <p class="bos">Bu model için henüz teklif girilmedi.</p>
       {% endif %}
@@ -75,6 +151,8 @@
       {% if p.grafik %}
       <div class="grafik-sar">{{ p.grafik }}</div>
       <p class="dipnot">Çizgi, o gün geçerli en düşük toplam fiyatı gösterir.</p>
+      {% elif p.degisim %}
+      <p class="bos">Önceki kontrolde ({{ p.degisim.tarih|tarih }}) en düşük toplam fiyat {{ p.degisim.onceki|tl }} idi, şimdi {{ p.best.toplam|tl }}. Bir haftadan uzun kayıt oluşunca burada grafik görünür.</p>
       {% else %}
       <p class="bos">Grafik için yeterli geçmiş birikmedi. Bir haftadan uzun fiyat kaydı oluşunca burada görünür.</p>
       {% endif %}
@@ -101,7 +179,7 @@
         <div><dt>Ürün fiyatı</dt><dd>{{ p.best.fiyat|tl }}</dd></div>
         <div><dt>Kargo</dt><dd>{{ kargo(p.best) }}</dd></div>
       </dl>
-      <p class="fis-satici"><strong>{{ p.best.satici.ad }}</strong>{% if p.best.satici.platform %}<span class="sat-tip">{{ p.best.satici.platform }}</span>{% endif %}</p>
+      <p class="fis-satici"><strong>{{ p.best.satici.ad }}</strong> {{ puan(p.best) }}{% if p.best.satici.platform %}<span class="sat-tip">{{ p.best.satici.platform }}</span>{% endif %}</p>
       {% if p.best.not %}<p class="teklif-not">{{ p.best.not }}</p>{% endif %}
       <p class="fis-meta">{{ garanti(p.best) }} {{ kontrol(p.best) }}</p>
       {{ git(p.best, "btn btn-ana btn-tam") }}
@@ -110,18 +188,13 @@
 
     <div class="bilgi">
       {% if p.etiket_farki %}
-      <p><strong>Etiket fiyatına aldanma.</strong> En düşük etiket fiyatı {{ p.etiket_en_dusuk.satici.ad }}'de ({{ p.etiket_en_dusuk.fiyat|tl }}), ama kargoyla {{ p.etiket_en_dusuk.toplam|tl }} ediyor. Kasada {{ p.etiket_farki|tl }} fazla ödersin.</p>
-      {% endif %}
-      {% if p.resmi_fark %}
-      <p><strong>En ucuz teklif resmi garantili değil.</strong> {{ cfg.garanti_tipleri[p.best.garanti_tipi] }} ile satılıyor. Resmi garantili en düşük teklif {{ p.best_resmi.satici.ad }}'de, {{ p.best_resmi.toplam|tl }} ({{ p.resmi_fark|tl }} daha fazla).</p>
-      {% elif not p.resmi_var %}
-      <p><strong>Resmi garantili teklif yok.</strong> Şu an hiçbir teklifte resmi garanti belirtilmiyor. Satın almadan önce garanti kapsamını satıcıya sor.</p>
+      <p><strong>Etiket fiyatına aldanma.</strong> En düşük etiket fiyatı {{ p.etiket_en_dusuk.satici.ad|de }} ({{ p.etiket_en_dusuk.fiyat|tl }}), ama kargoyla {{ p.etiket_en_dusuk.toplam|tl }} ediyor. Kasada {{ p.etiket_farki|tl }} fazla ödersin.</p>
       {% endif %}
       {% if p.deger %}
       <p>Toplam fiyat {{ kat.deger.etiket }} {{ p.deger|round(1)|num }} TL ediyor.</p>
       {% endif %}
       {% if p.fark_tl is not none %}
-      <p>En pahalı teklif {{ p.fark_tl|tl }} (%{{ p.fark_pct|round|int }}) daha yüksek.</p>
+      <p>Aynı modelin en pahalı teklifi {{ p.fark_tl|tl }} (%{{ p.fark_pct|round|int }}) daha yüksek. Doğru satıcıyı seçmek bu kadar fark ediyor.</p>
       {% endif %}
       {% if p.son30 %}
       <p>Son {{ cfg.drop_window_days }} günde en düşük toplam fiyat {{ p.son30.min|tl }} ile {{ p.son30.max|tl }} arasında kaldı, ortalaması {{ p.son30.ort|tl }}.</p>
@@ -140,7 +213,6 @@
     {% if p.yasal_not %}
     <p class="yasal">{{ p.yasal_not }}</p>
     {% endif %}
-    <p class="cmp-satir"><label class="cmp"><input type="checkbox" data-cmp data-kat="{{ p.kategori }}" value="{{ p.id }}"> Karşılaştırmaya ekle</label></p>
   </aside>
 </div>
 
@@ -151,9 +223,12 @@
     <ul class="benzer">
       {% for q in benzer %}
       <li>
-        <a href="{{ link(q.path) }}">{{ q.ad }}</a>
-        <span class="sayi">{{ q.best.toplam|tl }}</span>
-        <span class="ozet">{{ q.ozet }}</span>
+        <a class="benzer-link" href="{{ link(q.path) }}">
+          {{ gorsel(q, 200) }}
+          <span class="benzer-ad">{{ q.ad }}</span>
+          <span class="ozet">{{ q.ozet }}</span>
+          <span class="benzer-fiyat sayi">{{ q.best.toplam|tl }}</span>
+        </a>
       </li>
       {% endfor %}
     </ul>
