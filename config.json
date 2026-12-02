@@ -1,6 +1,6 @@
 {
   "site_name": "ucuzucuz",
-  "tagline": "E-bisiklet, e-scooter, robot süpürge ve televizyon fiyatlarını Trendyol ve Hepsiburada genelinde kargo dahil karşılaştır.",
+  "tagline": "E-bisiklet, robot süpürge, airfryer, kahve makinesi, televizyon ve daha fazlasının fiyatlarını Trendyol ve Hepsiburada genelinde kargo dahil karşılaştır.",
   "base_url": "https://ucuzucuz.com",
   "demo": false,
   "web_fonts": true,
@@ -241,6 +241,143 @@
         }
       ]
     },
+    "dikey-supurge": {
+      "ad": "Dikey süpürge",
+      "ikon": "supurge",
+      "baslik": "Dikey süpürge fiyatları",
+      "aciklama": "Şarjlı dikey süpürge fiyatları, Trendyol ve Hepsiburada satıcıları kargo dahil.",
+      "ozellikler": [
+        {
+          "key": "calisma_dk",
+          "ad": "Çalışma süresi",
+          "birim": "dk",
+          "tip": "sayi",
+          "iyi": "max",
+          "ozet": true,
+          "ozet_ek": "çalışma",
+          "iddia": true
+        },
+        {
+          "key": "emis_aw",
+          "ad": "Emiş gücü",
+          "birim": "AW",
+          "tip": "sayi",
+          "iyi": "max",
+          "ozet": true
+        },
+        {
+          "key": "islak",
+          "ad": "Islak temizlik",
+          "tip": "evet_hayir",
+          "ozet": true,
+          "ozet_ek": "ıslak temizlik"
+        }
+      ],
+      "filtreler": [
+        {
+          "ad": "Islak temizlik yapan",
+          "key": "islak",
+          "op": "eq",
+          "deger": 1
+        },
+        {
+          "ad": "60 dk ve üstü",
+          "key": "calisma_dk",
+          "op": "gte",
+          "deger": 60
+        }
+      ]
+    },
+    "airfryer": {
+      "ad": "Airfryer",
+      "ikon": "fritoz",
+      "baslik": "Airfryer fiyatları",
+      "aciklama": "Airfryer ve sıcak hava fritözü fiyatları, satıcılar kargo dahil karşılaştırmalı.",
+      "ozellikler": [
+        {
+          "key": "kapasite_l",
+          "ad": "Kapasite",
+          "birim": "L",
+          "tip": "sayi",
+          "iyi": "max",
+          "ozet": true
+        },
+        {
+          "key": "guc_w",
+          "ad": "Güç",
+          "birim": "W",
+          "tip": "sayi"
+        },
+        {
+          "key": "cift_hazne",
+          "ad": "Çift hazne",
+          "tip": "evet_hayir",
+          "ozet": true,
+          "ozet_ek": "çift hazneli"
+        }
+      ],
+      "filtreler": [
+        {
+          "ad": "Çift hazneli",
+          "key": "cift_hazne",
+          "op": "eq",
+          "deger": 1
+        },
+        {
+          "ad": "6 L ve üstü",
+          "key": "kapasite_l",
+          "op": "gte",
+          "deger": 6
+        }
+      ]
+    },
+    "kahve-makinesi": {
+      "ad": "Kahve makinesi",
+      "ikon": "kahve",
+      "baslik": "Kahve makinesi fiyatları",
+      "aciklama": "Espresso ve tam otomatik kahve makinesi fiyatları, satıcılar kargo dahil.",
+      "ozellikler": [
+        {
+          "key": "tam_otomatik",
+          "ad": "Tam otomatik",
+          "tip": "evet_hayir",
+          "ozet": true
+        },
+        {
+          "key": "kapsullu",
+          "ad": "Kapsüllü",
+          "tip": "evet_hayir",
+          "ozet": true
+        },
+        {
+          "key": "sut",
+          "ad": "Süt köpürtme",
+          "tip": "evet_hayir",
+          "ozet": true,
+          "ozet_ek": "süt köpürtmeli"
+        }
+      ],
+      "filtreler": [
+        {
+          "ad": "Tam otomatik",
+          "key": "tam_otomatik",
+          "op": "eq",
+          "deger": 1
+        },
+        {
+          "ad": "Kapsüllü",
+          "key": "kapsullu",
+          "op": "eq",
+          "deger": 1
+        },
+        {
+          "ad": "Süt köpürtmeli",
+          "key": "sut",
+          "op": "eq",
+          "deger": 1
+        }
+      ]
+    },
     "televizyon": {
       "ad": "Televizyon",
       "ikon": "tv",
@@ -296,6 +433,95 @@
           "key": "yenileme_hz",
           "op": "gte",
           "deger": 120
+        }
+      ]
+    },
+    "guc-istasyonu": {
+      "ad": "Güç istasyonu",
+      "ikon": "guc",
+      "baslik": "Taşınabilir güç istasyonu fiyatları",
+      "aciklama": "Taşınabilir güç istasyonu (power station) fiyatları, kapasite başına maliyetle.",
+      "ozellikler": [
+        {
+          "key": "kapasite_wh",
+          "ad": "Kapasite",
+          "birim": "Wh",
+          "tip": "sayi",
+          "iyi": "max",
+          "ozet": true
+        },
+        {
+          "key": "cikis_w",
+          "ad": "Çıkış gücü",
+          "birim": "W",
+          "tip": "sayi",
+          "iyi": "max",
+          "ozet": true
+        },
+        {
+          "key": "lifepo4",
+          "ad": "LiFePO4 batarya",
+          "tip": "evet_hayir",
+          "ozet": true,
+          "ozet_ek": "LiFePO4"
+        }
+      ],
+      "deger": {
+        "key": "kapasite_wh",
+        "etiket": "her Wh için",
+        "birim": "TL/Wh"
+      },
+      "filtreler": [
+        {
+          "ad": "1000 Wh ve üstü",
+          "key": "kapasite_wh",
+          "op": "gte",
+          "deger": 1000
+        },
+        {
+          "ad": "LiFePO4 batarya",
+          "key": "lifepo4",
+          "op": "eq",
+          "deger": 1
+        }
+      ]
+    },
+    "akilli-saat": {
+      "ad": "Akıllı saat",
+      "ikon": "saat",
+      "baslik": "Akıllı saat fiyatları",
+      "aciklama": "Akıllı saat ve bileklik fiyatları, satıcılar kargo dahil karşılaştırmalı.",
+      "ozellikler": [
+        {
+          "key": "kasa_mm",
+          "ad": "Kasa",
+          "birim": "mm",
+          "tip": "sayi",
+          "ozet": true
+        }
+      ],
+      "filtreler": []
+    },
+    "kulaklik": {
+      "ad": "Kablosuz kulaklık",
+      "ikon": "kulaklik",
+      "baslik": "Kablosuz kulaklık fiyatları",
+      "aciklama": "Kulak içi kablosuz kulaklık fiyatları, satıcılar kargo dahil karşılaştırmalı.",
+      "ozellikler": [
+        {
+          "key": "anc",
+          "ad": "Aktif gürültü engelleme",
+          "tip": "evet_hayir",
+          "ozet": true,
+          "ozet_ek": "gürültü engelleme"
+        }
+      ],
+      "filtreler": [
+        {
+          "ad": "Gürültü engellemeli",
+          "key": "anc",
+          "op": "eq",
+          "deger": 1
         }
       ]
     },

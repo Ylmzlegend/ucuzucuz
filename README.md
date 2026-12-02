@@ -1,7 +1,7 @@
 # ucuzucuz
 
-E-bisiklet, robot süpürge ve televizyon tekliflerini Trendyol ve Hepsiburada genelinde karşılaştıran statik site.
-Her teklifte toplam tutar, kargo, garanti türü ve son kontrol tarihi yazar. Sunucu ve veritabanı gerekmez.
+E-bisiklet, e-scooter, robot ve dikey süpürge, airfryer, kahve makinesi, televizyon, güç istasyonu, akıllı saat ve kablosuz kulaklık tekliflerini Trendyol ve Hepsiburada genelinde karşılaştıran statik site (10 kategori, 101 model).
+Her teklifte toplam tutar, kargo, satıcı puanı ve son kontrol tarihi yazar. Sunucu ve veritabanı gerekmez.
 
 ## Klasörler
 | Yol | Ne işe yarar |
@@ -53,7 +53,12 @@ Büyük mağazalar sunuculardan gelen otomatik istekleri engelliyor. Bu yüzden 
 14 günden eski veya stokta olmayan teklif "en ucuz" hesabına girmez. Güncelleme yapılmazsa site eski fiyatı en ucuz diye göstermez.
 
 ## Yeni ürün veya kategori eklemek
-- **Ürün:** `data/kaynak/modeller.json` dosyasına modeli ve Trendyol ilan yolunu ekle (ya da Claude'a model adını söyle). Bir sonraki güncellemede fotoğrafı ve teklifleri kendiliğinden gelir.
+- **Ürün:** `data/kaynak/modeller.json` dosyasına bir kayıt ekle (ya da Claude'a model adını söyle):
+  - `id`, `kategori`, `marka`, `model`, `specs` (kategorinin özellikleri),
+  - `ty`: Trendyol ilan yolları (`{"yol": "/marka/...-p-123", "not": ""}`),
+  - `hb_ara`: Hepsiburada'da aranacak metin, `hb_desen`: doğru ilanı seçen düzenli ifade (ör. `delta 3(?! ?(plus|max))`, Plus/Max sürümlerini dışarıda bırakır).
+
+  Bir sonraki güncellemede fotoğrafı ve teklifleri kendiliğinden gelir. Hepsiburada'da aynı ürünün farklı renk ilanları ayrı ayrı okunur; set ürünler ve aksesuarlar fiyat kuralıyla elenir.
 - **Kategori:** `config.json` → `categories` içine bir blok ekle (`ozellikler`, `filtreler`, isteğe bağlı `deger`), sonra `data/urunler/<anahtar>.csv` dosyasını aynı sütun adlarıyla oluştur. Ürünü olmayan kategori sitede görünmez. Telefon, dizüstü ve konsol tanımları hazır, yalnızca ürün bekliyor.
 
 ## Veri kuralları
@@ -62,7 +67,7 @@ Büyük mağazalar sunuculardan gelen otomatik istekleri engelliyor. Bu yüzden 
 - Hepsiburada'da ürün sayfasındaki diğer satıcılar da alınır (en ucuz 8 tanesi); satıcı bağlantısı `?magaza=` ile o satıcıyı açar.
 - Satıcı puanı platformun kendi puanıdır (10 üzerinden). Puanı 0 olan ya da 10'dan az değerlendirmesi olan satıcının puanı gösterilmez. "Güvenilir satıcı" eşiği `config.json` → `guvenilir_puan` (şu an 9,0).
 - Ürün fotoğrafı ilanın kendi görselinden gelir ve mağazanın sunucusundan küçültülmüş haliyle gösterilir. Kapatmak için `config.json` → `"gorseller": false`.
-- Garanti türü yalnızca ilanda yazıyorsa "Resmi garanti" olarak işaretlenir. Yazmıyorsa "Garanti türü belirtilmemiş" yazar.
+- Sıfır ürünlerde garanti zaten olduğu için sitede garanti türü gösterilmez. Bunun yerine her satırda en ucuz tekliften farkı yazar.
 - Fiyatı en düşük teklifin 1,5 katını aşan ya da ortancanın %60'ının altında kalan ilanlar (set ürünler, aksesuarlar, hatalı ilanlar) alınmaz.
 - Ehliyet ve plaka notları bilgilendirme amaçlıdır. Yayına almadan önce resmi mevzuattan doğrula.
 - Hata gördüğünde `build.py` hangi dosyanın kaçıncı satırında olduğunu yazar ve siteyi üretmez.

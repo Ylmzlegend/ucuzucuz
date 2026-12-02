@@ -39,6 +39,8 @@ a:hover{color:var(--blue-d)}
 .kat-serit a:hover{background:var(--mid-bg)}
 .kat-serit a .ikon{width:1.35em;height:1.35em;color:var(--blue)}
 .kat-serit a[aria-current]{background:var(--mid-bg);box-shadow:inset 0 -3px 0 var(--blue)}
+@media (min-width:900px){.kat-serit-ic{flex-wrap:wrap;overflow:visible}.kat-serit a{padding:7px 11px;font-size:.92rem}}
+@media (max-width:899px){.kat-serit-ic{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent);padding-right:40px}}
 .ust-ic{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .logo{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:800 1.5rem/1 var(--font-d);letter-spacing:-.03em}
 .logo b{color:var(--blue);font-weight:800}

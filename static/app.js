@@ -23,6 +23,15 @@
     return '<span class="foto">' + (c ? '<svg class="ikon" aria-hidden="true"><use href="#ic-' + esc(c.ikon) + '"/></svg>' : '') + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>';
   }
 
+  /* kategori şeridi: telefonda seçili kategoriyi görünür yere kaydır */
+  (function () {
+    var serit = document.querySelector('.kat-serit-ic');
+    var secili = serit && serit.querySelector('a[aria-current]');
+    if (secili && serit.scrollWidth > serit.clientWidth) {
+      serit.scrollLeft = Math.max(0, secili.offsetLeft - serit.offsetLeft - 16);
+    }
+  })();
+
   /* tarayıcı belleği: bazı ortamlarda kapalı olabilir, o zaman sessizce boş döner */
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },

@@ -43,6 +43,23 @@
   </div>
 </section>
 
+<section class="bolum bolum-ust" id="kategoriler">
+  <div class="wrap">
+    <h2>Kategoriler</h2>
+    <ul class="kat-izgara">
+      {% for a in aktif %}
+      <li>
+        <a href="{{ link(a.key ~ '/') }}">
+          <span class="kat-ikon">{{ ikon(a.kat.ikon) }}</span>
+          <span class="kat-ad">{{ a.kat.ad }}</span>
+          <span class="kat-alt">{{ a.sayi }} model</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
 {% if ucuzlayan %}
 <section class="bolum">
   <div class="wrap">
