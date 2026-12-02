@@ -18,7 +18,7 @@ Kurallar (README'deki veri kurallarıyla aynı):
   - Hepsiburada'da herkese uygulanan sepet indirimi fiyata yansır; Premium'a özel indirim yansımaz.
   - Garanti türü yalnızca ilanda yazıyorsa "resmi" olur.
   - Aynı modelin en düşük teklifinin 1,5 katından pahalı ilanlar (set, yanlış eşleşme) alınmaz.
-  - Ortancanın %60'ından ucuz ilan (aksesuar, yanlış eşleşme) da alınmaz.
+  - Ortancanın yarısından ucuz ilan (aksesuar, yanlış eşleşme) da alınmaz.
   - Puanı olmayan (0) veya 10'dan az değerlendirmeli satıcı puanı gösterilmez.
 """
 import json
@@ -34,7 +34,7 @@ RESMI_TY = re.compile(r"resmi|tr garantili|türkiye garantili", re.I)
 RESMI_BASLIK = re.compile(r"t[uü]rkiye[- ]garantili|resmi distrib[uü]t[oö]r|tr garantili", re.I)
 AKSESUAR = re.compile(r"uyumlu|kumanda|yedek parça|filtre seti", re.I)
 PAHALI_ORAN = 1.5
-UCUZ_ORAN = 0.6
+UCUZ_ORAN = 0.5
 MIN_PUAN_ADET = 10
 HB_SATICI = 8
 

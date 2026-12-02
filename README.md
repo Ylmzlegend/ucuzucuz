@@ -1,6 +1,6 @@
 # ucuzucuz
 
-E-bisiklet, e-scooter, robot ve dikey süpürge, airfryer, kahve makinesi, televizyon, güç istasyonu, akıllı saat ve kablosuz kulaklık tekliflerini Trendyol ve Hepsiburada genelinde karşılaştıran statik site (10 kategori, 101 model).
+E-bisiklet, e-scooter, robot ve dikey süpürge, airfryer, Türk kahvesi ve espresso makinesi, televizyon, güç istasyonu, akıllı saat ve kablosuz kulaklık tekliflerini Trendyol ve Hepsiburada genelinde karşılaştıran statik site (10 kategori, 245 model).
 Her teklifte toplam tutar, kargo, satıcı puanı ve son kontrol tarihi yazar. Sunucu ve veritabanı gerekmez.
 
 ## Klasörler
@@ -68,6 +68,6 @@ Büyük mağazalar sunuculardan gelen otomatik istekleri engelliyor. Bu yüzden 
 - Satıcı puanı platformun kendi puanıdır (10 üzerinden). Puanı 0 olan ya da 10'dan az değerlendirmesi olan satıcının puanı gösterilmez. "Güvenilir satıcı" eşiği `config.json` → `guvenilir_puan` (şu an 9,0).
 - Ürün fotoğrafı ilanın kendi görselinden gelir ve mağazanın sunucusundan küçültülmüş haliyle gösterilir. Kapatmak için `config.json` → `"gorseller": false`.
 - Sıfır ürünlerde garanti zaten olduğu için sitede garanti türü gösterilmez. Bunun yerine her satırda en ucuz tekliften farkı yazar.
-- Fiyatı en düşük teklifin 1,5 katını aşan ya da ortancanın %60'ının altında kalan ilanlar (set ürünler, aksesuarlar, hatalı ilanlar) alınmaz.
+- Fiyatı en düşük teklifin 1,5 katını aşan ya da ortancanın yarısının altında kalan ilanlar (set ürünler, aksesuarlar, hatalı ilanlar) alınmaz.
 - Ehliyet ve plaka notları bilgilendirme amaçlıdır. Yayına almadan önce resmi mevzuattan doğrula.
 - Hata gördüğünde `build.py` hangi dosyanın kaçıncı satırında olduğunu yazar ve siteyi üretmez.

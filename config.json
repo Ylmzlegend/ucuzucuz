@@ -186,7 +186,7 @@
       "ad": "Robot süpürge",
       "ikon": "robot",
       "baslik": "Robot süpürge fiyatları",
-      "aciklama": "Robot süpürge teklifleri, kargo dahil toplam tutara ve garanti türüne göre.",
+      "aciklama": "Robot süpürge fiyatları, satıcılar kargo dahil karşılaştırmalı.",
       "ozellikler": [
         {
           "key": "emis_pa",
@@ -335,8 +335,15 @@
       "ad": "Kahve makinesi",
       "ikon": "kahve",
       "baslik": "Kahve makinesi fiyatları",
-      "aciklama": "Espresso ve tam otomatik kahve makinesi fiyatları, satıcılar kargo dahil.",
+      "aciklama": "Türk kahvesi, espresso ve tam otomatik kahve makinesi fiyatları, satıcılar kargo dahil.",
       "ozellikler": [
+        {
+          "key": "turk_kahvesi",
+          "ad": "Türk kahvesi",
+          "tip": "evet_hayir",
+          "ozet": true,
+          "ozet_ek": "Türk kahvesi"
+        },
         {
           "key": "tam_otomatik",
           "ad": "Tam otomatik",
@@ -358,6 +365,12 @@
         }
       ],
       "filtreler": [
+        {
+          "ad": "Türk kahvesi",
+          "key": "turk_kahvesi",
+          "op": "eq",
+          "deger": 1
+        },
         {
           "ad": "Tam otomatik",
           "key": "tam_otomatik",
@@ -382,7 +395,7 @@
       "ad": "Televizyon",
       "ikon": "tv",
       "baslik": "Televizyon fiyatları",
-      "aciklama": "Televizyon teklifleri, kargo dahil toplam tutara ve garanti türüne göre.",
+      "aciklama": "Televizyon fiyatları, satıcılar kargo dahil karşılaştırmalı.",
       "ozellikler": [
         {
           "key": "ekran_inc",
@@ -506,7 +519,7 @@
       "ad": "Kablosuz kulaklık",
       "ikon": "kulaklik",
       "baslik": "Kablosuz kulaklık fiyatları",
-      "aciklama": "Kulak içi kablosuz kulaklık fiyatları, satıcılar kargo dahil karşılaştırmalı.",
+      "aciklama": "Kulak içi ve kulak üstü kablosuz kulaklık fiyatları, satıcılar kargo dahil karşılaştırmalı.",
       "ozellikler": [
         {
           "key": "anc",

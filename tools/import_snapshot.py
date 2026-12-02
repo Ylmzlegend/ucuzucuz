@@ -94,7 +94,8 @@ def main():
 
     hpath = DATA / "price_history.csv"
     old = read_table(hpath)[1] if hpath.exists() else []
-    keep = [h for h in old if (h["offer_id"], h["tarih"]) not in {(n["offer_id"], n["tarih"]) for n in hist_new}]
+    yeni = {(n["offer_id"], n["tarih"]) for n in hist_new}
+    keep = [h for h in old if (h["offer_id"], h["tarih"]) not in yeni]
     write_table(hpath, ["offer_id", "tarih", "toplam_tl"], keep + hist_new)
 
     print(f"{len(snap['urunler'])} ürün, {len(offers)} teklif, {len(sellers)} satıcı aktarıldı ({tarih}).")

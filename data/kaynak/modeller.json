@@ -38,6 +38,14 @@
     {
      "yol": "/rks/rsiii-rs3-pro-x-elektrikli-bisiklet-p-349296966",
      "not": ""
+    },
+    {
+     "yol": "/genel-markalar/rks-rs3-pro-x-elektrikli-bisiklet-siyah-36v10ah-elektrikli-bisiklet-p-143277376",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/rks/rsiii-pro-x-elektirikli-bisiklet-katlanir-mekanik-disk-beyaz-p-792481446",
+     "not": "Renk: beyaz"
     }
    ]
   },
@@ -885,6 +893,10 @@
     {
      "yol": "/philips/5000-serisi-airfryer-xxl-connected-7-2-lt-1-4-kg-rapid-air-teknolojisi-hd9285-96-p-665727352",
      "not": ""
+    },
+    {
+     "yol": "/philips/hd9285-96-airfryer-5000-serisi-xxl-connected-fritoz-siyah-p-778171180",
+     "not": ""
     }
    ],
    "hb_ara": "Philips HD9285",
@@ -1245,6 +1257,10 @@
     {
      "yol": "/nespresso/f121-lattissima-one-sut-cozumlu-kahve-makinesi-beyaz-p-158600596",
      "not": ""
+    },
+    {
+     "yol": "/nespresso/f121-latissima-one-sut-cozumlu-espresso-kahve-makinesi-siyah-p-193873922",
+     "not": ""
     }
    ],
    "hb_ara": "Nespresso F121 Lattissima One",
@@ -1265,6 +1281,10 @@
     {
      "yol": "/nespresso/d40-inissia-espresso-kahve-makinesi-siyah-p-5461796",
      "not": ""
+    },
+    {
+     "yol": "/nespresso/c40-inissia-espresso-kahve-makinesi-kirmizi-p-5461795",
+     "not": "Renk: kırmızı (C40)"
     }
    ],
    "hb_ara": "Nespresso D40 Inissia",
@@ -1598,6 +1618,10 @@
     {
      "yol": "/xiaomi/redmi-watch-5-active-gumus-akilli-saat-kalp-atisi-uyku-ve-basinc-takibi-xiaomi-tr-garantili-p-857580490",
      "not": ""
+    },
+    {
+     "yol": "/xiaomi/redmi-watch-5-active-akilli-saat-siyah-xiaomi-turkiye-garantili-sesli-gorusme-ozellikli-p-855317237",
+     "not": "Renk: siyah"
     }
    ],
    "hb_ara": "Redmi Watch 5 Active",
@@ -1616,6 +1640,10 @@
     {
      "yol": "/xiaomi/redmi-watch-5-lite-siyah-akilli-saat-sesli-gorusme-ozellikli-saglik-takibi-xiaomi-tr-garantili-p-855712643",
      "not": ""
+    },
+    {
+     "yol": "/xiaomi/redmi-watch-5-lite-altin-akilli-saat-sesli-gorusme-ozellikli-saglik-takibi-xiaomi-tr-garantili-p-855712620",
+     "not": "Renk: altın"
     }
    ],
    "hb_ara": "Redmi Watch 5 Lite",
@@ -1634,6 +1662,18 @@
     {
      "yol": "/huawei/watch-fit-4-huawei-turkiye-garantili-beyaz-p-933748717",
      "not": ""
+    },
+    {
+     "yol": "/huawei/watch-fit-4-huawei-turkiye-garantili-siyah-p-933748715",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/huawei/watch-fit-4-huawei-turkiye-garantili-gri-p-933372280",
+     "not": "Renk: gri"
+    },
+    {
+     "yol": "/huawei/watch-fit-4-huawei-turkiye-garantili-mor-p-933748716",
+     "not": "Renk: mor"
     }
    ],
    "hb_ara": "Huawei Watch Fit 4",
@@ -1653,6 +1693,10 @@
    "ty": [
     {
      "yol": "/apple/watch-se-3-gps-40mm-yildiz-isigi-aluminyum-kasa-ve-yildiz-isigi-spor-kordon-s-m-p-988035335",
+     "not": ""
+    },
+    {
+     "yol": "/apple/watch-se-3-gps-40mm-yildiz-isigi-aluminyum-kasa-ve-kum-beji-spor-kordon-s-m-p-1198475514",
      "not": ""
     }
    ],
@@ -1730,6 +1774,10 @@
     {
      "yol": "/xiaomi/redmi-watch-6-active-gece-yarisi-siyahi-1-85-amoled-18-gunluk-pil-omru-xiaomi-turkiye-garantili-p-1183846853",
      "not": ""
+    },
+    {
+     "yol": "/xiaomi/redmi-watch-6-active-mat-gumus-1-85-amoled-18-gunluk-pil-omru-xiaomi-turkiye-garantili-p-1183849739",
+     "not": "Renk: mat gümüş"
     }
    ],
    "hb_ara": "Redmi Watch 6 Active",
@@ -1826,6 +1874,18 @@
     {
      "yol": "/xiaomi/redmi-buds-6-play-siyah-kulakici-kulaklik-gurultu-onleme-bt5-4-ios-android-xiaomi-tr-garantili-p-855229295",
      "not": ""
+    },
+    {
+     "yol": "/xiaomi/redmi-buds-6-play-beyaz-kulakici-kulaklik-gurultu-engelleme-bt-5-4-tws-xiaomi-tr-garantili-p-855229283",
+     "not": "Renk: beyaz"
+    },
+    {
+     "yol": "/xiaomi/redmi-buds-6-play-mavi-kulakici-kulaklik-gurultu-engelleme-bt-5-4-tws-xiaomi-tr-garantili-p-874809775",
+     "not": "Renk: mavi"
+    },
+    {
+     "yol": "/xiaomi/redmi-buds-6-play-pembe-kulakici-kulaklik-gurultu-engelleme-bt-5-4-tws-xiaomi-tr-garantili-p-874809826",
+     "not": "Renk: pembe"
     }
    ],
    "hb_ara": "Redmi Buds 6 Play",
@@ -1846,6 +1906,10 @@
     {
      "yol": "/huawei/freebuds-se-2-bluetooth-kablosuz-kulak-ici-kulaklik-beyaz-p-761318970",
      "not": ""
+    },
+    {
+     "yol": "/huawei/freebuds-se-2-bluetooth-kablosuz-kulak-ici-kulaklik-siyah-p-838706119",
+     "not": "Renk: siyah"
     }
    ],
    "hb_ara": "Huawei FreeBuds SE 2",
@@ -1886,6 +1950,14 @@
     {
      "yol": "/anker/soundcore-p20i-kulak-ici-bluetooth-kulaklik-30-saat-calma-suresi-siyah-a3949-p-355193056",
      "not": ""
+    },
+    {
+     "yol": "/anker/soundcore-r50i-tws-kulaklik-mavi-a3949-p-811444679",
+     "not": "Soundcore R50i (aynı model), mavi"
+    },
+    {
+     "yol": "/anker/soundcore-r50i-tws-bluetooth-kablosuz-kulaklik-siyah-ios-ve-android-uyumlu-a3949-p-734504389",
+     "not": "Soundcore R50i (aynı model), siyah"
     }
    ],
    "hb_ara": "Anker Soundcore P20i",
@@ -1906,6 +1978,10 @@
     {
      "yol": "/huawei/freebuds-se-3-bluetooth-kablosuz-kulak-ici-kulaklik-seramik-bej-p-891404396",
      "not": ""
+    },
+    {
+     "yol": "/huawei/freebuds-se-3-bluetooth-kablosuz-kulak-ici-kulaklik-seramik-siyah-p-891404392",
+     "not": "Renk: siyah"
     }
    ],
    "hb_ara": "Huawei FreeBuds SE 3",
@@ -1966,6 +2042,10 @@
     {
      "yol": "/jbl/wave-beam2-kablosuz-kulakici-kulaklik-ie-pembe-p-871366278",
      "not": ""
+    },
+    {
+     "yol": "/jbl/wave-beam2-kablosuz-kulakici-kulaklik-ie-beyaz-p-871366404",
+     "not": "Renk: beyaz"
     }
    ],
    "hb_ara": "JBL Wave Beam 2",
@@ -1986,6 +2066,14 @@
     {
      "yol": "/xiaomi/redmi-buds-8-lite-siyah-kulakici-kulaklik-tws-anc-bt-5-4-xiaomi-tr-garantili-p-1081766363",
      "not": ""
+    },
+    {
+     "yol": "/xiaomi/redmi-buds-8-lite-beyaz-kulakici-kulaklik-tws-anc-bt-5-4-xiaomi-tr-garantili-p-1081766364",
+     "not": "Renk: beyaz"
+    },
+    {
+     "yol": "/xiaomi/redmi-buds-8-lite-mavi-kulakici-kulaklik-tws-anc-bt-5-4-xiaomi-tr-garantili-p-1081766362",
+     "not": "Renk: mavi"
     }
    ],
    "hb_ara": "Redmi Buds 8 Lite",
@@ -2026,6 +2114,18 @@
     {
      "yol": "/jbl/tune-flex-2-ghost-edition-true-wireless-onleyici-kulakliklar-ghost-siyah-p-886730344",
      "not": ""
+    },
+    {
+     "yol": "/jbl/tune-flex-2-ghost-edition-true-wireless-onleyici-kulakliklar-ghost-beyaz-p-886730432",
+     "not": ""
+    },
+    {
+     "yol": "/jbl/tune-flex2-nc-kulakici-tws-kulaklik-siyah-p-877698714",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/jbl/tune-flex2-nc-kulakici-tws-kulaklik-beyaz-p-877698009",
+     "not": "Renk: beyaz"
     }
    ],
    "hb_ara": "JBL Tune Flex 2",
@@ -2090,6 +2190,3194 @@
    ],
    "hb_ara": "Huawei FreeBuds SE 4",
    "hb_desen": "freebuds se 4"
+  },
+  {
+   "id": "P102",
+   "kategori": "robot-supurge",
+   "marka": "Roborock",
+   "model": "Qrevo L",
+   "gtin": "6936905901682",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 10000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/roborock/qrevo-l-mop-yikamali-cop-istasyonlu-robot-supurge-10-000-pa-doner-mop-beyaz-p-885705284",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Roborock Qrevo L",
+   "hb_desen": "qrevo l(?![a-z0-9])(?! ?pro)"
+  },
+  {
+   "id": "P103",
+   "kategori": "robot-supurge",
+   "marka": "Xiaomi",
+   "model": "Robot Vacuum S10+",
+   "gtin": "6934177794025",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 4000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/s10-plus-beyaz-mop-robot-supurge-p-733153362",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi Robot Vacuum S10+",
+   "hb_desen": "s10 ?(\\+|plus)"
+  },
+  {
+   "id": "P104",
+   "kategori": "robot-supurge",
+   "marka": "Xiaomi",
+   "model": "Robot Vacuum S10T",
+   "gtin": "6934177776823",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 8000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-p-458904548",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi Robot Vacuum S10T",
+   "hb_desen": "s10 ?t(?![a-z0-9])"
+  },
+  {
+   "id": "P105",
+   "kategori": "robot-supurge",
+   "marka": "Xiaomi",
+   "model": "Robot Vacuum X10",
+   "gtin": "6934177785320",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 4000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/robot-vacuum-x10-cop-istasyonlu-akilli-robot-supurge-xiaomi-turkiye-garantili-p-732028285",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi Robot Vacuum X10",
+   "hb_desen": "vacuum x10(?![a-z0-9+])(?! ?plus)"
+  },
+  {
+   "id": "P106",
+   "kategori": "robot-supurge",
+   "marka": "Philips",
+   "model": "7000 Serisi HomeRun Aqua XU7000/01",
+   "gtin": "8720389022197",
+   "aciklama": "",
+   "specs": {
+    "paspas": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/7000-serisi-homerun-aqua-islak-kuru-robot-supurge-sarj-istasyonlu-xu7000-01-p-683847607",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips XU7000",
+   "hb_desen": "xu7000 ?01"
+  },
+  {
+   "id": "P107",
+   "kategori": "robot-supurge",
+   "marka": "Xiaomi",
+   "model": "Robot Vacuum X20 Max",
+   "gtin": "6941812777206",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 8000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/robot-vacuum-x20-max-akilli-robot-supurge-ve-mop-8000pa-siyah-xiaomi-turkiye-garantili-p-886990968",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi Robot Vacuum X20 Max",
+   "hb_desen": "x20 ?max"
+  },
+  {
+   "id": "P108",
+   "kategori": "robot-supurge",
+   "marka": "Philips",
+   "model": "2000 Serisi XU2000/22",
+   "gtin": "8720389048234",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/2000-serisi-robot-supurge-beyaz-xu2000-22-beyaz-p-874355232",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips XU2000",
+   "hb_desen": "xu2000"
+  },
+  {
+   "id": "P109",
+   "kategori": "robot-supurge",
+   "marka": "Philips",
+   "model": "2000 Serisi HomeRun XU2100/20",
+   "gtin": "8720389037856",
+   "aciklama": "",
+   "specs": {
+    "paspas": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/2000-serisi-islak-kuru-moplu-istasyonlu-robot-supurge-homerun-uygulamasi-xu2100-20-p-854134769",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips XU2100",
+   "hb_desen": "xu2100"
+  },
+  {
+   "id": "P110",
+   "kategori": "robot-supurge",
+   "marka": "Dreame",
+   "model": "L40 Ultra CE",
+   "gtin": "6977328066114",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 13000,
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/dreame/l40-ultra-ce-robot-supurge-beyaz-13-000pa-emis-gucu-ozel-hali-temizligi-stratejisi-gucu-p-952228702",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Dreame L40 Ultra",
+   "hb_desen": "l40 ultra"
+  },
+  {
+   "id": "P111",
+   "kategori": "robot-supurge",
+   "marka": "Ecovacs",
+   "model": "Deebot N10",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 4300,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/ecovacs/deebot-n10-beyaz-robot-supurge-ve-paspas-4300-pa-emis-gucu-p-864973456",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Ecovacs Deebot N10",
+   "hb_desen": "deebot n10(?![a-z0-9+])(?! ?plus)"
+  },
+  {
+   "id": "P112",
+   "kategori": "robot-supurge",
+   "marka": "Dreame",
+   "model": "D9 Max Gen 2",
+   "gtin": "6976233677064",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 6000,
+    "haritalama": "Lidar",
+    "paspas": 1,
+    "istasyon": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/dreame/d9-max-gen-2-robot-supurge-siyah-6-000pa-emis-gucu-p-858970420",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Dreame D9 Max Gen 2",
+   "hb_desen": "d9 max gen ?2"
+  },
+  {
+   "id": "P113",
+   "kategori": "robot-supurge",
+   "marka": "Roborock",
+   "model": "S9",
+   "gtin": "6936905905970",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 13000,
+    "paspas": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/roborock/s9-robot-supurge-13-000-pa-titresimli-mop-beyaz-p-1147165093",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Roborock S9",
+   "hb_desen": "roborock s9(?![a-z0-9])(?! ?(maxv|pro|ultra))"
+  },
+  {
+   "id": "P114",
+   "kategori": "robot-supurge",
+   "marka": "Roborock",
+   "model": "Qrevo CurvX",
+   "gtin": "6936905902788",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 22000,
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/roborock/qrevo-curvx-mop-yikamali-cop-istasyonlu-robot-supurge-22-000-pa-doner-mop-beyaz-p-976231698",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Roborock Qrevo CurvX",
+   "hb_desen": "curv ?x"
+  },
+  {
+   "id": "P115",
+   "kategori": "robot-supurge",
+   "marka": "Dreame",
+   "model": "L10s Plus",
+   "gtin": "6976233674261",
+   "aciklama": "",
+   "specs": {
+    "paspas": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/dreame/l10s-plus-robot-supurge-beyaz-p-864914762",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Dreame L10s Plus",
+   "hb_desen": "l10s plus"
+  },
+  {
+   "id": "P116",
+   "kategori": "robot-supurge",
+   "marka": "Roborock",
+   "model": "Qrevo C Pro",
+   "gtin": "6936905903792",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 18500,
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/roborock/qrevo-c-pro-mop-yikamali-cop-istasyonlu-robot-supurge-18-500-pa-doner-mop-beyaz-p-1084757322",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Roborock Qrevo C Pro",
+   "hb_desen": "qrevo c pro"
+  },
+  {
+   "id": "P117",
+   "kategori": "robot-supurge",
+   "marka": "Roborock",
+   "model": "Saros 10",
+   "gtin": "6970995783612",
+   "aciklama": "",
+   "specs": {
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/roborock/saros-10-akilli-robot-supurge-beyaz-p-902387525",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Roborock Saros 10",
+   "hb_desen": "saros 10(?![0-9r])"
+  },
+  {
+   "id": "P118",
+   "kategori": "robot-supurge",
+   "marka": "Roborock",
+   "model": "Qrevo 2 Pro",
+   "gtin": "6936905906915",
+   "aciklama": "",
+   "specs": {
+    "emis_pa": 25000,
+    "paspas": 1,
+    "istasyon": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/roborock/qrevo-2-pro-mop-yikamali-cop-istasyonlu-robot-supurge-25-000-pa-doner-mop-beyaz-p-1176684597",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Roborock Qrevo 2 Pro",
+   "hb_desen": "qrevo 2 pro"
+  },
+  {
+   "id": "P122",
+   "kategori": "televizyon",
+   "marka": "Onvo",
+   "model": "65VQ90F3UA",
+   "gtin": "8682655704117",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 65,
+    "cozunurluk": "4K",
+    "panel": "QLED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/onvo/65vq90f3ua-65-165-ekran-uydu-alicili-4k-ultra-hd-google-smart-qled-tv-p-1071690780",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Onvo 65VQ90F3UA",
+   "hb_desen": "65vq90f3ua"
+  },
+  {
+   "id": "P124",
+   "kategori": "televizyon",
+   "marka": "iFFALCON",
+   "model": "55U75A",
+   "gtin": "6971159303486",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "QLED",
+    "yenileme_hz": 144,
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/iffalcon/55u75a-55-inc-akilli-tv-4k-qled-google-tv-144hz-yenileme-hizi-2026-model-p-1083670630",
+     "not": ""
+    }
+   ],
+   "hb_ara": "iFFALCON 55U75A",
+   "hb_desen": "55u75a"
+  },
+  {
+   "id": "P125",
+   "kategori": "televizyon",
+   "marka": "iFFALCON",
+   "model": "65U95A",
+   "gtin": "6971159304162",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 65,
+    "cozunurluk": "4K",
+    "panel": "QD-Mini LED",
+    "yenileme_hz": 144,
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/iffalcon/65u95a-65-inc-akilli-tv-qd-mini-led-google-tv-144hz-yenileme-hizi-2026-model-p-1083670642",
+     "not": ""
+    }
+   ],
+   "hb_ara": "iFFALCON 65U95A",
+   "hb_desen": "65u95a"
+  },
+  {
+   "id": "P127",
+   "kategori": "televizyon",
+   "marka": "TCL",
+   "model": "55Q6C",
+   "gtin": "6921732890926",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "QD-Mini LED",
+    "yenileme_hz": 120,
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/tcl/55q6c-55-139-ekran-uydu-alicili-4k-ultra-hd-smart-qd-mini-led-google-tv-p-940343532",
+     "not": ""
+    }
+   ],
+   "hb_ara": "TCL 55Q6C",
+   "hb_desen": "55q6c"
+  },
+  {
+   "id": "P128",
+   "kategori": "televizyon",
+   "marka": "TCL",
+   "model": "32S5K",
+   "gtin": "6921732894139",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 32,
+    "cozunurluk": "Full HD",
+    "panel": "QLED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/tcl/32s5k-full-hd-32-82-ekran-uydu-alicili-google-smart-qled-tv-p-1042706472",
+     "not": ""
+    }
+   ],
+   "hb_ara": "TCL 32S5K",
+   "hb_desen": "32s5k"
+  },
+  {
+   "id": "P129",
+   "kategori": "televizyon",
+   "marka": "Vestel",
+   "model": "55UV9750",
+   "gtin": "8698902009010",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "LED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/vestel/tv-55uv9750-55-4k-smart-vidaa-tv-p-946271955",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Vestel 55UV9750",
+   "hb_desen": "55uv9750"
+  },
+  {
+   "id": "P130",
+   "kategori": "televizyon",
+   "marka": "Xiaomi",
+   "model": "TV A Pro 65 (2026)",
+   "gtin": "6941948705067",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 65,
+    "cozunurluk": "4K",
+    "panel": "QLED",
+    "yenileme_hz": 120,
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/tv-a-pro-65-2026-65-165-4k-ultra-hd-qled-google-smart-120hz-game-boost-uydu-alicili-tv-p-1042491947",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi TV A Pro 65 2026",
+   "hb_desen": "a pro 65 2026"
+  },
+  {
+   "id": "P131",
+   "kategori": "televizyon",
+   "marka": "Samsung",
+   "model": "50U8000H",
+   "gtin": "8806097966067",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 50,
+    "cozunurluk": "4K",
+    "panel": "LED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/samsung/crystal-uhd-50u8000h-50-127-ekran-uydu-alicili-4k-vision-ai-smart-tv-2026-p-1153332068",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Samsung 50U8000H",
+   "hb_desen": "50u8000h"
+  },
+  {
+   "id": "P132",
+   "kategori": "televizyon",
+   "marka": "Samsung",
+   "model": "65U8000H",
+   "gtin": "8806097966074",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 65,
+    "cozunurluk": "4K",
+    "panel": "LED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/samsung/crystal-uhd-65u8000h-65-165-ekran-uydu-alicili-4k-vision-ai-smart-tv-2026-p-1153332062",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Samsung 65U8000H",
+   "hb_desen": "65u8000h"
+  },
+  {
+   "id": "P135",
+   "kategori": "televizyon",
+   "marka": "LG",
+   "model": "55UA84006LB",
+   "gtin": "8806096540169",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "LED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/lg/55ua84006lb-55-139-ekran-uydu-alicili-4k-ultra-hd-smart-led-televizyon-p-1061934248",
+     "not": ""
+    }
+   ],
+   "hb_ara": "LG 55UA84006LB",
+   "hb_desen": "55ua84006"
+  },
+  {
+   "id": "P136",
+   "kategori": "televizyon",
+   "marka": "LG",
+   "model": "65QNED80T",
+   "gtin": "8806096019887",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 65,
+    "cozunurluk": "4K",
+    "panel": "QNED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/lg/65qned80t-65-inc-165-ekran-4k-smart-ai-sihirli-kumanda-hdr10-webos24-qned-tv-p-834516293",
+     "not": ""
+    }
+   ],
+   "hb_ara": "LG 65QNED80T",
+   "hb_desen": "65qned80t"
+  },
+  {
+   "id": "P138",
+   "kategori": "televizyon",
+   "marka": "Philips",
+   "model": "55PUS7009",
+   "gtin": "8718863044445",
+   "aciklama": "",
+   "specs": {
+    "ekran_inc": 55,
+    "cozunurluk": "4K",
+    "panel": "LED",
+    "smart": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/55pus7009-62-55-139-ekran-ultra-hd-4k-smart-led-tv-p-849939613",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips 55PUS7009",
+   "hb_desen": "55pus7009"
+  },
+  {
+   "id": "P142",
+   "kategori": "e-bisiklet",
+   "marka": "Volta",
+   "model": "VB2 Pro",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 90,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/volta/vb2-pro-elektrikli-bisiklet-p-276298267",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Volta VB2 Pro",
+   "hb_desen": "vb ?2 ?pro"
+  },
+  {
+   "id": "P144",
+   "kategori": "e-bisiklet",
+   "marka": "RKS",
+   "model": "XS35",
+   "gtin": "86865459656",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 40,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/rks/xs-35-elektirikli-bisiklet-siyah-p-852268135",
+     "not": ""
+    }
+   ],
+   "hb_ara": "RKS XS35 elektrikli bisiklet",
+   "hb_desen": "xs ?35"
+  },
+  {
+   "id": "P145",
+   "kategori": "e-bisiklet",
+   "marka": "Volta",
+   "model": "VB4",
+   "gtin": "8683331703073",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 50,
+    "hiz_kmh": 25,
+    "jant_inc": 26,
+    "katlanabilir": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/volta/vb4-elektrikli-bisiklet-p-870382921",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Volta VB4 elektrikli bisiklet",
+   "hb_desen": "vb ?4(?![0-9])"
+  },
+  {
+   "id": "P146",
+   "kategori": "e-bisiklet",
+   "marka": "OLA",
+   "model": "Electrofold EFB3 Dynamic",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 45,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/ola/electrofold-efb3-dynamic-elektrikli-katlanabilir-bisiklet-20-p-941299055",
+     "not": ""
+    }
+   ],
+   "hb_ara": "OLA Electrofold EFB3",
+   "hb_desen": "efb ?3"
+  },
+  {
+   "id": "P147",
+   "kategori": "e-bisiklet",
+   "marka": "RKS",
+   "model": "RSI X Pro",
+   "gtin": "8683145901252",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 35,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/rks/rsi-x-pro-elektrikli-katlanir-bisiklet-p-764502998",
+     "not": ""
+    },
+    {
+     "yol": "/rks-elektrikli-bisiklet/rsi-x-pro-elektrikli-katlanir-bisiklet-beyaz-p-770035696",
+     "not": "Renk: beyaz"
+    }
+   ],
+   "hb_ara": "RKS RSI X Pro",
+   "hb_desen": "rsi x ?pro"
+  },
+  {
+   "id": "P148",
+   "kategori": "e-bisiklet",
+   "marka": "Xiaomi",
+   "model": "Smart Katlanabilir Elektrikli Bisiklet",
+   "gtin": "6934177718731",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 40,
+    "hiz_kmh": 25,
+    "jant_inc": 16,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/smart-akilli-elektrikli-katlanabilir-bisiklet-p-837814205",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi katlanabilir elektrikli bisiklet",
+   "hb_desen": "xiaomi.*(bisiklet|bike)"
+  },
+  {
+   "id": "P149",
+   "kategori": "e-bisiklet",
+   "marka": "OLA",
+   "model": "Electrofold EFD1 Carbon",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 45,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/ola/electrofold-efd1-carbon-design-katlanabilir-elektrikli-bisiklet-20-p-944413461",
+     "not": ""
+    }
+   ],
+   "hb_ara": "OLA Electrofold EFD1",
+   "hb_desen": "efd ?1"
+  },
+  {
+   "id": "P150",
+   "kategori": "e-bisiklet",
+   "marka": "Ape Ryder",
+   "model": "Buffalo",
+   "gtin": "8683145902778",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 80,
+    "hiz_kmh": 25,
+    "jant_inc": 27.5,
+    "katlanabilir": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/ape/ryder-buffalo-elektrikli-bisiklet-p-847243110",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Ape Ryder Buffalo",
+   "hb_desen": "buffalo"
+  },
+  {
+   "id": "P151",
+   "kategori": "e-bisiklet",
+   "marka": "Volta",
+   "model": "VB1 Neo",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 30,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/volta/vb1-neo-elektrikli-bisiklet-p-871449769",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Volta VB1 Neo",
+   "hb_desen": "vb ?1 ?neo"
+  },
+  {
+   "id": "P152",
+   "kategori": "e-bisiklet",
+   "marka": "Ape Ryder",
+   "model": "Genon Ultra",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 50,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/ape-ryder/genon-ultra-elektrikli-bisiklet-ayna-canta-ve-el-gazi-hediyeli-p-1129354562",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Ape Ryder Genon Ultra",
+   "hb_desen": "genon"
+  },
+  {
+   "id": "P153",
+   "kategori": "e-bisiklet",
+   "marka": "RKS",
+   "model": "La Rose (RD5)",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 35,
+    "hiz_kmh": 25,
+    "jant_inc": 20,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/rks-elektrikli-bisiklet/rks-la-rose-rd5-elektrikli-bisiklet-p-835937846",
+     "not": ""
+    }
+   ],
+   "hb_ara": "RKS La Rose elektrikli bisiklet",
+   "hb_desen": "la rose|rd5"
+  },
+  {
+   "id": "P154",
+   "kategori": "e-scooter",
+   "marka": "Onvo",
+   "model": "OV-012",
+   "gtin": "8682655701032",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 800,
+    "menzil_km": 40,
+    "hiz_kmh": 25,
+    "jant_inc": 10,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/onvo/ov-012-800-w-elektrikli-scooter-p-308407140",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Onvo OV-012 elektrikli scooter",
+   "hb_desen": "ov ?012(?! ?x)(?!.*koltuk)"
+  },
+  {
+   "id": "P155",
+   "kategori": "e-scooter",
+   "marka": "Onvo",
+   "model": "OV-013X Plus",
+   "gtin": "8682655702472",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 2000,
+    "menzil_km": 50,
+    "jant_inc": 10,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/onvo/ov-013x-plus-2000w-elektrikli-scooter-p-823049662",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Onvo OV-013X Plus",
+   "hb_desen": "ov ?013 ?x ?plus"
+  },
+  {
+   "id": "P156",
+   "kategori": "e-scooter",
+   "marka": "Onvo",
+   "model": "OV-007X",
+   "gtin": "8682655703233",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 500,
+    "menzil_km": 25,
+    "hiz_kmh": 25,
+    "jant_inc": 8,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/onvo/ov-007x-500-w-elektrikli-scooter-p-920053876",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Onvo OV-007X",
+   "hb_desen": "ov ?007 ?x"
+  },
+  {
+   "id": "P157",
+   "kategori": "e-scooter",
+   "marka": "Onvo",
+   "model": "OV-012 X Plus",
+   "gtin": "8682655701727",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 1600,
+    "menzil_km": 50,
+    "jant_inc": 10,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/onvo/ov-012-x-plus-1600-w-elektrikli-scooter-p-734334179",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Onvo OV-012 X Plus",
+   "hb_desen": "ov ?012 ?x ?plus"
+  },
+  {
+   "id": "P158",
+   "kategori": "e-scooter",
+   "marka": "Onvo",
+   "model": "MX-03",
+   "gtin": "8682655704353",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 2400,
+    "menzil_km": 50,
+    "hiz_kmh": 25,
+    "jant_inc": 11,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/onvo/mx-03-2400w-elektrikli-scooter-mx2026-serisi-p-1112602019",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Onvo MX-03",
+   "hb_desen": "mx ?03(?![0-9])"
+  },
+  {
+   "id": "P159",
+   "kategori": "e-scooter",
+   "marka": "Onvo",
+   "model": "MX-01",
+   "gtin": "8682655704339",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 800,
+    "menzil_km": 35,
+    "hiz_kmh": 25,
+    "jant_inc": 10,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/onvo/mx-01-800w-elektrikli-scooter-mx2026-serisi-p-1110552297",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Onvo MX-01",
+   "hb_desen": "mx ?01(?![0-9])"
+  },
+  {
+   "id": "P160",
+   "kategori": "e-scooter",
+   "marka": "Onvo",
+   "model": "RX-04",
+   "gtin": "8682655702571",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 2400,
+    "menzil_km": 50,
+    "hiz_kmh": 25,
+    "jant_inc": 11,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/onvo/rx-04-2400w-elektrikli-scooter-p-871371571",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Onvo RX-04",
+   "hb_desen": "rx ?04(?![0-9])"
+  },
+  {
+   "id": "P161",
+   "kategori": "e-scooter",
+   "marka": "Segway",
+   "model": "Ninebot ZT3 Pro",
+   "gtin": "8721008535777",
+   "aciklama": "",
+   "specs": {
+    "menzil_km": 70,
+    "hiz_kmh": 25,
+    "jant_inc": 11,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/segway/zt3-pro-elektrikli-scooter-p-929959838",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Segway ZT3 Pro",
+   "hb_desen": "zt3 ?pro"
+  },
+  {
+   "id": "P162",
+   "kategori": "e-scooter",
+   "marka": "Navee",
+   "model": "GT3",
+   "gtin": "6975293679827",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 700,
+    "menzil_km": 45,
+    "hiz_kmh": 25,
+    "jant_inc": 10,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/navee/gt3-elektrikli-scooter-700w-guc-50-km-menzil-18-egim-perf-25-km-hiz-tcs-cift-suspansiyon-p-940628922",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Navee GT3",
+   "hb_desen": "gt ?3(?![0-9])"
+  },
+  {
+   "id": "P164",
+   "kategori": "e-scooter",
+   "marka": "Piranha",
+   "model": "5020M",
+   "gtin": "8681438197672",
+   "aciklama": "",
+   "specs": {
+    "motor_w": 800,
+    "batarya_wh": 499,
+    "menzil_km": 40,
+    "hiz_kmh": 25,
+    "katlanabilir": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/piranha/5020m-800w-elektrikli-scooter-48v-10-4ah-40-km-menzil-katlanabilir-led-aydinlatma-sinyal-p-1151740456",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Piranha 5020M scooter",
+   "hb_desen": "5020 ?m"
+  },
+  {
+   "id": "P165",
+   "kategori": "kahve-makinesi",
+   "marka": "Karaca",
+   "model": "Hatır Közde Türk Kahve Makinesi",
+   "gtin": "8683650126492",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 1,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/karaca/hatir-kozde-turk-kahvesi-ve-turk-kahve-makinesi-shiny-black-5-fincan-kapasiteli-bol-kopuklu-p-469609098",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/karaca/hatir-kozde-turk-kahvesi-ve-turk-kahve-makinesi-kirmizi-5-fincan-kapasiteli-bol-kopuklu-p-469611709",
+     "not": "Renk: kırmızı"
+    },
+    {
+     "yol": "/karaca/hatir-kozde-turk-kahvesi-ve-turk-kahve-makinesi-krem-5-fincan-kapasiteli-bol-kopuklu-p-469611211",
+     "not": "Renk: krem"
+    }
+   ],
+   "hb_ara": "Karaca Hatır Közde Türk Kahve Makinesi",
+   "hb_desen": "hatir kozde turk"
+  },
+  {
+   "id": "P166",
+   "kategori": "kahve-makinesi",
+   "marka": "Arzum",
+   "model": "OK004 Okka Minio",
+   "gtin": "8693184953655",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 1,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arzum/ok004-okka-minio-turk-kahvesi-makinesi-tasma-onleyici-sistem-4-fincan-kapasiteli-bakir-p-146157",
+     "not": "Renk: bakır"
+    },
+    {
+     "yol": "/arzum/ok004-okka-minio-turk-kahvesi-makinesi-tasma-onleyici-sistem-4-fincan-kapasiteli-krom-p-415310",
+     "not": "Renk: krom"
+    }
+   ],
+   "hb_ara": "Arzum OK004 Okka Minio",
+   "hb_desen": "ok004|okka minio(?! ?(pro|duo))"
+  },
+  {
+   "id": "P167",
+   "kategori": "kahve-makinesi",
+   "marka": "Karaca",
+   "model": "Hatır Hüp Düet",
+   "gtin": "8683650194040",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 1,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/karaca/hatir-hup-duet-10-fincan-kapasiteli-bol-kopuklu-aromali-kozde-ve-turk-kahve-makinesi-uzay-gr-p-770205416",
+     "not": "Renk: uzay grisi"
+    },
+    {
+     "yol": "/karaca/hatir-hup-duet-10-fincan-kapasiteli-bol-kopuklu-aromali-kozde-ve-turk-kahve-makinesi-krem-p-770205523",
+     "not": "Renk: krem"
+    }
+   ],
+   "hb_ara": "Karaca Hatır Hüp Düet",
+   "hb_desen": "hup duet(?! ?aroma)"
+  },
+  {
+   "id": "P168",
+   "kategori": "kahve-makinesi",
+   "marka": "Philips",
+   "model": "5000 Serisi Türk Kahvesi Makinesi HDA150",
+   "gtin": "8720389030574",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 1,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/5000-serisi-turk-kahvesi-makinesi-kozde-turk-kahvesi-pisirme-fonksiyonu-hda150-61-p-782571761",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips HDA150 Türk Kahvesi Makinesi",
+   "hb_desen": "hda150|5000 serisi turk kahve"
+  },
+  {
+   "id": "P169",
+   "kategori": "kahve-makinesi",
+   "marka": "Arzum",
+   "model": "OK0010 Okka Minio Pro",
+   "gtin": "8693184910269",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 1,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arzum/ok0010-okka-minio-pro-turk-kahvesi-makinesi-tasma-onleyici-sistem-4-fincan-kapasiteli-krom-p-33714316",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Arzum OK0010 Okka Minio Pro",
+   "hb_desen": "ok0010|okka minio pro"
+  },
+  {
+   "id": "P170",
+   "kategori": "kahve-makinesi",
+   "marka": "Arzum",
+   "model": "OK006 Okka Minio Duo",
+   "gtin": "8693184960257",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 1,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arzum/ok006-okka-minio-duo-turk-kahvesi-makinesi-tasma-onleyici-sistem-8-fincan-kapasiteli-bakir-p-6109028",
+     "not": "Renk: bakır"
+    },
+    {
+     "yol": "/arzum/ok006-okka-minio-duo-turk-kahvesi-makinesi-tasma-onleyici-sistem-8-fincan-kapasiteli-krom-p-6109032",
+     "not": "Renk: krom"
+    }
+   ],
+   "hb_ara": "Arzum OK006 Okka Minio Duo",
+   "hb_desen": "ok006|okka minio duo"
+  },
+  {
+   "id": "P171",
+   "kategori": "kahve-makinesi",
+   "marka": "Arçelik",
+   "model": "TKM 9961 S",
+   "gtin": "8690769022418",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 1,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arcelik/tkm-9961-s-turk-kahve-makinesi-p-131413886",
+     "not": ""
+    },
+    {
+     "yol": "/arcelik/tkm-9961-s-siyah-celik-ikili-turk-kahve-makinesi-p-32589416",
+     "not": "Renk: siyah"
+    }
+   ],
+   "hb_ara": "Arçelik TKM 9961",
+   "hb_desen": "tkm ?9961"
+  },
+  {
+   "id": "P172",
+   "kategori": "kahve-makinesi",
+   "marka": "Grundig",
+   "model": "TCM 7061 D",
+   "gtin": "8690842413780",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 1,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/grundig/tcm-7061-d-turk-kahvesi-makinesi-p-67384940",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Grundig TCM 7061",
+   "hb_desen": "tcm ?7061"
+  },
+  {
+   "id": "P173",
+   "kategori": "kahve-makinesi",
+   "marka": "Karaca",
+   "model": "Hatır Perfetto",
+   "gtin": "8683650408857",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 1,
+    "tam_otomatik": 0,
+    "kapsullu": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/karaca/hatir-perfetto-dijital-ve-dokunmatik-ekranli-celik-cezveli-espresso-ve-turk-kahve-makinesi-p-1055210622",
+     "not": ""
+    },
+    {
+     "yol": "/karaca/hatir-perfetto-dijital-ve-dokunmatik-ekranli-celik-cezveli-espresso-ve-turk-kahve-makinesi-starlight-p-1129769423",
+     "not": "Renk: yıldız ışığı"
+    }
+   ],
+   "hb_ara": "Karaca Hatır Perfetto",
+   "hb_desen": "perfetto"
+  },
+  {
+   "id": "P174",
+   "kategori": "kahve-makinesi",
+   "marka": "Philips",
+   "model": "5500 Serisi LatteGo EP5543",
+   "gtin": "8720389032363",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 1,
+    "kapsullu": 0,
+    "sut": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/5500-serisi-lattego-tam-otomatik-espresso-makinesi-20-sicak-ve-soguk-icecek-ep5543-80-p-825162534",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips EP5543",
+   "hb_desen": "ep5543"
+  },
+  {
+   "id": "P175",
+   "kategori": "kahve-makinesi",
+   "marka": "Philips",
+   "model": "EP5441/50",
+   "gtin": "8710103931317",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 1,
+    "kapsullu": 0,
+    "sut": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/ep5441-50-tam-otomatik-espresso-makinesi-siyah-p-1019187463",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips EP5441",
+   "hb_desen": "ep5441"
+  },
+  {
+   "id": "P176",
+   "kategori": "kahve-makinesi",
+   "marka": "Beko",
+   "model": "CaffeExperto CEP 5304 X",
+   "gtin": "8690842569883",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/beko/caffee-experto-cep-5304-x-yari-otomatik-espresso-makinesi-p-765701516",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Beko CEP 5304 X",
+   "hb_desen": "cep ?5304"
+  },
+  {
+   "id": "P177",
+   "kategori": "kahve-makinesi",
+   "marka": "Grundig",
+   "model": "Delisia KSM 6430",
+   "gtin": "4013833070382",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 0,
+    "kapsullu": 1,
+    "sut": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/grundig/ksm-6430-delisia-coffee-yari-otomatik-kapsullu-sut-hazneli-espresso-makinesi-p-852728087",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Grundig KSM 6430",
+   "hb_desen": "ksm ?6430"
+  },
+  {
+   "id": "P178",
+   "kategori": "kahve-makinesi",
+   "marka": "Grundig",
+   "model": "Delisia KSM 5330",
+   "gtin": "4013833065463",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/grundig/ksm-5330-delisia-coffee-yari-otomatik-sut-hazneli-espresso-makinesi-p-769952899",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Grundig KSM 5330",
+   "hb_desen": "ksm ?5330"
+  },
+  {
+   "id": "P179",
+   "kategori": "kahve-makinesi",
+   "marka": "Grundig",
+   "model": "KVA 6530",
+   "gtin": "4013833077008",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 1,
+    "kapsullu": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/grundig/kva-6530-tam-otomatik-espresso-makinesi-p-979557785",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Grundig KVA 6530",
+   "hb_desen": "kva ?6530"
+  },
+  {
+   "id": "P180",
+   "kategori": "kahve-makinesi",
+   "marka": "Grundig",
+   "model": "Delisia KVA 8230",
+   "gtin": "4013833065258",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 1,
+    "kapsullu": 0,
+    "sut": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/grundig/kva-8230-delisia-coffee-tam-otomatik-espresso-makinesi-inox-p-896480426",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Grundig KVA 8230",
+   "hb_desen": "kva ?8230"
+  },
+  {
+   "id": "P181",
+   "kategori": "kahve-makinesi",
+   "marka": "Karaca",
+   "model": "Mycaffee Barista S20",
+   "gtin": "8683650341444",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/karaca/mycaffee-barista-s20-entegre-sut-hazneli-otomatik-espresso-ve-latte-makinesi-copper-p-923332233",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Karaca Mycaffee Barista S20",
+   "hb_desen": "barista s20"
+  },
+  {
+   "id": "P182",
+   "kategori": "kahve-makinesi",
+   "marka": "Nespresso",
+   "model": "J620 Creatista Pro",
+   "gtin": "7630054441608",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 0,
+    "kapsullu": 1,
+    "sut": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/nespresso/j620-creatista-pro-sut-cozumlu-kahve-makinesi-celik-p-147961221",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Nespresso Creatista Pro J620",
+   "hb_desen": "creatista pro|j620"
+  },
+  {
+   "id": "P183",
+   "kategori": "kahve-makinesi",
+   "marka": "Arçelik",
+   "model": "Imperium Barista EM 6450",
+   "gtin": "8917981100",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 0,
+    "kapsullu": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arcelik/imperium-barista-em-6450-kapsullu-yari-otomatik-espresso-makinesi-p-884436633",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Arçelik EM 6450",
+   "hb_desen": "em ?6450"
+  },
+  {
+   "id": "P184",
+   "kategori": "kahve-makinesi",
+   "marka": "Karaca",
+   "model": "Just Coffee Aroma 2'si 1 Arada",
+   "gtin": "8683650002857",
+   "aciklama": "",
+   "specs": {
+    "turk_kahvesi": 0,
+    "tam_otomatik": 0,
+    "kapsullu": 0,
+    "sut": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/karaca/just-coffee-aroma-2-in-1-filtre-kahve-ve-cay-demleme-makinesi-latte-p-467855280",
+     "not": "Renk: latte"
+    },
+    {
+     "yol": "/karaca/just-coffee-aroma-2-in-1-filtre-kahve-ve-cay-demleme-makinesi-bej-p-275453218",
+     "not": "Renk: bej"
+    }
+   ],
+   "hb_ara": "Karaca Just Coffee Aroma",
+   "hb_desen": "just coffee aroma"
+  },
+  {
+   "id": "P185",
+   "kategori": "dikey-supurge",
+   "marka": "Arzum",
+   "model": "AR4087 Gırgır",
+   "gtin": "8693184916681",
+   "aciklama": "",
+   "specs": {
+    "islak": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arzum/ar4087-girgir-2-si1-arada-550w-dikey-elektrikli-supurge-el-supurgesi-ozellikli-yikanabilir-filtre-p-753504709",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Arzum AR4087 Gırgır",
+   "hb_desen": "ar ?4087"
+  },
+  {
+   "id": "P186",
+   "kategori": "dikey-supurge",
+   "marka": "Fantom",
+   "model": "Speedy Pro DU 2100",
+   "gtin": "8683684381072",
+   "aciklama": "",
+   "specs": {
+    "islak": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/fantom/speedy-pro-du-2100-dikey-supurge-antrasit-p-304897424",
+     "not": "Renk: antrasit"
+    },
+    {
+     "yol": "/fantom/speedy-pro-du-2100-dikey-supurge-siyah-p-304897444",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/fantom/speedy-pro-du-2100-dikey-supurge-kirmizi-p-304897364",
+     "not": "Renk: kırmızı"
+    }
+   ],
+   "hb_ara": "Fantom Speedy Pro DU 2100",
+   "hb_desen": "du ?2100"
+  },
+  {
+   "id": "P187",
+   "kategori": "dikey-supurge",
+   "marka": "Arzum",
+   "model": "AR4075 Pronto Lux",
+   "gtin": "8693184960561",
+   "aciklama": "",
+   "specs": {
+    "islak": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arzum/ar4075-pronto-lux-2-si-1-arada-dikey-elektrikli-supurge-800w-1-5-l-toz-haznesi-murdum-p-31132276",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Arzum AR4075 Pronto Lux",
+   "hb_desen": "ar ?4075"
+  },
+  {
+   "id": "P188",
+   "kategori": "dikey-supurge",
+   "marka": "Bosch",
+   "model": "Unlimited 7 BCS711XXL",
+   "gtin": "4242005307012",
+   "aciklama": "",
+   "specs": {
+    "calisma_dk": 40,
+    "islak": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/bosch/bcs711xxl-unlimited-7-18-v-dikey-sarjli-supurge-p-313701014",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Bosch BCS711XXL",
+   "hb_desen": "bcs711xxl"
+  },
+  {
+   "id": "P189",
+   "kategori": "dikey-supurge",
+   "marka": "Altus",
+   "model": "AL 6824 DS",
+   "gtin": "8690842631368",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/altus/al-6824-ds-2-si-1-arada-sarjli-dik-supurge-p-861935532",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Altus AL 6824 DS",
+   "hb_desen": "al ?6824"
+  },
+  {
+   "id": "P191",
+   "kategori": "dikey-supurge",
+   "marka": "Shark",
+   "model": "PowerDetect Clean & Empty",
+   "gtin": "622356283717",
+   "aciklama": "",
+   "specs": {
+    "islak": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/shark/powerdetect-clean-empty-auto-empty-sistemli-pet-baslikli-sarjli-dikey-supurge-p-917795722",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Shark PowerDetect Clean Empty dikey süpürge",
+   "hb_desen": "powerdetect clean empty"
+  },
+  {
+   "id": "P192",
+   "kategori": "dikey-supurge",
+   "marka": "Arnica",
+   "model": "Solara ET13450",
+   "gtin": "4242005257521",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arnica/solara-sarjli-dik-supurge-et13450-p-796689967",
+     "not": ""
+    },
+    {
+     "yol": "/arnica/solara-sarjli-dik-supurge-mavi-et13451-p-794189680",
+     "not": "Renk: mavi"
+    }
+   ],
+   "hb_ara": "Arnica Solara şarjlı dik süpürge",
+   "hb_desen": "solara|et1345"
+  },
+  {
+   "id": "P193",
+   "kategori": "dikey-supurge",
+   "marka": "Grundig",
+   "model": "VCP 7330 Hyperclean",
+   "gtin": "4013833065500",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/grundig/vcp-7330-hyperclean-450-watt-bldc-motor-sarjli-dik-supurge-p-830525562",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Grundig VCP 7330",
+   "hb_desen": "vcp ?7330"
+  },
+  {
+   "id": "P194",
+   "kategori": "dikey-supurge",
+   "marka": "Tefal",
+   "model": "X-Force Flex 8.60 Max Aqua TY6T90",
+   "gtin": "3221616110601",
+   "aciklama": "",
+   "specs": {
+    "islak": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/tefal/ty6t90tr-x-force-flex-8-60-max-aqua-45-air-watt-kablosuz-sarjli-dikey-supurge-p-820040982",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Tefal TY6T90",
+   "hb_desen": "ty6t90"
+  },
+  {
+   "id": "P195",
+   "kategori": "dikey-supurge",
+   "marka": "Dreame",
+   "model": "Z30",
+   "gtin": "6976233677231",
+   "aciklama": "",
+   "specs": {
+    "calisma_dk": 90
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/dreame/z30-kablosuz-dikey-supurge-p-926008379",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Dreame Z30 dikey süpürge",
+   "hb_desen": "z30(?! ?slim)(?![0-9])"
+  },
+  {
+   "id": "P196",
+   "kategori": "dikey-supurge",
+   "marka": "Philips",
+   "model": "7000 Serisi Aqua XC7153",
+   "gtin": "8720389079832",
+   "aciklama": "",
+   "specs": {
+    "calisma_dk": 80,
+    "islak": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/7000-serisi-aqua-25-2-v-kablosuz-dik-supurge-powercyclone-12-80-dk-ya-kadar-kullanim-xc7153-10-p-1152022579",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips XC7153",
+   "hb_desen": "xc7153"
+  },
+  {
+   "id": "P197",
+   "kategori": "dikey-supurge",
+   "marka": "Philips",
+   "model": "8000 Serisi Aqua XC8156",
+   "gtin": "8720389080128",
+   "aciklama": "",
+   "specs": {
+    "calisma_dk": 80,
+    "islak": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/8000-serisi-aqua-kablosuz-dik-supurge-360-emis-led-baslik-80-dk-ya-kadar-kullanim-xc8156-10-p-1177879161",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips XC8156",
+   "hb_desen": "xc8156"
+  },
+  {
+   "id": "P198",
+   "kategori": "dikey-supurge",
+   "marka": "Dreame",
+   "model": "H14 Dual",
+   "gtin": "6976233678665",
+   "aciklama": "",
+   "specs": {
+    "islak": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/dreame/h14-dual-akilli-islak-kuru-supurge-18-000-pa-emis-gucu-p-926516318",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Dreame H14 Dual",
+   "hb_desen": "h14 dual"
+  },
+  {
+   "id": "P199",
+   "kategori": "dikey-supurge",
+   "marka": "Roborock",
+   "model": "F25 Ultra",
+   "gtin": "6974653814083",
+   "aciklama": "",
+   "specs": {
+    "islak": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/roborock/f25-ultra-islak-kuru-dikey-supurge-siyah-p-1143088261",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Roborock F25 Ultra",
+   "hb_desen": "f25 ultra"
+  },
+  {
+   "id": "P200",
+   "kategori": "dikey-supurge",
+   "marka": "Philips",
+   "model": "6000 Serisi XC6551",
+   "gtin": "8720389083815",
+   "aciklama": "",
+   "specs": {
+    "calisma_dk": 64,
+    "islak": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/6000-serisi-kablosuz-dikey-supurge-powercyclone-11-64-dakika-kullanim-suresi-xc6551-01-p-1121110080",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips XC6551",
+   "hb_desen": "xc6551"
+  },
+  {
+   "id": "P201",
+   "kategori": "dikey-supurge",
+   "marka": "Philips",
+   "model": "6000 Serisi XC6453",
+   "gtin": "8720389077760",
+   "aciklama": "",
+   "specs": {
+    "calisma_dk": 64
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/6000-serisi-kablosuz-dikey-supurge-powercyclone-11-64-dakika-kullanim-suresi-xc6453-10-p-1061463505",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips XC6453",
+   "hb_desen": "xc6453"
+  },
+  {
+   "id": "P202",
+   "kategori": "airfryer",
+   "marka": "Philips",
+   "model": "Essential Airfryer HD9252",
+   "gtin": "8710103951810",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 4.1,
+    "guc_w": 1400,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/airfryer-hd9252-90-essential-fritoz-p-67148430",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips HD9252",
+   "hb_desen": "hd9252"
+  },
+  {
+   "id": "P203",
+   "kategori": "airfryer",
+   "marka": "Xiaomi",
+   "model": "Air Fryer Pro 4 L",
+   "gtin": "6941812708293",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 4,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/air-fryer-4-litre-beyaz-pro-akilli-fritoz-p-669776456",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi Air Fryer Pro 4L",
+   "hb_desen": "fryer pro 4|pro 4 ?l"
+  },
+  {
+   "id": "P204",
+   "kategori": "airfryer",
+   "marka": "Philips",
+   "model": "Airfryer XXL Smart Sensing HD9867",
+   "gtin": "8710103937364",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 7.3,
+    "guc_w": 2225,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/airfryer-xxl-smart-sensing-hd9867-90-p-104826497",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips HD9867",
+   "hb_desen": "hd9867"
+  },
+  {
+   "id": "P205",
+   "kategori": "airfryer",
+   "marka": "Luxell",
+   "model": "LXAF-01 Fast Fryer XXL",
+   "gtin": "8694740415372",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 7.5,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/luxell/lxaf-01-fast-fryer-xxl-7-5-litre-sicak-hava-fritozu-airfryer-p-342162652",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Luxell LXAF-01",
+   "hb_desen": "lxaf ?01"
+  },
+  {
+   "id": "P206",
+   "kategori": "airfryer",
+   "marka": "Kumtel",
+   "model": "Digital Fastfryer XL HAF-02",
+   "gtin": "8694740415389",
+   "aciklama": "",
+   "specs": {
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/kumtel/digital-fastfryer-xl-yagsiz-fritoz-airfryer-haf-02-p-322637042",
+     "not": ""
+    },
+    {
+     "yol": "/kumtel/beyaz-xl-digital-fastfryer-yagsiz-fritoz-airfryer-haf-02-p-805710449",
+     "not": "Renk: beyaz"
+    }
+   ],
+   "hb_ara": "Kumtel HAF-02",
+   "hb_desen": "haf ?02"
+  },
+  {
+   "id": "P207",
+   "kategori": "airfryer",
+   "marka": "Goldmaster",
+   "model": "Brenda 7 L",
+   "gtin": "8698758880283",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 7,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/goldmaster/brenda-7-litre-inox-genis-hazneli-xxl-dokunmatik-8-on-ayarli-airfryer-sicak-hava-fritozu-p-465594900",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Goldmaster Brenda airfryer",
+   "hb_desen": "brenda"
+  },
+  {
+   "id": "P208",
+   "kategori": "airfryer",
+   "marka": "Karaca",
+   "model": "Smart Cook Compact",
+   "gtin": "8683650196709",
+   "aciklama": "",
+   "specs": {
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/karaca/smart-cook-60-dakikaya-kadar-zaman-ayarli-compact-airfryer-space-grey-2-kisilik-p-770204608",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Karaca Smart Cook airfryer",
+   "hb_desen": "smart cook"
+  },
+  {
+   "id": "P209",
+   "kategori": "airfryer",
+   "marka": "Altus",
+   "model": "AL 2983 AF",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 6.5,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/altus/al-2983-af-airfryer-6-5-litre-kapasiteli-4-8-kg-siyah-xl-ecofryer-p-861943799",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Altus AL 2983 AF",
+   "hb_desen": "al ?2983"
+  },
+  {
+   "id": "P210",
+   "kategori": "airfryer",
+   "marka": "Philips",
+   "model": "5000 Serisi Airfryer HD9255",
+   "gtin": "8720389014888",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 4.1,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/5000-serisi-airfryer-uzaktan-baglanti-0-8kg-4-1l-kapasite-gri-hd9255-60-p-811870665",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips HD9255",
+   "hb_desen": "hd9255"
+  },
+  {
+   "id": "P211",
+   "kategori": "airfryer",
+   "marka": "Karaca",
+   "model": "Air Pro Cook XL 2'si 1 Arada Konuşan",
+   "gtin": "8683650091691",
+   "aciklama": "",
+   "specs": {
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/karaca/air-pro-cook-xl-2-in-1-konusan-airfryer-black-cooper-4-kisilik-p-353234175",
+     "not": "Renk: siyah bakır"
+    },
+    {
+     "yol": "/karaca/air-pro-cook-xl-2-in-1-konusan-airfryer-fritoz-black-chrome-4-kisilik-p-353234678",
+     "not": "Renk: siyah krom"
+    }
+   ],
+   "hb_ara": "Karaca Air Pro Cook XL 2 in 1 konuşan airfryer",
+   "hb_desen": "konusan|air pro cook xl 2 ?in ?1"
+  },
+  {
+   "id": "P213",
+   "kategori": "airfryer",
+   "marka": "Arçelik",
+   "model": "GurmeFry XXL FRA 6364 S",
+   "gtin": "8915591100",
+   "aciklama": "",
+   "specs": {
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arcelik/fra-6364-s-gurmefry-xxl-airfryer-p-1186343331",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Arçelik FRA 6364",
+   "hb_desen": "fra ?6364"
+  },
+  {
+   "id": "P215",
+   "kategori": "airfryer",
+   "marka": "Ninja",
+   "model": "Crispi 4'ü 1 Arada",
+   "gtin": "622356307741",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/ninja/crispi-4-in-1-tasinabilir-cam-hazneli-pisirme-sistemi-blue-p-960216048",
+     "not": "Renk: mavi"
+    },
+    {
+     "yol": "/ninja/crispi-4-in-1-tasinabilir-cam-hazneli-pisirme-sistemi-sage-green-p-981995645",
+     "not": "Renk: yeşil"
+    }
+   ],
+   "hb_ara": "Ninja Crispi",
+   "hb_desen": "crispi"
+  },
+  {
+   "id": "P216",
+   "kategori": "airfryer",
+   "marka": "Philips",
+   "model": "3000 Serisi Airfryer NA322",
+   "gtin": "8720389034626",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 4.2,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/3000-serisi-airfryer-rapidair-plus-teknolojisi-4-2-litre-kolay-temizlik-na322-00-p-891694049",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips NA322",
+   "hb_desen": "na322"
+  },
+  {
+   "id": "P217",
+   "kategori": "airfryer",
+   "marka": "Grundig",
+   "model": "Airfit XXL FRY 7320",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 7.6,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/grundig/fry-7320-airfit-xxl-camli-airfryer-7-6-litre-siyah-p-765652484",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Grundig FRY 7320",
+   "hb_desen": "fry ?7320"
+  },
+  {
+   "id": "P218",
+   "kategori": "airfryer",
+   "marka": "Schäfer",
+   "model": "Fit Fry Dual",
+   "gtin": "8699131775066",
+   "aciklama": "",
+   "specs": {
+    "cift_hazne": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/schafer/schafer-fit-fry-dual-dijital-airfryer-sicak-hava-fritozu-2se205-25015-siy01-p-378527378",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Schafer Fit Fry Dual",
+   "hb_desen": "fit fry dual"
+  },
+  {
+   "id": "P219",
+   "kategori": "airfryer",
+   "marka": "Tefal",
+   "model": "Easy Fry & Grill XXL",
+   "gtin": "3045387248253",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 6.5,
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/tefal/easy-fry-grill-xxl-8-programli-az-yagli-fritoz-6-5-litre-p-443805738",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Tefal Easy Fry Grill XXL",
+   "hb_desen": "easy fry grill xxl"
+  },
+  {
+   "id": "P220",
+   "kategori": "airfryer",
+   "marka": "Arçelik",
+   "model": "GurmeFry XL FRA 6464 X",
+   "gtin": "8690769047662",
+   "aciklama": "",
+   "specs": {
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/arcelik/fra-6464-x-gurmefry-xl-az-yagli-fritoz-p-859896130",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Arçelik FRA 6464",
+   "hb_desen": "fra ?6464"
+  },
+  {
+   "id": "P221",
+   "kategori": "airfryer",
+   "marka": "Beko",
+   "model": "FitFry SteamPro FR 8374",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "cift_hazne": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/beko/fr-8374-beko-fitfry-steampro-fritoz-p-890668025",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Beko FR 8374",
+   "hb_desen": "fr ?8374"
+  },
+  {
+   "id": "P222",
+   "kategori": "airfryer",
+   "marka": "Kumtel",
+   "model": "XXL 11 L Çift Hazneli HAF-11",
+   "gtin": "8694740433697",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 11,
+    "cift_hazne": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/kumtel/xxl-11-litre-cift-hazneli-fastfryer-yagsiz-fritoz-airfryer-haf-11-p-867640909",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Kumtel HAF-11",
+   "hb_desen": "haf ?11"
+  },
+  {
+   "id": "P223",
+   "kategori": "airfryer",
+   "marka": "Karaca",
+   "model": "Air Pro Cook Duo Köz XXXL",
+   "gtin": "8683650210702",
+   "aciklama": "",
+   "specs": {
+    "kapasite_l": 8,
+    "cift_hazne": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/karaca/air-pro-cook-duo-koz-xxxl-4-4-litre-airfryer-iconic-beige-8-kisilik-p-786998658",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Karaca Air Pro Cook Duo Köz XXXL",
+   "hb_desen": "duo koz"
+  },
+  {
+   "id": "P224",
+   "kategori": "airfryer",
+   "marka": "Grundig",
+   "model": "Airfit Twin",
+   "gtin": "8690842540974",
+   "aciklama": "",
+   "specs": {
+    "cift_hazne": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/grundig/airfit-twin-ciftli-airfryer-p-826527162",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Grundig Airfit Twin",
+   "hb_desen": "airfit twin"
+  },
+  {
+   "id": "P225",
+   "kategori": "akilli-saat",
+   "marka": "Huawei",
+   "model": "Watch Fit 3",
+   "gtin": "6942103118517",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/huawei/watch-fit-3-siyah-p-829971466",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Huawei Watch Fit 3",
+   "hb_desen": "fit 3(?![0-9])"
+  },
+  {
+   "id": "P226",
+   "kategori": "akilli-saat",
+   "marka": "Honor",
+   "model": "Choice Watch 2i",
+   "gtin": "6977887510097",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/honor/choice-watch-2i-beyaz-akilli-saat-p-941923197",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Honor Choice Watch 2i",
+   "hb_desen": "choice watch 2i"
+  },
+  {
+   "id": "P227",
+   "kategori": "akilli-saat",
+   "marka": "Huawei",
+   "model": "Band 11",
+   "gtin": "6942103182563",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/huawei/band-11-mor-akilli-bileklik-huawei-turkiye-garantili-p-1136013250",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Huawei Band 11",
+   "hb_desen": "huawei band 11(?! ?pro)"
+  },
+  {
+   "id": "P228",
+   "kategori": "akilli-saat",
+   "marka": "Huawei",
+   "model": "Watch GT 5 46 mm",
+   "gtin": "6942103132001",
+   "aciklama": "",
+   "specs": {
+    "kasa_mm": 46
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/huawei/watch-gt5-46mm-siyah-p-856961591",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/huawei/watch-gt5-46mm-mavi-p-856961587",
+     "not": "Renk: mavi"
+    }
+   ],
+   "hb_ara": "Huawei Watch GT 5 46mm",
+   "hb_desen": "gt ?5(?! ?pro).*46"
+  },
+  {
+   "id": "P229",
+   "kategori": "akilli-saat",
+   "marka": "Huawei",
+   "model": "Watch GT 5 Pro 46 mm",
+   "gtin": "6942103132032",
+   "aciklama": "",
+   "specs": {
+    "kasa_mm": 46
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/huawei/watch-gt5-pro-46mm-siyah-p-856961586",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Huawei Watch GT 5 Pro 46mm",
+   "hb_desen": "gt ?5 pro.*46"
+  },
+  {
+   "id": "P230",
+   "kategori": "akilli-saat",
+   "marka": "Huawei",
+   "model": "Watch GT 6 46 mm",
+   "gtin": "6942103168178",
+   "aciklama": "",
+   "specs": {
+    "kasa_mm": 46
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/huawei/watch-gt-6-46-mm-yesil-p-987942133",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Huawei Watch GT 6 46mm",
+   "hb_desen": "gt ?6(?! ?pro).*46"
+  },
+  {
+   "id": "P231",
+   "kategori": "akilli-saat",
+   "marka": "Honor",
+   "model": "Watch X5i",
+   "gtin": "6936520886722",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/honor/watch-x5i-1-97-amoled-akilli-saat-p-1125290899",
+     "not": ""
+    },
+    {
+     "yol": "/honor/watch-x5i-1-97-amoled-akilli-saat-p-1125290877",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Honor Watch X5i",
+   "hb_desen": "watch x5i"
+  },
+  {
+   "id": "P232",
+   "kategori": "akilli-saat",
+   "marka": "Xiaomi",
+   "model": "Smart Band 10",
+   "gtin": "6932554434205",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/smart-band-10-beyaz-akilli-bileklik-xiaomi-turkiye-garantili-p-954304932",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi Smart Band 10",
+   "hb_desen": "smart band 10(?! ?(pro|nfc))(?![0-9])"
+  },
+  {
+   "id": "P233",
+   "kategori": "akilli-saat",
+   "marka": "Huawei",
+   "model": "Watch GT 7 46 mm",
+   "gtin": "6942711308607",
+   "aciklama": "",
+   "specs": {
+    "kasa_mm": 46
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/huawei/watch-gt-7-46-mm-akilli-saat-siyah-21-gune-varan-pil-omru-nfc-odeme-ios-ve-android-uyumlu-p-1197681879",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Huawei Watch GT 7 46mm",
+   "hb_desen": "gt ?7(?! ?pro).*46"
+  },
+  {
+   "id": "P234",
+   "kategori": "akilli-saat",
+   "marka": "Huawei",
+   "model": "Watch GT 7 Pro 46 mm",
+   "gtin": "6942711308645",
+   "aciklama": "",
+   "specs": {
+    "kasa_mm": 46
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/huawei/watch-gt-7-pro-46-mm-akilli-saat-siyah-titanyum-kasa-ios-me-android-uyumlu-ekg-p-1197681887",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Huawei Watch GT 7 Pro 46mm",
+   "hb_desen": "gt ?7 pro.*46"
+  },
+  {
+   "id": "P235",
+   "kategori": "akilli-saat",
+   "marka": "Xiaomi",
+   "model": "Watch S5 46 mm",
+   "gtin": "6932554463397",
+   "aciklama": "",
+   "specs": {
+    "kasa_mm": 46
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/watch-s5-46mm-siyah-akilli-saat-android-ios-sesli-arama-saglik-takibi-cift-bant-gps-p-1145811557",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi Watch S5 46mm",
+   "hb_desen": "watch s5.*46|s5 46"
+  },
+  {
+   "id": "P236",
+   "kategori": "akilli-saat",
+   "marka": "Huawei",
+   "model": "Watch Fit 5",
+   "gtin": "6942103189692",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/huawei/watch-fit-5-krem-beyaz-akilli-saat-uzun-omurlu-batarya-p-1142824510",
+     "not": "Renk: krem beyaz"
+    },
+    {
+     "yol": "/huawei/watch-fit-5-akilli-saat-siyah-p-1142824509",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/huawei/watch-fit-5-akilli-saat-lila-ios-android-uyumlu-p-1142843885",
+     "not": "Renk: lila"
+    }
+   ],
+   "hb_ara": "Huawei Watch Fit 5",
+   "hb_desen": "fit 5(?! ?pro)(?![0-9])"
+  },
+  {
+   "id": "P237",
+   "kategori": "akilli-saat",
+   "marka": "Samsung",
+   "model": "Galaxy Watch9 44 mm",
+   "gtin": "8806099325329",
+   "aciklama": "",
+   "specs": {
+    "kasa_mm": 44
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/samsung/galaxy-watch9-44mm-koyu-gri-akilli-saat-p-1168455547",
+     "not": "Renk: koyu gri"
+    },
+    {
+     "yol": "/samsung/galaxy-watch9-44mm-gumus-akilli-saat-p-1168455545",
+     "not": "Renk: gümüş"
+    }
+   ],
+   "hb_ara": "Samsung Galaxy Watch9 44mm",
+   "hb_desen": "watch ?9(?! ?(classic|ultra|pro)).*44"
+  },
+  {
+   "id": "P238",
+   "kategori": "akilli-saat",
+   "marka": "Xiaomi",
+   "model": "Smart Band 11 Active",
+   "gtin": "6932554400736",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/smart-band-11-active-gri-21-gunluk-pil-omru-xiaomi-turkiye-garantili-p-1183861888",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi Smart Band 11 Active",
+   "hb_desen": "band 11 active"
+  },
+  {
+   "id": "P239",
+   "kategori": "akilli-saat",
+   "marka": "Xiaomi",
+   "model": "Smart Band 11",
+   "gtin": "6939093004050",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/smart-band-11-siyah-21-gune-varan-uzun-pil-omru-xiaomi-turkiye-garantili-p-1220140121",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Xiaomi Smart Band 11",
+   "hb_desen": "smart band 11(?! ?(active|pro))(?![0-9])"
+  },
+  {
+   "id": "P240",
+   "kategori": "kulaklik",
+   "marka": "Samsung",
+   "model": "Galaxy Buds4",
+   "gtin": "8806097998020",
+   "aciklama": "",
+   "specs": {
+    "anc": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/samsung/galaxy-buds4-anc-bluetooth-kulak-ici-kulaklik-beyaz-p-1106471721",
+     "not": "Renk: beyaz"
+    },
+    {
+     "yol": "/samsung/galaxy-buds4-anc-bluetooth-kulak-ici-kulaklik-siyah-p-1106471720",
+     "not": "Renk: siyah"
+    }
+   ],
+   "hb_ara": "Samsung Galaxy Buds4",
+   "hb_desen": "buds ?4(?! ?pro)(?![0-9])"
+  },
+  {
+   "id": "P241",
+   "kategori": "kulaklik",
+   "marka": "Xiaomi",
+   "model": "Redmi Buds 8 Pro",
+   "gtin": "6932554458171",
+   "aciklama": "",
+   "specs": {
+    "anc": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/redmi-buds-8-pro-siyah-bluetooth-kulakici-kulaklik-tws-anc-bt-5-4-xiaomi-tr-garantili-p-1081766367",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Redmi Buds 8 Pro",
+   "hb_desen": "buds 8 pro"
+  },
+  {
+   "id": "P242",
+   "kategori": "kulaklik",
+   "marka": "Xiaomi",
+   "model": "Redmi Buds 8",
+   "gtin": "6932554486556",
+   "aciklama": "",
+   "specs": {
+    "anc": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/redmi-buds-8-yesil-kulakici-kulaklik-tws-anc-bt-5-4-xiaomi-tr-garantili-p-1151573075",
+     "not": "Renk: yeşil"
+    },
+    {
+     "yol": "/xiaomi/redmi-buds-8-siyah-kulakici-kulaklik-tws-anc-bt-5-4-xiaomi-tr-garantili-p-1151572376",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/xiaomi/redmi-buds-8-beyaz-kulakici-kulaklik-tws-anc-bt-5-4-xiaomi-tr-garantili-p-1151572251",
+     "not": "Renk: beyaz"
+    }
+   ],
+   "hb_ara": "Redmi Buds 8",
+   "hb_desen": "buds 8(?! ?(pro|lite|active))(?![0-9])"
+  },
+  {
+   "id": "P243",
+   "kategori": "kulaklik",
+   "marka": "JBL",
+   "model": "Tune Buds",
+   "gtin": "6925281972911",
+   "aciklama": "",
+   "specs": {
+    "anc": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/jbl/tune-buds-true-wireless-onleyici-kulakliklar-siyah-p-844727748",
+     "not": ""
+    }
+   ],
+   "hb_ara": "JBL Tune Buds",
+   "hb_desen": "tune buds(?! ?2)(?![0-9])"
+  },
+  {
+   "id": "P244",
+   "kategori": "kulaklik",
+   "marka": "JBL",
+   "model": "Vibe Beam 2",
+   "gtin": "1200130015366",
+   "aciklama": "",
+   "specs": {
+    "anc": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/jbl/vibe-beam2-tws-kablosuz-kulak-ici-kulaklik-pembe-p-1110047299",
+     "not": "Renk: pembe"
+    },
+    {
+     "yol": "/jbl/vibe-beam2-tws-kablosuz-kulak-ici-kulaklik-beyaz-p-1123520325",
+     "not": "Renk: beyaz"
+    }
+   ],
+   "hb_ara": "JBL Vibe Beam 2",
+   "hb_desen": "vibe beam ?2"
+  },
+  {
+   "id": "P245",
+   "kategori": "kulaklik",
+   "marka": "JBL",
+   "model": "Wave Flex 2",
+   "gtin": "1200130015144",
+   "aciklama": "",
+   "specs": {
+    "anc": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/jbl/wave-flex2-tws-bluetooth-kulak-ici-kulaklik-beyaz-p-899500500",
+     "not": ""
+    }
+   ],
+   "hb_ara": "JBL Wave Flex 2",
+   "hb_desen": "wave flex ?2"
+  },
+  {
+   "id": "P247",
+   "kategori": "kulaklik",
+   "marka": "Anker",
+   "model": "Soundcore R50i NC",
+   "gtin": "194644197421",
+   "aciklama": "",
+   "specs": {
+    "anc": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/anker/soundcore-r50i-nc-kulak-ici-bluetooth-kulaklik-gurultu-engelleme-siyah-a3959-p-854469390",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Anker Soundcore R50i NC",
+   "hb_desen": "r50i ?nc"
+  },
+  {
+   "id": "P248",
+   "kategori": "kulaklik",
+   "marka": "Anker",
+   "model": "Soundcore K20i",
+   "gtin": "194644037635",
+   "aciklama": "",
+   "specs": {
+    "anc": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/anker/soundcore-k20i-kulak-ici-bluetooth-kulaklik-36-saat-calma-suresi-siyah-a3994-p-852123321",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/anker/soundcore-k20i-kulak-ici-bluetooth-kulaklik-36-saat-calma-suresi-beyaz-a3994-p-876245503",
+     "not": "Renk: beyaz"
+    }
+   ],
+   "hb_ara": "Anker Soundcore K20i",
+   "hb_desen": "k20i"
+  },
+  {
+   "id": "P249",
+   "kategori": "kulaklik",
+   "marka": "realme",
+   "model": "Buds T100",
+   "gtin": "6941399096769",
+   "aciklama": "",
+   "specs": {
+    "anc": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/realme/buds-t100-tws-kulak-ici-bluetooth-kulaklik-beyaz-p-356557601",
+     "not": "Renk: beyaz"
+    },
+    {
+     "yol": "/realme/buds-t100-tws-kulaklik-siyah-p-464277335",
+     "not": "Renk: siyah"
+    }
+   ],
+   "hb_ara": "realme Buds T100",
+   "hb_desen": "buds t100"
+  },
+  {
+   "id": "P250",
+   "kategori": "kulaklik",
+   "marka": "Xiaomi",
+   "model": "Redmi Buds 8 Active",
+   "gtin": "6932554464240",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/xiaomi/redmi-buds-8-active-beyaz-bluetooth-kulaklik-xiaomi-turkiye-garantili-p-1115037786",
+     "not": "Renk: beyaz"
+    },
+    {
+     "yol": "/xiaomi/redmi-buds-8-active-mavi-bluetooth-kulaklik-xiaomi-turkiye-garantili-p-1115037737",
+     "not": "Renk: mavi"
+    }
+   ],
+   "hb_ara": "Redmi Buds 8 Active",
+   "hb_desen": "buds 8 active"
+  },
+  {
+   "id": "P251",
+   "kategori": "kulaklik",
+   "marka": "JBL",
+   "model": "Tune Beam 2",
+   "gtin": "1200130016479",
+   "aciklama": "",
+   "specs": {
+    "anc": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/jbl/tune-beam2-kulakici-tws-kulaklik-siyah-p-864385685",
+     "not": ""
+    }
+   ],
+   "hb_ara": "JBL Tune Beam 2",
+   "hb_desen": "tune beam ?2"
+  },
+  {
+   "id": "P252",
+   "kategori": "kulaklik",
+   "marka": "JBL",
+   "model": "Tune 520BT",
+   "gtin": "6925281964725",
+   "aciklama": "",
+   "specs": {
+    "anc": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/jbl/520bt-siyah-bluetooth-kulakustu-kulaklik-p-702010835",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/jbl/tune-520bt-multi-connect-wireless-purple-p-702013944",
+     "not": "Renk: mor"
+    }
+   ],
+   "hb_ara": "JBL Tune 520BT",
+   "hb_desen": "520 ?bt"
+  },
+  {
+   "id": "P253",
+   "kategori": "kulaklik",
+   "marka": "JBL",
+   "model": "Tune 510BT",
+   "gtin": "6925281987267",
+   "aciklama": "",
+   "specs": {
+    "anc": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/jbl/tune-510bt-bluetooth-multi-connect-kablosuz-siyah-kulaklik-p-131099093",
+     "not": ""
+    }
+   ],
+   "hb_ara": "JBL Tune 510BT",
+   "hb_desen": "510 ?bt"
+  },
+  {
+   "id": "P254",
+   "kategori": "kulaklik",
+   "marka": "JBL",
+   "model": "Tune 525BT",
+   "gtin": "1200130007019",
+   "aciklama": "",
+   "specs": {
+    "anc": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/jbl/tune-525bt-multi-connect-wireless-kulak-ustu-kulaklik-p-901328981",
+     "not": ""
+    }
+   ],
+   "hb_ara": "JBL Tune 525BT",
+   "hb_desen": "525 ?bt"
+  },
+  {
+   "id": "P255",
+   "kategori": "kulaklik",
+   "marka": "Philips",
+   "model": "TAH1205",
+   "gtin": "4895229110038",
+   "aciklama": "",
+   "specs": {
+    "anc": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/philips/tah1205bk-00-siyah-bluetooth-5-1-kulak-ustu-kablosuz-kulaklik-p-311981727",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Philips TAH1205",
+   "hb_desen": "tah1205"
+  },
+  {
+   "id": "P256",
+   "kategori": "kulaklik",
+   "marka": "QCY",
+   "model": "H2 Pro",
+   "gtin": "6957141408131",
+   "aciklama": "",
+   "specs": {
+    "anc": 0
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/qcy/h2-pro-aux-kablosuz-bt-5-3-siyah-kulaklik-hifi-enc-70-saat-dinleme-oyun-modu-p-763229933",
+     "not": "Renk: siyah"
+    },
+    {
+     "yol": "/qcy/h2-pro-aux-kablosuz-bt-5-3-beyaz-kulaklik-hifi-enc-70-saat-dinleme-oyun-modu-p-768935844",
+     "not": "Renk: beyaz"
+    }
+   ],
+   "hb_ara": "QCY H2 Pro kulaklık",
+   "hb_desen": "h2 pro"
+  },
+  {
+   "id": "P257",
+   "kategori": "kulaklik",
+   "marka": "JBL",
+   "model": "Tune 570BT",
+   "gtin": "6925281993923",
+   "aciklama": "",
+   "specs": {},
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/jbl/tune-t570bt-siyah-wireless-bluetooth-kulak-ustu-kulaklik-jb-t570btblkeu-p-759079554",
+     "not": ""
+    }
+   ],
+   "hb_ara": "JBL Tune 570BT",
+   "hb_desen": "570 ?bt"
+  },
+  {
+   "id": "P258",
+   "kategori": "guc-istasyonu",
+   "marka": "Hyundai",
+   "model": "Thor 600",
+   "gtin": "8681157108232",
+   "aciklama": "",
+   "specs": {
+    "kapasite_wh": 512,
+    "cikis_w": 600
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/hyundai/thor-600-tasinabilir-guc-istasyonu-512wh-ev-karavan-ve-dis-mekan-kullanimi-icin-lifepo4-batarya-p-866310742",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Hyundai Thor 600 güç istasyonu",
+   "hb_desen": "thor 600"
+  },
+  {
+   "id": "P259",
+   "kategori": "guc-istasyonu",
+   "marka": "Hyundai",
+   "model": "Thor 1000",
+   "gtin": "8681157109925",
+   "aciklama": "",
+   "specs": {
+    "kapasite_wh": 614,
+    "cikis_w": 1000,
+    "lifepo4": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/hyundai/thor-1000-tasinabilir-guc-istasyonu-1000w-614wh-lifepo4-saf-sinus-inverter-p-1073634100",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Hyundai Thor 1000 güç istasyonu",
+   "hb_desen": "thor 1000"
+  },
+  {
+   "id": "P260",
+   "kategori": "guc-istasyonu",
+   "marka": "Teksan",
+   "model": "Go On 600W",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "cikis_w": 600
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/teksan/go-on-600w-tasinabilir-guc-istasyonu-guc-kaynagi-gunes-paneli-ile-sarj-destegi-hafif-lifepo4-p-779970701",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Teksan Go On 600W",
+   "hb_desen": "go on 600|tgnp600"
+  },
+  {
+   "id": "P261",
+   "kategori": "guc-istasyonu",
+   "marka": "EcoFlow",
+   "model": "River 2 Pro",
+   "gtin": "",
+   "aciklama": "",
+   "specs": {
+    "kapasite_wh": 768,
+    "cikis_w": 800,
+    "lifepo4": 1
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/genel-markalar/river-2-pro-tasinabilir-guc-kaynagi-768wh-kapasite-800w-toplam-ac-cikis-tepe-gucu-1600w-turkiye-boemar-garantili-p-701436957",
+     "not": ""
+    }
+   ],
+   "hb_ara": "EcoFlow River 2 Pro",
+   "hb_desen": "river 2 pro"
+  },
+  {
+   "id": "P262",
+   "kategori": "guc-istasyonu",
+   "marka": "Hyundai",
+   "model": "Thor 1800",
+   "gtin": "8681157108225",
+   "aciklama": "",
+   "specs": {
+    "kapasite_wh": 1229,
+    "cikis_w": 1800
+   },
+   "garanti_ay": 24,
+   "ty": [
+    {
+     "yol": "/hyundai/thor-1800-tasinabilir-guc-istasyonu-1229wh-ev-karavan-ve-dis-mekan-kullanimi-icin-lifepo4-batarya-p-866300848",
+     "not": ""
+    }
+   ],
+   "hb_ara": "Hyundai Thor 1800 güç istasyonu",
+   "hb_desen": "thor 1800"
   }
  ]
 }
