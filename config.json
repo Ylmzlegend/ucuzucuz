@@ -1,6 +1,6 @@
 {
   "site_name": "ucuzucuz",
-  "tagline": "E-bisiklet, robot süpürge, airfryer, kahve makinesi, televizyon ve daha fazlasının fiyatlarını Trendyol ve Hepsiburada genelinde kargo dahil karşılaştır.",
+  "tagline": "E-bisiklet, robot süpürge, airfryer, kahve makinesi, televizyon ve daha fazlasının fiyatlarını Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM genelinde kargo dahil karşılaştır.",
   "base_url": "https://ucuzucuz.com",
   "demo": false,
   "web_fonts": true,
@@ -13,7 +13,7 @@
   "drop_window_days": 30,
   "drop_min_pct": 3,
   "iletisim": "",
-  "veri_notu": "Fiyatlar Trendyol ve Hepsiburada ürün sayfalarından, bir kişinin tarayıcıda göreceği haliyle okunuyor; her teklifin yanında kontrol tarihi yazıyor. Hepsiburada'da sepette uygulanan ve herkese açık indirimler fiyata yansıtılır; yalnızca Premium üyelere özel indirimleri hesaba katmıyoruz. Kargo ücreti ilanda net değilse \"Belirtilmemiş\" yazıyor ve toplam fiyata eklenmiyor. Satıcı puanı, satıcının kendi platformundaki puanıdır. Ürün fotoğrafları satıcı ilanlarından gösterilir. Satıcılar fiyat listesini bize doğrudan da iletebilir.",
+  "veri_notu": "Fiyatlar Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM sayfalarından, bir kişinin tarayıcıda göreceği haliyle okunuyor; her teklifin yanında kontrol tarihi yazıyor. Hepsiburada'da sepette uygulanan ve herkese açık indirimler fiyata yansıtılır; yalnızca Premium üyelere özel indirimleri hesaba katmıyoruz. Kargo ücreti ilanda net değilse \"Belirtilmemiş\" yazıyor ve toplam fiyata eklenmiyor. Satıcı puanı, satıcının kendi platformundaki puanıdır. Ürün fotoğrafları satıcı ilanlarından gösterilir. Satıcılar fiyat listesini bize doğrudan da iletebilir.",
   "gelir_notu": "ucuzucuz şu an satıcılardan ücret almıyor.",
   "garanti_tipleri": {
     "resmi_uretici": "Resmi garanti",
@@ -245,7 +245,7 @@
       "ad": "Dikey süpürge",
       "ikon": "supurge",
       "baslik": "Dikey süpürge fiyatları",
-      "aciklama": "Şarjlı dikey süpürge fiyatları, Trendyol ve Hepsiburada satıcıları kargo dahil.",
+      "aciklama": "Şarjlı dikey süpürge fiyatları, satıcılar kargo dahil karşılaştırmalı.",
       "ozellikler": [
         {
           "key": "calisma_dk",

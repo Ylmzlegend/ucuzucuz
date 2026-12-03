@@ -102,8 +102,14 @@ def _son_unlu(s):
     return "e"
 
 
+# harf harf okunan adlar: ek okunuşa göre gelir
+EK_ISTISNA = {"pttavm": ("PttAVM'de", "PttAVM'nin")}
+
+
 def ek_de(ad):
-    """Bulunma eki: Trendyol'da, Hepsiburada'da, Teknosa'da, Vatan'da."""
+    """Bulunma eki: Trendyol'da, Hepsiburada'da, Teknosa'da, n11'de, PttAVM'de."""
+    if _tr_kucuk(ad.strip()) in EK_ISTISNA:
+        return EK_ISTISNA[_tr_kucuk(ad.strip())][0]
     w = _tr_kucuk(ad.strip())
     v = _son_unlu(w)
     sert = bool(w) and w[-1] in "fstkçşhp"
@@ -111,7 +117,9 @@ def ek_de(ad):
 
 
 def ek_in(ad):
-    """İlgi eki: Trendyol'un, Hepsiburada'nın."""
+    """İlgi eki: Trendyol'un, Hepsiburada'nın, n11'in."""
+    if _tr_kucuk(ad.strip()) in EK_ISTISNA:
+        return EK_ISTISNA[_tr_kucuk(ad.strip())][1]
     w = _tr_kucuk(ad.strip())
     v = _son_unlu(w)
     u = {"a": "ı", "ı": "ı", "e": "i", "i": "i", "o": "u", "u": "u", "ö": "ü", "ü": "ü"}[v]
@@ -506,7 +514,7 @@ def enrich(cfg, products, offers, hist, today):
             say = {k: sum(1 for o in gec if o["satici"]["platform"] == k) for k in pl}
             p["platform_kiyas"] = {
                 "ucuz": sira[0][0], "pahali": sira[-1][0],
-                "fark": sira[-1][1]["toplam"] - sira[0][1]["toplam"],
+                "fark": sira[1][1]["toplam"] - sira[0][1]["toplam"],  # en yakın rakip siteye göre
                 "satirlar": [{"platform": k, "o": o, "sayi": say[k]} for k, o in sira],
                 "kargo_belirsiz": any(o["kargo_bilinmiyor"] for _, o in sira),
             }
@@ -620,8 +628,17 @@ def main():
                       trim_blocks=True, lstrip_blocks=True)
     env.filters.update(tl=f_tl, num=f_num, tarih=f_tarih, gun_once=f_gun_once, img=gorsel_url, puan=f_puan,
                        de=ek_de, in_=ek_in)
+    # fiyat alınan siteler, teklif sayısına göre (metinlerde ve karşılaştırmada kullanılır)
+    plat_say = {}
+    for p in plist:
+        for o in p["gecerli_teklifler"]:
+            if o["satici"]["platform"]:
+                plat_say[o["satici"]["platform"]] = plat_say.get(o["satici"]["platform"], 0) + 1
+    platformlar = sorted(plat_say, key=lambda k: -plat_say[k])
+    site_listesi = (", ".join(platformlar[:-1]) + " ve " + platformlar[-1]) if len(platformlar) > 1 else "".join(platformlar)
     env.globals.update(cfg=cfg, demo=cfg["demo"], today=today, year=today.year,
-                       explicit=args.preview, aktif=aktif, spec_deger=spec_deger)
+                       explicit=args.preview, aktif=aktif, spec_deger=spec_deger,
+                       platformlar=platformlar, site_listesi=site_listesi)
 
     pages = []  # sitemap için
 
@@ -714,6 +731,7 @@ def main():
 
     # karşılaştırma verisi
     js = {
+        "platforms": [{"ad": k, "etiket": ek_de(k) + " en düşük"} for k in platformlar],
         "categories": {a["key"]: {
             "ad": a["kat"]["ad"], "ikon": a["kat"]["ikon"],
             "deger": a["kat"].get("deger"),

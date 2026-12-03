@@ -11,6 +11,10 @@ Girdiler:
   data/kaynak/ham/ty_<tarih>.json     Trendyol ilanları: ilan no → {img, gt, ga, o:[[satıcı, fiyat, stok, kargo_bedava, merchantId, puan]]}
   data/kaynak/ham/hb_<tarih>.json     Hepsiburada: model id → [{h, t, img, main, r, rq, fs, st,
                                       ls:[[satıcı, ekrandaki fiyat, herkese uygulanan sepet fiyatı, sıra]]}]
+  data/kaynak/ham/ek_<tarih>.json     diğer siteler (n11, MediaMarkt, Teknosa, Vatan, PttAVM), eşleştirilmiş:
+                                      platform kodu → model id → [[satıcı, liste fiyatı, ödenecek fiyat,
+                                      kargo (0 ücretsiz, null bilinmiyor), adres, stok (1/0), puan (10 üzerinden
+                                      ya da null), görsel, ilan başlığı]]
 
 Kurallar (README'deki veri kurallarıyla aynı):
   - Trendyol "Kargo Bedava" ise kargo 0, değilse bilinmiyor (boş).
@@ -43,14 +47,23 @@ def tl(n):
     return f"{round(n):,}".replace(",", ".") + " TL"
 
 
+def son_ham(onek, tarih):
+    """O günün ham dosyası, yoksa o günden önceki en yenisi. Teklifler kendi kontrol tarihini taşır."""
+    adaylar = sorted(p for p in (KAYNAK / "ham").glob(f"{onek}_*.json") if p.stem.split("_", 1)[1] <= tarih)
+    if not adaylar:
+        return {}, tarih
+    p = adaylar[-1]
+    return json.loads(p.read_text(encoding="utf-8")), p.stem.split("_", 1)[1]
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     tarih = sys.argv[1]
     modeller = json.loads((KAYNAK / "modeller.json").read_text(encoding="utf-8"))["modeller"]
-    ty = json.loads((KAYNAK / "ham" / f"ty_{tarih}.json").read_text(encoding="utf-8"))
-    hbp = KAYNAK / "ham" / f"hb_{tarih}.json"
-    hb = json.loads(hbp.read_text(encoding="utf-8")) if hbp.exists() else {}
+    ty, ty_t = son_ham("ty", tarih)
+    hb, hb_t = son_ham("hb", tarih)
+    ek, ek_t = son_ham("ek", tarih)
 
     urunler, rapor = [], []
     for m in modeller:
@@ -79,7 +92,7 @@ def main():
                     notlar.append("İlan başlığında Türkiye garantili yazıyor")
                 ekle(["TY", ad.strip(), round(fiyat, 2), 0 if bedava else None,
                       "resmi_uretici" if resmi else "belirsiz", r.get("ga") or m.get("garanti_ay"),
-                      yol, ". ".join(n for n in notlar if n), puan or None, 1 if stok else 0])
+                      yol, ". ".join(n for n in notlar if n), puan or None, 1 if stok else 0, ty_t])
 
         for c in hb.get(m["id"], []):
             if AKSESUAR.search(c.get("t", "")):
@@ -99,7 +112,21 @@ def main():
                 yol = c["h"] if ana else f'{c["h"]}?magaza={quote(ad)}'
                 ekle(["HB", ad.strip(), round(sepet_f, 2), 0 if (ana and c.get("fs")) else None,
                       "resmi_uretici" if resmi else "belirsiz", None, yol, ". ".join(notlar), puan,
-                      1 if (c.get("st", 1) or not ana) else 0])
+                      1 if (c.get("st", 1) or not ana) else 0, hb_t])
+
+        for kod, ilanlar in ek.items():
+            for ad, liste_f, fiyat, kargo, yol, stok, puan, img, baslik in ilanlar.get(m["id"], []):
+                if not fiyat or AKSESUAR.search(baslik or ""):
+                    continue
+                gorsel = gorsel or img or ""
+                resmi = bool(RESMI_BASLIK.search(baslik or ""))
+                notlar = []
+                if liste_f and fiyat < liste_f - 0.5:
+                    notlar.append(f"İndirimli fiyat (liste fiyatı {tl(liste_f)})")
+                if resmi:
+                    notlar.append("İlanda Türkiye garantili yazıyor")
+                ekle([kod, ad.strip(), round(fiyat, 2), kargo, "resmi_uretici" if resmi else "belirsiz", None,
+                      yol, ". ".join(notlar), puan, 1 if stok else 0, ek_t])
 
         liste = sorted(teklifler.values(), key=lambda t: (-t[9], t[2]))
         stokta = [t[2] for t in liste if t[9]]
@@ -119,9 +146,9 @@ def main():
 
     snap = {
         "tarih": tarih,
-        "aciklama": ("Trendyol ve Hepsiburada ürün sayfalarından tarayıcıyla okunan fiyatlar. Teklif: "
+        "aciklama": ("Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM sayfalarından tarayıcıyla okunan fiyatlar. Teklif: "
                      "[platform, satıcı, fiyat, kargo (0 ücretsiz, null bilinmiyor), garanti_tipi, garanti_ay, yol, "
-                     "not, satıcı puanı (10 üzerinden, null yok), stok (1/0)]. gorsel: ilanın ürün fotoğrafı."),
+                     "not, satıcı puanı (10 üzerinden, null yok), stok (1/0), kontrol tarihi]. gorsel: ilanın ürün fotoğrafı."),
         "urunler": urunler,
     }
     out = KAYNAK / f"{tarih}.json"

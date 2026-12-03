@@ -312,10 +312,12 @@
       var rows = [
         { ad: 'En düşük toplam fiyat', get: function (p) { return p.best; }, f: tl, iyi: 'min' },
         { ad: 'Yüksek puanlı satıcıdan en düşük', get: function (p) { return p.best_guvenilir; }, f: tl, iyi: 'min' },
-        { ad: 'Trendyol\'da en düşük', get: function (p) { return p.plat.Trendyol; }, f: tl, iyi: 'min' },
-        { ad: 'Hepsiburada\'da en düşük', get: function (p) { return p.plat.Hepsiburada; }, f: tl, iyi: 'min' },
         { ad: 'Teklif sayısı', get: function (p) { return p.sellers; }, f: function (v) { return v == null ? '-' : String(v); }, iyi: 'max' }
       ];
+      (D.platforms || []).forEach(function (pl) {
+        if (!ps.some(function (p) { return p.plat[pl.ad] != null; })) return;
+        rows.splice(rows.length - 1, 0, { ad: pl.etiket, get: function (p) { return p.plat[pl.ad]; }, f: tl, iyi: 'min' });
+      });
       if (C.deger) rows.push({ ad: 'TL (' + C.deger.etiket + ')', get: function (p) { return p.deger; }, f: function (v) { return v == null ? '-' : nf1.format(v) + ' TL'; }, iyi: 'min' });
       C.ozellikler.forEach(function (o) {
         rows.push({

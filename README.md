@@ -1,6 +1,6 @@
 # ucuzucuz
 
-E-bisiklet, e-scooter, robot ve dikey süpürge, airfryer, Türk kahvesi ve espresso makinesi, televizyon, güç istasyonu, akıllı saat ve kablosuz kulaklık tekliflerini Trendyol ve Hepsiburada genelinde karşılaştıran statik site (10 kategori, 245 model).
+E-bisiklet, e-scooter, robot ve dikey süpürge, airfryer, Türk kahvesi ve espresso makinesi, televizyon, güç istasyonu, akıllı saat ve kablosuz kulaklık tekliflerini Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM genelinde karşılaştıran statik site (10 kategori, 245 model).
 Her teklifte toplam tutar, kargo, satıcı puanı ve son kontrol tarihi yazar. Sunucu ve veritabanı gerekmez.
 
 ## Klasörler
@@ -35,7 +35,7 @@ Bundan sonra depoya her yeni dosya yüklediğinde site kendiliğinden yeniden ya
 ## Fiyatları güncel tutmak
 Büyük mağazalar sunuculardan gelen otomatik istekleri engelliyor. Bu yüzden fiyatlar bir tarayıcı üzerinden okunuyor:
 
-- **Claude ile (önerilen):** Claude masaüstü uygulaması açıkken Claude'a "ucuzucuz fiyatlarını güncelle" de. Claude `data/kaynak/modeller.json` listesindeki modellerin Trendyol ve Hepsiburada sayfalarını tarayıcıda okuyup ham veriyi `data/kaynak/ham/` klasörüne yazar, sonra:
+- **Claude ile (önerilen):** Claude masaüstü uygulaması açıkken Claude'a "ucuzucuz fiyatlarını güncelle" de. Claude `data/kaynak/modeller.json` listesindeki modellerin Trendyol ve Hepsiburada sayfalarını, ayrıca n11, MediaMarkt, Teknosa, Vatan ve PttAVM'deki ilanlarını tarayıcıda okuyup ham veriyi `data/kaynak/ham/` klasörüne yazar (`ty_`, `hb_`, `ek_` dosyaları; diğer siteler `tools/ek_siteler/` ile eşleştirilir), sonra:
 
       python tools/build_snapshot.py YYYY-AA-GG
       python tools/import_snapshot.py data/kaynak/YYYY-AA-GG.json
@@ -65,6 +65,9 @@ Büyük mağazalar sunuculardan gelen otomatik istekleri engelliyor. Bu yüzden 
 - Trendyol'da "Kargo Bedava" ilanlarda kargo 0 yazılır. Kargo net değilse alan boş kalır, sitede "Belirtilmemiş" yazar ve toplam tutara eklenmez.
 - Hepsiburada'daki sepette indirimli fiyat herkese uygulandığı için o fiyat kullanılır. Premium üyelere özel fiyat kullanılmaz. Hepsiburada ilanında ücretsiz kargo yazmıyorsa kargo "Belirtilmemiş" kalır.
 - Hepsiburada'da ürün sayfasındaki diğer satıcılar da alınır (en ucuz 8 tanesi); satıcı bağlantısı `?magaza=` ile o satıcıyı açar.
+- Yeni siteler: n11 ve MediaMarkt'ta arama sayfası, Teknosa, Vatan ve PttAVM'de marka + kategori sayfaları okunur (bu sitelerin robots.txt kuralları arama sayfasına izin vermiyor). İlan başlığı modelin desenine uymalı; aksesuar, yedek batarya, set, vitrin ve yenilenmiş ilanlar alınmaz. Teknosa'da barkod tutarsa desene bakılmaz. PttAVM'de satıcı adı ürün sayfasından okunur.
+- Amazon eklenmedi: robots.txt dosyası Claude adına yapılan okumayı açıkça yasaklıyor.
+- Ham dosyalar farklı günlerde toplanabilir; her teklif kendi kontrol tarihini taşır (`build_snapshot.py` o güne kadarki en yeni `ty_`, `hb_`, `ek_` dosyasını kullanır).
 - Satıcı puanı platformun kendi puanıdır (10 üzerinden). Puanı 0 olan ya da 10'dan az değerlendirmesi olan satıcının puanı gösterilmez. "Güvenilir satıcı" eşiği `config.json` → `guvenilir_puan` (şu an 9,0).
 - Ürün fotoğrafı ilanın kendi görselinden gelir ve mağazanın sunucusundan küçültülmüş haliyle gösterilir. Kapatmak için `config.json` → `"gorseller": false`.
 - Sıfır ürünlerde garanti zaten olduğu için sitede garanti türü gösterilmez. Bunun yerine her satırda en ucuz tekliften farkı yazar.

@@ -633,15 +633,17 @@ h2{font-size:1.55rem;font-weight:700}
 .kiyas-metin p{color:var(--ink2);margin-top:10px;max-width:30em}
 .kiyas-bar{display:flex;gap:4px;height:18px}
 .kb{border-radius:5px;min-width:8px}
-.kb-1{background:var(--blue)}
-.kb-2{background:#B9CBC4}
-.kb-3{background:var(--amber-bg)}
-.kiyas-liste{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
-.kiyas-liste li{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kb-1,.kl-1::before{background:var(--blue)}
+.kb-2,.kl-2::before{background:#6F9C91}
+.kb-3,.kl-3::before{background:#A9C2B9}
+.kb-4,.kl-4::before{background:#C9A57A}
+.kb-5,.kl-5::before{background:#E2CFA9}
+.kb-6,.kl-6::before{background:#8D9A99}
+.kb-7,.kl-7::before{background:#CBD5D1}
+.kiyas-liste{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:7px}
+.kiyas-liste li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 3.2em;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.kiyas-liste li .muted{text-align:right}
 .kiyas-liste li::before{content:"";flex:none;width:12px;height:12px;border-radius:3px;align-self:center}
-.kl-1::before{background:var(--blue)}
-.kl-2::before{background:#B9CBC4}
-.kl-3::before{background:var(--amber-bg)}
 .kiyas-liste .muted{font-size:.9rem}
 
 /* nasıl çalışır */

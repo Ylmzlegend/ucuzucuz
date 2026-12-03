@@ -60,13 +60,13 @@
     {% endif %}
     {% if k %}
     <article class="secim secim-platform">
-      <h3>Platformlara göre en ucuz</h3>
+      <h3>Sitelere göre en ucuz</h3>
       <ul class="plat-liste">
         {% for r in k.satirlar %}
         <li class="{{ 'plat-ucuz' if loop.first and k.fark >= 1 }}"><span>{{ r.platform }}</span><strong>{{ r.o.toplam|tl }}</strong></li>
         {% endfor %}
       </ul>
-      {% if k.fark >= 1 %}<p class="secim-fark">{{ k.ucuz|de }} {{ k.fark|tl }} daha ucuz</p>{% endif %}
+      {% if k.fark >= 1 %}<p class="secim-fark">{{ k.ucuz|de }}, en yakın siteden {{ k.fark|tl }} daha ucuz</p>{% endif %}
     </article>
     {% endif %}
   </div>

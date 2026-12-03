@@ -104,7 +104,7 @@
     <p class="fiyat-buyuk">{{ p.best.toplam|tl }}</p>
     <p class="fiyat-alt">{{ 'kargo hariç' if p.best.kargo_bilinmiyor else 'kargo dahil' }}, {{ p.satici_sayisi }} teklif</p>
     {% if p.platform_kiyas and p.platform_kiyas.fark >= 1 %}
-    <p class="fiyat-alt fiyat-plat">{{ p.platform_kiyas.ucuz|de }} {{ p.platform_kiyas.fark|tl }} daha ucuz</p>
+    <p class="fiyat-alt fiyat-plat">En ucuz {{ p.platform_kiyas.ucuz|de }}</p>
     {% endif %}
     {% if p.resmi_fark %}
     <p class="fiyat-alt">Resmi garantili en düşük: {{ p.best_resmi.toplam|tl }}</p>
