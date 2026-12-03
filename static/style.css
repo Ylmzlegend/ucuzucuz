@@ -705,3 +705,7 @@ h2{font-size:1.55rem;font-weight:700}
   .kat-izgara a{padding:14px}
   .kat-izgara .kat-ikon{width:40px;height:40px;margin-bottom:8px}
 }
+
+/* uzun kategori listesi */
+.daha{text-align:center;margin:22px 0 0}
+.daha .btn{min-width:260px}

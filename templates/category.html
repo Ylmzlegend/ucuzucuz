@@ -16,9 +16,9 @@
       </label>
       <label class="alan"><span class="sr">Sırala</span>
         <select name="sort">
+          <option value="satici">En çok satıcı</option>
           <option value="fiyat">Ucuzdan pahalıya</option>
           <option value="pahali">Pahalıdan ucuza</option>
-          <option value="satici">En çok satıcı</option>
           {% for o in kat.ozellikler if o.tip == 'sayi' and o.iyi %}
           <option value="sp:{{ o.key }}:{{ o.iyi }}">{{ o.ad }}: {{ 'en yüksek' if o.iyi == 'max' else 'en düşük' }}</option>
           {% endfor %}
@@ -37,6 +37,7 @@
     <ul class="ukart-izgara" data-list>
       {% for p in urunler %}{{ kart(p, kat) }}{% endfor %}
     </ul>
+    <p class="daha" data-more-wrap hidden><button type="button" class="btn btn-ikinci" data-more>Daha fazla göster</button></p>
     <p class="bos" data-empty hidden>Bu seçimle eşleşen model yok.</p>
     {% set iddialar = kat.ozellikler|selectattr('iddia')|map(attribute='ad')|list %}
     {% if iddialar %}

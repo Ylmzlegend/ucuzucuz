@@ -233,10 +233,15 @@
       if (v === 'pahali') return ['price', -1];
       if (v === 'fark') return ['spread', -1];
       if (v === 'satici') return ['sellers', -1];
+      if (v === 'fiyat') return ['price', 1];
       if (v.indexOf('sp:') === 0) { var s = v.split(':'); return ['spec-' + s[1], s[2] === 'max' ? -1 : 1]; }
       return ['price', 1];
     };
-    var apply = function () {
+    var SAYFA = 48, limit = SAYFA;
+    var moreWrap = document.querySelector('[data-more-wrap]');
+    var moreBtn = document.querySelector('[data-more]');
+    var apply = function (e) {
+      if (!e || e.type !== 'more') limit = SAYFA;
       var q = norm(form.q.value || '').trim();
       var resmi = form.resmi && form.resmi.checked;
       var guv = form.guv && form.guv.checked;
@@ -264,9 +269,22 @@
         if (bv == null) return -1;
         return (av - bv) * kk[1];
       }).forEach(function (li) { list.appendChild(li); });
+      // uzun listede ilk sayfa, kalanı "daha fazla göster" ile
+      var sira = 0;
+      all('[data-item]', list).forEach(function (li) {
+        if (li.hidden) return;
+        sira++;
+        if (sira > limit) li.hidden = true;
+      });
+      if (moreWrap) {
+        var kalan = vis - Math.min(vis, limit);
+        moreWrap.hidden = kalan <= 0;
+        if (moreBtn) moreBtn.textContent = 'Daha fazla göster (' + kalan + ' model daha)';
+      }
       if (countEl) countEl.textContent = vis + ' model';
       if (emptyEl) emptyEl.hidden = vis !== 0;
     };
+    if (moreBtn) moreBtn.addEventListener('click', function () { limit += SAYFA; apply({type: 'more'}); });
     form.addEventListener('input', apply);
     form.addEventListener('change', apply);
     apply();

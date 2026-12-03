@@ -1,6 +1,6 @@
 # ucuzucuz
 
-E-bisiklet, e-scooter, robot ve dikey süpürge, airfryer, Türk kahvesi ve espresso makinesi, televizyon, güç istasyonu, akıllı saat ve kablosuz kulaklık tekliflerini Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM genelinde karşılaştıran statik site (10 kategori, 245 model).
+E-bisiklet, e-scooter, robot ve dikey süpürge, airfryer, Türk kahvesi ve espresso makinesi, televizyon, güç istasyonu, akıllı saat ve kablosuz kulaklık tekliflerini Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM genelinde karşılaştıran statik site (10 kategori, 1.612 model).
 Her teklifte toplam tutar, kargo, satıcı puanı ve son kontrol tarihi yazar. Sunucu ve veritabanı gerekmez.
 
 ## Klasörler
@@ -70,6 +70,7 @@ Büyük mağazalar sunuculardan gelen otomatik istekleri engelliyor. Bu yüzden 
 - Ham dosyalar farklı günlerde toplanabilir; her teklif kendi kontrol tarihini taşır (`build_snapshot.py` o güne kadarki en yeni `ty_`, `hb_`, `ek_` dosyasını kullanır).
 - Satıcı puanı platformun kendi puanıdır (10 üzerinden). Puanı 0 olan ya da 10'dan az değerlendirmesi olan satıcının puanı gösterilmez. "Güvenilir satıcı" eşiği `config.json` → `guvenilir_puan` (şu an 9,0).
 - Ürün fotoğrafı ilanın kendi görselinden gelir ve mağazanın sunucusundan küçültülmüş haliyle gösterilir. Kapatmak için `config.json` → `"gorseller": false`.
+- Otomatik katalog: `tools/ek_siteler/katalog.py` Trendyol kategori taramasından markalı modelleri çıkarır, `katalog_birlestir.py` adlarını temizler (`ad_temizle.py`), aynı ürünün tekrarlarını birleştirir, özellikleri başlık ve ürün bilgisinden okur (`ozellik.py`) ve bütün sitelerin ilanlarını eşleştirir. Bu modeller `modeller.json` içinde `"otomatik": 1` ile işaretlidir; hiçbir sitede teklifi olmayan model eklenmez.
 - Sıfır ürünlerde garanti zaten olduğu için sitede garanti türü gösterilmez. Bunun yerine her satırda en ucuz tekliften farkı yazar.
 - Fiyatı en düşük teklifin 1,5 katını aşan ya da ortancanın yarısının altında kalan ilanlar (set ürünler, aksesuarlar, hatalı ilanlar) alınmaz.
 - Ehliyet ve plaka notları bilgilendirme amaçlıdır. Yayına almadan önce resmi mevzuattan doğrula.

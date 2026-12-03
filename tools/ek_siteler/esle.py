@@ -32,9 +32,10 @@ DISLA = re.compile(
     r"\b(uyumlu|kumanda|yedek|filtre|filtresi|aparat|aparati|aski|kilif|kilifi|koruyucu|kordon|kordonu|kayis|"
     r"kablo|kablosu|ekran koruyucu|film|firca|fircasi|torba|torbasi|mop|hepa|aksesuar|stand|canta|kapak|"
     r"silikon|tutucu|tablet|kirec|temizleme|temizleyici|kapsul|cekirdek kahve|kahve cekirdegi|yenilenmis|"
-    r"tesir|teshir|ikinci el|2 el|outlet|lastik|ic lastik|sele|gidon|kask|pedal|zil|sehpa|unitesi|"
+    r"tesir|teshir|ikinci el|2 el|outlet|refurbished|yenilenmis urun|lastik|ic lastik|sele|gidon|kask|pedal|zil|sehpa|unitesi|"
     r"kulak ucu|kulaklik ucu|ear ?tips?|sunger|yastik|sarj aleti|sarj istasyonu kablosu|dock|cam|vitrin|kutusuz|"
-    r"seti|pil|bataryasi|cellular|ellular|submarine|steam|jant motor|teker motor|tekerli motor)\b"
+    r"seti|set|pil|bataryasi|cellular|ellular|submarine|steam|jant motor|teker motor|tekerli motor|kit|kiti|"
+    r"genisletme|montaj|ikili set|ikili paket)\b"
     r"|\b(ekstra|ek|harici|yedek|ilave|yuksek kapasite|maksimum kapasite) batarya|(supurge|scooter) batarya\b"
     r"|^(?!.*(istasyon|guc kaynagi)).*\bbatarya$|\bbatarya \d+ ?(v|ah|mah)\b|\d+ ?mah \d+ ?\d* ?v (dikey supurge )?batarya")
 
@@ -55,7 +56,8 @@ class Model:
         self.kat = m["kategori"]
         d = EK_DESEN.get(m["id"]) or m.get("hb_desen") or re.escape(norm(m["model"]))
         # desenler ham başlık için yazılmıştı; normalize başlıkta da çalışsın
-        d = d.replace(r"\+", " ?plus").replace("-?", " ?").replace("-", " ")
+        d = re.sub(r"\[([^\]]*)\]", lambda mm: "[" + mm.group(1).replace("-", "\x00") + "]", d)  # karakter sınıfı aralıklarını koru
+        d = d.replace(r"\+", " ?plus").replace("-?", " ?").replace("-", " ").replace("\x00", "-")
         d = d.translate(str.maketrans("çğıöşüâîû", "cgiosuaiu"))
         self.desen = re.compile(d)
         self.gtin = m.get("gtin") or ""
