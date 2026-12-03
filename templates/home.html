@@ -9,6 +9,7 @@
       <h1>Aynı ürün, farklı fiyat. En ucuzunu bul.</h1>
       <p class="lead">Trendyol ve Hepsiburada'daki satıcıları kargo dahil karşılaştırıyoruz.</p>
       {{ arama("ara-hero", "ara-buyuk", "Ne arıyorsun? Örneğin robot süpürge") }}
+      <p class="hero-not">Şu an {{ ist.model }} model ve {{ '{:,}'.format(ist.teklif)|replace(',', '.') }} satıcı teklifi var. Fiyatlar {{ ist.son|tarih }} tarihinde kontrol edildi.</p>
     </div>
     {% if fis %}
     <a class="fis fis-link" href="{{ link(fis.path) }}" aria-label="{{ fis.ad }} fiyatlarına git">
@@ -43,7 +44,7 @@
   </div>
 </section>
 
-<section class="bolum bolum-ust" id="kategoriler">
+<section class="bolum bolum-kat" id="kategoriler">
   <div class="wrap">
     <h2>Kategoriler</h2>
     <ul class="kat-izgara">
@@ -60,31 +61,71 @@
   </div>
 </section>
 
-{% if ucuzlayan %}
+{% if farkli %}
 <section class="bolum">
   <div class="wrap">
-    <h2>Fiyatı düşenler</h2>
-    <ul class="ukart-izgara">
-      {% for p in ucuzlayan %}{{ kart(p, cfg.categories[p.kategori], false) }}{% endfor %}
+    <h2>Satıcı seçmenin en çok fark ettiği ürünler</h2>
+    <p class="bolum-alt">Aynı model, aynı gün. Soldaki en ucuz satıcı, sağdaki en pahalısı.</p>
+    <ul class="fark-izgara">
+      {% for p in farkli %}
+      {% set ust = p.best.toplam + p.fark_tl %}
+      <li>
+        <a class="fark-kart" href="{{ link(p.path) }}">
+          {{ gorsel(p, 240, "fark-foto") }}
+          <span class="fark-govde">
+            <span class="fark-ad">{{ p.ad }}</span>
+            <span class="fark-tutar">{{ p.fark_tl|tl }} fark</span>
+            <span class="fark-cizgi" aria-hidden="true"><i></i></span>
+            <span class="fark-uclar"><span>{{ p.best.toplam|tl }}</span><span>{{ ust|tl }}</span></span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
     </ul>
   </div>
 </section>
 {% endif %}
 
-{% if farkli %}
+{% if ist.skor and ist.skor|length >= 2 %}
+{% set toplam_s = ist.skor|sum(attribute='sayi') %}
+<section class="bolum bolum-kiyas">
+  <div class="wrap"><div class="kiyas">
+    <div class="kiyas-metin">
+      <h2>Hangi site daha ucuz?</h2>
+      <p>İki sitede de satılan {{ ist.kiyas|num }} modelde en ucuz teklifleri yan yana koyduk. Sonuç: tek siteye bakmak yetmiyor.</p>
+    </div>
+    <div class="kiyas-sonuc">
+      <div class="kiyas-bar" role="img" aria-label="{% for s in ist.skor %}{{ s.platform }} {{ s.sayi }} modelde{{ ', ' if not loop.last }}{% endfor %} daha ucuz">
+        {% for s in ist.skor %}<span class="kb kb-{{ loop.index }}" style="flex:{{ s.sayi }}"></span>{% endfor %}
+      </div>
+      <ul class="kiyas-liste">
+        {% for s in ist.skor %}
+        <li class="kl-{{ loop.index }}"><strong>{{ s.platform }}</strong> {{ s.sayi }} modelde daha ucuz <span class="muted">(%{{ (100 * s.sayi / toplam_s)|round|int }}, ortalama {{ s.ort|tl }} fark)</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div></div>
+</section>
+{% endif %}
+
+{% if vitrin %}
 <section class="bolum">
   <div class="wrap">
-    <h2>Satıcı seçmenin en çok fark ettiği ürünler</h2>
-    <ul class="tasarruf">
-      {% for p in farkli %}
-      <li>
-        <a class="tasarruf-link" href="{{ link(p.path) }}">
-          {{ gorsel(p, 200) }}
-          <span class="tasarruf-ad">{{ p.ad }}<span class="sat-tip">En ucuzu {{ p.best.toplam|tl }}</span></span>
-          <span class="tasarruf-tutar"><strong>{{ p.fark_tl|tl }}</strong> fark</span>
-        </a>
-      </li>
-      {% endfor %}
+    <h2>Her kategoride en çok satıcısı olan model</h2>
+    <p class="bolum-alt">Satıcı çoğaldıkça fiyatlar da açılıyor. Karşılaştırmaya buradan başlayabilirsin.</p>
+    <ul class="ukart-izgara ukart-5">
+      {% for p in vitrin %}{{ kart(p, cfg.categories[p.kategori], false) }}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if ucuzlayan %}
+<section class="bolum">
+  <div class="wrap">
+    <h2>Fiyatı düşenler</h2>
+    <ul class="ukart-izgara ukart-5">
+      {% for p in ucuzlayan %}{{ kart(p, cfg.categories[p.kategori], false) }}{% endfor %}
     </ul>
   </div>
 </section>

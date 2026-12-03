@@ -643,6 +643,12 @@ def main():
                      key=lambda p: -(p["fark_tl"] or 0))
     fis = adaylar[0] if adaylar else next((p for p in plist if p["satici_sayisi"] >= 2), None)
     farkli = sorted([p for p in plist if p["fark_pct"] is not None], key=lambda p: -p["fark_pct"])[:6]
+    # vitrin: her kategoriden en çok satıcısı olan model (fotoğraflı olanlar önce)
+    vitrin = []
+    for k in cfg["categories"]:
+        aday = [p for p in plist if p["kategori"] == k and p["best"]]
+        if aday:
+            vitrin.append(max(aday, key=lambda p: (bool(p.get("gorsel")), p["satici_sayisi"])))
     dusenler = sorted([p for p in plist if p["dusus_pct"]], key=lambda p: -p["dusus_pct"])[:5]
     # son kontrole göre en çok ucuzlayanlar (fiyat geçmişi 30 güne ulaşana kadar asıl "düşenler" listesi bu)
     ucuzlayan = sorted([p for p in plist if p["degisim"] and p["degisim"]["pct"] <= -cfg["drop_min_pct"]],
@@ -663,7 +669,7 @@ def main():
         "kiyas": len(kiyas), "skor": skor,
         "resmi_degil": sum(1 for p in plist if p["resmi_fark"]),
     }
-    render("home.html", "", title=None, description=cfg["tagline"], fis=fis, farkli=farkli,
+    render("home.html", "", title=None, description=cfg["tagline"], fis=fis, farkli=farkli, vitrin=vitrin,
            dusenler=dusenler, ucuzlayan=ucuzlayan, ist=istatistik, canonical=cfg["base_url"] + "/")
 
     # kategori sayfaları
