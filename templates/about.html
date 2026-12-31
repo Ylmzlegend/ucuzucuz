@@ -4,35 +4,38 @@
 <section class="sayfa-baslik">
   <div class="wrap">
     <h1>Nasıl çalışıyoruz</h1>
-    <p class="lead">Kısaca: aynı ürünü satan satıcıları bulur, kargo dahil fiyata göre sıralarız.</p>
+    <p class="lead">Aynı ürünü satan satıcıları bulur, kargo dahil fiyata göre sıralar, hangisinden alman gerektiğini söyleriz.</p>
   </div>
 </section>
 <section class="bolum bolum-ilk">
   <div class="wrap yazi">
-    <h2>Sıralama</h2>
-    <p>Ürün fiyatına kargo eklenir, en ucuz en üstte durur. Kargo ücreti ilanda yazmıyorsa "kargo olabilir" deriz. Hiçbir satıcı para vererek üste çıkamaz.</p>
+    <h2 id="oneri">Önerimizi nasıl seçiyoruz</h2>
+    <p>Satış yaptığı sitede puanı 10 üzerinden {{ cfg.guvenilir_puan|num }} ve üstü olan satıcılara ve sitelerin kendi satışlarına bakar, içlerinden kargo dahil en ucuz olanı öneririz. Puanı düşük ya da puanı olmayan daha ucuz bir satıcı varsa onu da ayrıca gösteririz. Karar senin. Satıcı puanını her site kendi yöntemiyle hesaplar; bir sitedeki 9 ile diğerindeki 9 bire bir aynı şey olmayabilir.</p>
 
-    <h2>Satıcı puanı</h2>
-    <p>Satıcının yanındaki sayı, satış yaptığı sitedeki kendi puanıdır (10 üzerinden). Az değerlendirmesi olan satıcının puanını göstermeyiz.</p>
+    <h2 id="siralama">Sıralama</h2>
+    <p>Satıcılar kargo dahil fiyata göre ucuzdan pahalıya sıralanır. Kargo ücreti ilanda yazmıyorsa "kargo olabilir" deriz. Kategorilerde ilk sırada en çok değerlendirilen modeller durur; sıralamayı değiştirebilirsin. En ucuzunun 1,5 katından pahalı ve şüpheli derecede ucuz ilanları göstermeyiz. Kimse para vererek üste çıkamaz.</p>
 
-    <h2>Fiyatlar ne kadar güncel</h2>
-    <p>Ürün sayfasında kontrol tarihi yazar. {{ cfg.stale_days_exclude }} günden eski ya da stokta olmayan fiyatı "en ucuz" diye göstermeyiz.</p>
+    <h2 id="indirim">Etiketteki indirim testi</h2>
+    <p>İlanda en az %10 indirim yazıyorsa, fiyatı aynı ürünü satan diğer satıcıların ortadaki fiyatıyla karşılaştırırız. Bunun için ürünü en az {{ min_tipik }} satıcının satıyor olması gerekir. Test yalnızca bugünkü fiyatları karşılaştırır, satıcının eski fiyatını göstermez.</p>
 
-    <h2>Fiyatları nereden alıyoruz</h2>
-    <p>{{ site_listesi }} sitelerinin ürün ve arama sayfalarından, herkesin gördüğü haliyle. Kurallarına göre bizim okumamıza izin vermeyen siteleri (ör. Amazon) listeye almıyoruz. Sepette herkese uygulanan indirim fiyata dahildir; yalnızca üyelere özel indirimler dahil değildir.</p>
+    <h2 id="puan">Ürün puanı</h2>
+    <p>Trendyol ve Hepsiburada'da ürünü satın alanların verdiği puanların ortalamasıdır (5 üzerinden). İki sitedeki puan ve kişi sayısı ürün sayfasında ayrı ayrı yazar; iyi kötü diye seçmeyiz.</p>
 
-    <h2>Takip listesi</h2>
-    <p>Takibe aldığın ürünler bu tarayıcıda saklanır, bize gönderilmez. Tekrar geldiğinde fiyatın ne kadar değiştiğini görürsün.</p>
+    <h2 id="fiyat">Fiyatlar</h2>
+    <p>Fiyatları {{ site_listesi }} sitelerinin herkese açık ürün sayfalarından okuruz. Kontrol tarihi her ürünün sayfasında yazar. {{ cfg.stale_days_exclude }} günden eski ya da stokta olmayan fiyatı hesaba katmayız. Fiyatlar bilgi amaçlıdır; alışverişte satıcının sayfasındaki fiyat geçerlidir. Okumamıza izin vermeyen siteler (ör. Amazon) listede yok.</p>
 
-    <h2>Fotoğraflar ve özellikler</h2>
-    <p>Fotoğraflar satıcı ilanlarından gelir. Menzil ve çalışma süresi gibi değerler üreticinin verdiği değerdir. Almadan önce satıcının sayfasına göz at.</p>
+    <h2 id="ortaklik">Nasıl para kazanıyoruz</h2>
+    <p>{{ cfg.gelir_notu }}</p>
 
-    <h2>Kullanım koşulları</h2>
-    <p>E-bisiklet ve e-scooter sayfalarındaki ehliyet, hız ve yol notları bilgi amaçlıdır. Güncel kuralları resmi kaynaktan kontrol et.</p>
+    <h2 id="gizlilik">Gizlilik</h2>
+    <p>Üyelik yok, çerez kullanmıyoruz, senden kişisel bilgi istemiyoruz. Takip listen yalnızca bu tarayıcıda saklanır, bize gönderilmez. Ürün fotoğrafları mağazaların sunucularından yüklenir; tarayıcın fotoğrafı isterken IP adresini o sunucuya iletir. Satıcıya gittiğinde o sitenin kendi kuralları geçerlidir.</p>
+
+    <h2 id="kosullar">Kullanım koşulları</h2>
+    <p>Ürünleri biz satmıyoruz; sipariş, kargo, iade ve garanti satıcının sorumluluğundadır. Menzil ve çalışma süresi gibi değerler üreticinin verdiği değerdir. E-bisiklet ve e-scooter sayfalarındaki ehliyet, hız ve yol notları bilgi amaçlıdır, güncel kuralı resmi kaynaktan kontrol et. Marka adları ve fotoğraflar sahiplerine aittir.</p>
 
     {% if cfg.iletisim %}
-    <h2>Hata gördün mü</h2>
-    <p><a href="mailto:{{ cfg.iletisim }}">{{ cfg.iletisim }}</a> adresine yaz.</p>
+    <h2 id="iletisim">Hata gördün mü</h2>
+    <p>Yanlış fiyat, yanlış ürün ya da kaldırılmasını istediğin bir fotoğraf için <a href="mailto:{{ cfg.iletisim }}">{{ cfg.iletisim }}</a> adresine yaz.</p>
     {% endif %}
   </div>
 </section>

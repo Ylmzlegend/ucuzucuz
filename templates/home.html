@@ -6,10 +6,10 @@
 <section class="hero">
   <div class="wrap hero-izgara">
     <div class="hero-metin">
-      <h1>Aynı ürün, farklı fiyat. En ucuzunu bul.</h1>
-      <p class="lead">{{ platformlar|length }} alışveriş sitesindeki satıcıları kargo dahil karşılaştırıyoruz: {{ site_listesi }}.</p>
-      {{ arama("ara-hero", "ara-buyuk", "Ne arıyorsun? Örneğin robot süpürge") }}
-      <p class="hero-not">Şu an {{ ist.model }} model ve {{ '{:,}'.format(ist.teklif)|replace(',', '.') }} satıcı teklifi var. Fiyatlar {{ ist.son|tarih }} tarihinde kontrol edildi.</p>
+      <h1>En ucuzunu bulur, satıcısına da bakarız.</h1>
+      <p class="lead">Aynı ürünü {{ platformlar|length }} sitede karşılaştırır, hangisinden alman gerektiğini söyleriz.</p>
+      {{ arama("ara-hero", "ara-buyuk", "Ne arıyorsun? Örneğin airfryer") }}
+      <p class="hero-not">{{ ist.model|bin }} model, {{ ist.teklif|bin }} satıcı teklifi. Fiyatlar {{ ist.son|tarih }} tarihinde kontrol edildi.</p>
     </div>
     {% if fis %}
     <a class="fis fis-link" href="{{ link(fis.path) }}" aria-label="{{ fis.ad }} fiyatlarına git">
@@ -17,28 +17,22 @@
         {{ gorsel(fis, 160, "foto-fis") }}
         <div>
           <strong>{{ fis.ad }}</strong>
-          <span>Bugün {{ fis.satici_sayisi }} satıcıda</span>
+          <span>{{ fis.satici_sayisi }} satıcı karşılaştırıldı</span>
         </div>
       </div>
       <ul class="fis-satirlar">
-        {% for o in fis.gecerli_teklifler[:2] %}
-        <li class="{{ 'en-ucuz' if o.id == fis.best.id }}">
-          <span class="fs-ad">{{ o.satici.ad }}</span>
-          <span class="fs-detay">{{ o.satici.platform }}</span>
-          <span class="fs-toplam">{{ o.toplam|tl }}</span>
+        <li>
+          <span class="fs-ad">En ucuzu</span>
+          <span class="fs-detay">Satıcı puanı {{ fis.best.satici.puan|puan }}</span>
+          <span class="fs-toplam">{{ fis.best.toplam|tl }}</span>
         </li>
-        {% endfor %}
-        {% if fis.satici_sayisi > 3 %}
-        <li class="fs-ara"><span>{{ fis.satici_sayisi - 3 }} satıcı daha</span></li>
-        {% endif %}
-        {% set son = fis.gecerli_teklifler[-1] %}
-        <li class="fs-pahali">
-          <span class="fs-ad">{{ son.satici.ad }}</span>
-          <span class="fs-detay">{{ son.satici.platform }}</span>
-          <span class="fs-toplam">{{ son.toplam|tl }}</span>
+        <li class="en-ucuz">
+          <span class="fs-ad">Önerimiz</span>
+          <span class="fs-detay">Satıcı puanı {{ fis.oneri.satici.puan|puan }}</span>
+          <span class="fs-toplam">{{ fis.oneri.toplam|tl }}</span>
         </li>
       </ul>
-      <p class="fis-not">Doğru satıcıyı seçersen <strong>{{ fis.fark_tl|tl }}</strong> cebinde kalır.</p>
+      <p class="fis-not"><strong>{{ fis.oneri_farki|tl }}</strong> fazlasına puanı daha yüksek satıcıdan alırsın.</p>
     </a>
     {% endif %}
   </div>
@@ -61,26 +55,47 @@
   </div>
 </section>
 
-{% if farkli %}
+{% if ucuzlar|length >= 4 %}
 <section class="bolum">
   <div class="wrap">
-    <h2>Satıcı seçmenin en çok fark ettiği ürünler</h2>
-    <p class="bolum-alt">Aynı model, aynı gün. Soldaki en ucuz satıcı, sağdaki en pahalısı.</p>
-    <ul class="fark-izgara">
-      {% for p in farkli %}
-      {% set ust = p.best.toplam + p.fark_tl %}
-      <li>
-        <a class="fark-kart" href="{{ link(p.path) }}">
-          {{ gorsel(p, 240, "fark-foto") }}
-          <span class="fark-govde">
-            <span class="fark-ad">{{ p.ad }}</span>
-            <span class="fark-tutar">{{ p.fark_tl|tl }} fark</span>
-            <span class="fark-cizgi" aria-hidden="true"><i></i></span>
-            <span class="fark-uclar"><span>{{ p.best.toplam|tl }}</span><span>{{ ust|tl }}</span></span>
-          </span>
-        </a>
-      </li>
+    <h2>Gerçekten ucuz olanlar</h2>
+    <p class="bolum-alt">İndirim etiketine değil, diğer satıcıların fiyatına baktık. Hepsi puanı yüksek satıcıda.</p>
+    <ul class="ukart-izgara ukart-5">
+      {% for p in ucuzlar %}{{ kart(p, cfg.categories[p.kategori], false, true) }}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if test.sayi >= 50 and test.ornek|length >= 3 %}
+<section class="bolum">
+  <div class="wrap"><div class="test">
+    <div class="test-metin">
+      <h2>Etiketteki indirim gerçek mi?</h2>
+      <p class="test-oran"><strong>%{{ (100 * test.bos / test.sayi)|round|int }}</strong> <span>"İndirimli" yazan {{ test.sayi|bin }} ilanın {{ test.bos|bin }} tanesi, aynı ürünü satan diğer satıcılardan ucuz değil.</span></p>
+      <p class="muted">Ürün sayfalarında her indirimin yanına gerçeğini yazıyoruz.</p>
+    </div>
+    <ul class="test-liste">
+      {% for p in test.ornek %}
+      <li><a href="{{ link(p.path) }}">
+        {{ gorsel(p, 120) }}
+        <span class="test-ad">{{ p.ad }}</span>
+        <span class="test-etiket">Etikette %{{ p.iddia.etiket }} indirim</span>
+        <span class="test-gercek">{% if p.iddia.gercek <= -1 %}Diğerlerinden %{{ p.iddia.gercek|abs|round|int }} pahalı{% else %}Diğerleriyle aynı fiyat{% endif %}</span>
+      </a></li>
       {% endfor %}
+    </ul>
+  </div></div>
+</section>
+{% endif %}
+
+{% if ucuzlayan|length >= 3 %}
+<section class="bolum">
+  <div class="wrap">
+    <h2>Fiyatı düşenler</h2>
+    {% if ist.onceki %}<p class="bolum-alt">{{ ist.onceki|tarih }} kontrolüne göre.</p>{% endif %}
+    <ul class="ukart-izgara ukart-5">
+      {% for p in ucuzlayan %}{{ kart(p, cfg.categories[p.kategori], false) }}{% endfor %}
     </ul>
   </div>
 </section>
@@ -92,7 +107,7 @@
   <div class="wrap"><div class="kiyas">
     <div class="kiyas-metin">
       <h2>Hangi site daha ucuz?</h2>
-      <p>En az iki sitede satılan {{ ist.kiyas|num }} modelde en ucuz teklif hangi siteden çıktı, saydık. Sonuç: tek siteye bakmak yetmiyor.</p>
+      <p>En az iki sitede satılan {{ ist.kiyas|bin }} modelde en ucuz fiyatın hangi sitede olduğunu saydık. Tek siteye bakmak yetmiyor.</p>
     </div>
     <div class="kiyas-sonuc">
       <div class="kiyas-bar" role="img" aria-label="{% for s in ist.skor %}{{ s.platform }} {{ s.sayi }} modelde{{ ', ' if not loop.last }}{% endfor %} daha ucuz">
@@ -100,46 +115,11 @@
       </div>
       <ul class="kiyas-liste">
         {% for s in ist.skor %}
-        <li class="kl-{{ loop.index }}"><strong>{{ s.platform }}</strong><span>{{ s.sayi }} model</span><span class="muted">%{{ (100 * s.sayi / toplam_s)|round|int }}</span></li>
+        <li class="kl-{{ loop.index }}"><strong>{{ s.platform }}</strong><span>{{ s.sayi }} model</span><span class="muted">{% set yuzde = (100 * s.sayi / toplam_s)|round|int %}{{ '%' ~ yuzde if yuzde else '%1 altı' }}</span></li>
         {% endfor %}
       </ul>
     </div>
   </div></div>
 </section>
 {% endif %}
-
-{% if vitrin %}
-<section class="bolum">
-  <div class="wrap">
-    <h2>Her kategoride en çok satıcısı olan model</h2>
-    <p class="bolum-alt">Satıcı çoğaldıkça fiyatlar da açılıyor. Karşılaştırmaya buradan başlayabilirsin.</p>
-    <ul class="ukart-izgara ukart-5">
-      {% for p in vitrin %}{{ kart(p, cfg.categories[p.kategori], false) }}{% endfor %}
-    </ul>
-  </div>
-</section>
-{% endif %}
-
-{% if ucuzlayan %}
-<section class="bolum">
-  <div class="wrap">
-    <h2>Fiyatı düşenler</h2>
-    <ul class="ukart-izgara ukart-5">
-      {% for p in ucuzlayan %}{{ kart(p, cfg.categories[p.kategori], false) }}{% endfor %}
-    </ul>
-  </div>
-</section>
-{% endif %}
-
-<section class="bolum bolum-kural">
-  <div class="wrap">
-    <h2>Nasıl çalışır?</h2>
-    <ol class="adimlar">
-      <li><strong>Ürünü bul</strong><span>Ara ya da kategoriye gir.</span></li>
-      <li><strong>Fiyatları karşılaştır</strong><span>Bütün satıcılar, kargo dahil fiyata göre sıralı.</span></li>
-      <li><strong>Satıcıya git</strong><span>Alışverişi satıcının kendi sitesinde yaparsın.</span></li>
-    </ol>
-    <p class="adim-not">Puanı yüksek satıcıları ayrıca işaretliyoruz. <a href="{{ link('nasil-calisiyoruz/') }}">Ayrıntılar</a></p>
-  </div>
-</section>
 {% endblock %}

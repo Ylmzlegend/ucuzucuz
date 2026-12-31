@@ -1,5 +1,17 @@
 /* ucuzucuz: sakin petrol + adaçayı, kasa fişi motifi.
    Yeşil yalnızca "tasarruf" demek; tek eylem rengi petrol. */
+/* yazı tipleri kendi sunucumuzdan: Bitter ve Fira Sans (SIL Open Font License) */
+@font-face{font-family:"Fira Sans";font-weight:400;font-display:swap;src:url(yazi/fira-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fira Sans";font-weight:400;font-display:swap;src:url(yazi/fira-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"Fira Sans";font-weight:600;font-display:swap;src:url(yazi/fira-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fira Sans";font-weight:600;font-display:swap;src:url(yazi/fira-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"Fira Sans";font-weight:700;font-display:swap;src:url(yazi/fira-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fira Sans";font-weight:700;font-display:swap;src:url(yazi/fira-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"Bitter";font-weight:700;font-display:swap;src:url(yazi/bitter-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bitter";font-weight:700;font-display:swap;src:url(yazi/bitter-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"Bitter";font-weight:800;font-display:swap;src:url(yazi/bitter-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bitter";font-weight:800;font-display:swap;src:url(yazi/bitter-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+
 :root{
   --ink:#1E2D2F; --ink2:#566767; --blue:#2C5F63; --blue-d:#224B4F;
   --lime:#E1EFE4; --bg:#F3F6F4; --paper:#fff; --line:#D8E1DC;
@@ -496,8 +508,6 @@ a:hover{color:var(--blue-d)}
 .fk-dus,.fk-art{font-weight:700;padding:1px 8px;border-radius:4px}
 .fk-dus{color:var(--ok);background:var(--ok-bg)}
 .fk-art{color:var(--warn);background:var(--warn-bg)}
-.fk-satici{margin:14px 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.fk-satici span:last-child{color:var(--ink2);font-size:.9rem}
 .btn-buyuk{padding:15px 20px;font-size:1.08rem}
 .urun-aksiyon{margin-top:16px}
 .secenek{margin-bottom:36px}
@@ -564,10 +574,11 @@ h2{font-size:1.55rem;font-weight:700}
 ::selection{background:var(--lime);color:var(--ink)}
 .logo{font-weight:800;letter-spacing:-.02em}
 .ust{box-shadow:0 1px 0 var(--line)}
-.kat-serit a{font-weight:500;color:var(--ink)}
+.kat-serit a{font-weight:400;color:var(--ink)}
+.kat-serit a[aria-current]{font-weight:600}
 .kat-serit a[aria-current]{background:var(--sage);box-shadow:inset 0 -2px 0 var(--blue)}
 .kat-serit a:hover{background:var(--sage)}
-.menu a{font-weight:500}
+.menu a{font-weight:600}
 .menu a:hover{background:var(--sage)}
 .btn{font-weight:600;border-radius:var(--r)}
 .demo-bar{background:var(--sage)}
@@ -709,3 +720,130 @@ h2{font-size:1.55rem;font-weight:700}
 /* uzun kategori listesi */
 .daha{text-align:center;margin:22px 0 0}
 .daha .btn{min-width:260px}
+
+
+/* ==== karar veren karşılaştırma (Aralık 2026) ==== */
+.hero h1{max-width:11em;text-wrap:balance}
+.fis-satirlar li:not(.en-ucuz) .fs-toplam{color:var(--ink2)}
+.fis-not{line-height:1.45}
+
+/* ürün puanı */
+.yildiz{display:inline-flex;align-items:center;gap:4px;font-size:.88rem;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.yildiz svg{width:15px;height:15px;fill:#C08A2B;flex:none}
+.yildiz b{font-weight:600}
+.alanlar{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:10px;color:var(--ink2);font-size:.9rem}
+.alanlar .yildiz{font-size:1rem;color:var(--ink)}
+.alanlar .yildiz .muted{display:none}
+.ukart .yildiz{margin-top:1px}
+
+/* öneri kutusu */
+.fiyat-kutu{max-width:460px}
+.fk-ust{color:var(--ok);font-weight:700;font-size:1rem}
+.fk-satici{display:block;margin:12px 0 14px}
+.fk-satici .sat-tip{display:block;margin-top:2px;font-size:.9rem;color:var(--ink2)}
+.fk-neden{margin-top:14px;font-size:.92rem;color:var(--ink2);line-height:1.45}
+.fk-neden strong{color:var(--ok)}
+.fk-dikkat{color:var(--warn)}
+.ucuz-var{max-width:460px;margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.ucuz-var p{font-size:.95rem}
+.ucuz-var .ucuz-satici{font-size:.88rem;color:var(--ink2);grid-column:1}
+.ucuz-var .btn{grid-column:2;grid-row:1 / span 2;background:var(--mid-bg);color:var(--blue)}
+.ucuz-var .btn:hover{background:var(--blue);color:#fff}
+.dip{margin-top:12px;color:var(--ok);font-weight:600;font-size:.95rem}
+.oneri-rozet{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:4px;background:var(--blue);color:#fff;font-size:.78rem;font-weight:600}
+.etiket-test{display:block;margin-top:5px;font-size:.8rem;line-height:1.4;color:var(--ink2);white-space:normal}
+.etiket-test b{font-weight:600}
+.etiket-test .iyi{color:var(--ok)}
+.etiket-test .kotu{color:var(--warn)}
+.tablo-sade .satici-ad{display:flex}
+
+/* hangi sitede kaça */
+.site-serit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.site-serit a{display:grid;gap:2px;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .15s ease}
+.site-serit a:hover{border-color:var(--blue)}
+.site-serit span{font-size:.88rem;color:var(--ink2)}
+.site-serit strong{font:700 1.1rem/1.2 var(--font-d);font-variant-numeric:tabular-nums}
+.site-serit .ucuz a{background:var(--lime);border-color:var(--ok)}
+.site-serit .ucuz strong{color:var(--ok)}
+
+/* etiketteki indirim testi */
+.test{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 48px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px 34px}
+.test-oran{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:16px 0 12px}
+.test-oran strong{font:800 3.2rem/1 var(--font-d);color:var(--warn);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.test-metin .muted{font-size:.93rem}
+.test-liste{list-style:none;margin:0;padding:0;display:grid}
+.test-liste li+li{border-top:1px solid var(--line)}
+.test-liste a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"f a a" "f e g";gap:1px 14px;align-items:center;padding:11px 0;color:var(--ink);text-decoration:none}
+.test-liste a:hover .test-ad{text-decoration:underline}
+.test-liste .foto{grid-area:f;width:56px;height:56px;border:0}
+.test-ad{grid-area:a;font-weight:600;line-height:1.25}
+.test-etiket{grid-area:e;font-size:.9rem;color:var(--ink2)}
+.test-gercek{grid-area:g;font-size:.9rem;font-weight:600;color:var(--warn)}
+
+/* kategori süzgeci */
+.filtre{display:grid;gap:12px}
+.filtre-ust{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:10px}
+.filtre .alan input,.filtre .alan select{min-width:0;width:100%}
+.alan-fiyat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.temizle{font:600 .92rem var(--font-b);background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:8px 4px}
+.temizle[hidden]{display:none}
+.sayfa-baslik .lead{margin-top:8px;font-size:1.05rem}
+
+/* grafik */
+.grafik .ara-nokta{fill:var(--blue)}
+.grafik-sar{max-width:760px}
+
+/* alt bilgi */
+.alt-link{display:flex;flex-wrap:wrap;gap:4px 18px}
+.yazi h2{scroll-margin-top:16px}
+.wrap.yazi{max-width:1120px}
+.yazi>*{max-width:42rem}
+
+@media (max-width:980px){
+  .test{grid-template-columns:1fr;padding:24px}
+  .filtre-ust{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  /* fiyat ilk ekranda görünsün: küçük fotoğraf, ad ve puan yan yana */
+  .kirinti{padding-top:14px}
+  .urun-ust{grid-template-columns:112px minmax(0,1fr);gap:14px 14px;padding-bottom:24px;align-items:start}
+  .urun-foto{width:auto;max-width:none;margin:0}
+  .urun-bilgi{display:contents}
+  .urun-baslik-alan{min-width:0}
+  .urun-ust h1{font-size:1.45rem;line-height:1.15}
+  .urun-bilgi>.fiyat-kutu,.urun-bilgi>.ucuz-var,.urun-bilgi>.dip,.urun-bilgi>.urun-aksiyon{grid-column:1 / -1;margin-top:0;max-width:none}
+  .alanlar{display:block}
+  .alanlar .yildiz{display:flex;margin-bottom:2px}
+  .alanlar{font-size:.84rem}
+  .site-serit{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .test-oran strong{font-size:2.5rem}
+  .test{padding:20px 18px}
+  .test-liste a{grid-template-areas:"f a a" "f e e" "f g g"}
+  .etiket-test{max-width:13em;margin-left:auto}
+  .cipli{gap:8px}
+  .cipli label{padding:7px 12px;font-size:.9rem}
+  .bolum{padding:32px 0}
+}
+
+/* kategori şeridi masaüstünde tek satır */
+@media (min-width:1100px){
+  .kat-serit-ic{flex-wrap:nowrap;justify-content:space-between;gap:0}
+  .kat-serit a{padding:7px 10px;font-size:.94rem}
+  .kat-serit a .ikon{display:none}
+  .kat-serit-ic a:first-child{margin-left:-10px}
+}
+.tablo tr.en-ucuz td.git .btn{background:var(--blue);color:#fff}
+.tablo tr.en-ucuz td.git .btn:hover{background:var(--ink)}
+.bolum{padding:34px 0}
+.bolum-kat{padding-top:40px}
+.bolum-kiyas{padding:16px 0 44px}
+.grafik .t{font-size:13px}
+@media (max-width:720px){
+  .bolum{padding:26px 0}
+  .bolum-kiyas{padding:10px 0 32px}
+  .grafik .t{font-size:21px}
+  .grafik .cizgi{stroke-width:4}
+  .ukart-5>li:nth-child(n+7){display:none}
+  .alan-fiyat{grid-column:1 / -1}
+  .filtre .alan-ara{grid-column:1 / -1}
+}

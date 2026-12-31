@@ -1,6 +1,6 @@
 {% from "_ara.html" import arama %}
 <!doctype html>
-<html lang="tr" data-root="{{ root }}" data-explicit="{{ '1' if explicit else '0' }}">
+<html lang="tr" data-root="{{ root }}" data-explicit="{{ '1' if explicit else '0' }}" data-ara-js="{{ link('assets/ara.js') }}?v={{ surum }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,12 +13,13 @@
 <link rel="canonical" href="{{ canonical }}">
 {% endif %}
 <link rel="icon" href="{{ link('assets/favicon.svg') }}" type="image/svg+xml">
-{% if cfg.web_fonts %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&amp;family=Fira+Sans:wght@400;500;600;700&amp;display=swap">
-{% endif %}
-<link rel="stylesheet" href="{{ link('assets/style.css') }}">
+<link rel="preload" href="{{ link('assets/yazi/fira-sans-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#2C5F63">
+<meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ cfg.site_name }}">
+<meta property="og:description" content="{{ description or cfg.tagline }}">
+<meta property="og:locale" content="tr_TR">
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+<link rel="stylesheet" href="{{ link('assets/style.css') }}?v={{ surum }}">
 {% block head %}{% endblock %}
 </head>
 <body>
@@ -69,8 +70,8 @@
 </main>
 <footer class="alt">
   <div class="wrap alt-ic">
-    <p><strong>{{ cfg.site_name }}</strong> {{ year }}. Fiyatlar {{ site_listesi }} sitelerinden alınır.</p>
-    <p><a href="{{ link('nasil-calisiyoruz/') }}">Nasıl çalışıyoruz</a>{% if cfg.iletisim %}, <a href="mailto:{{ cfg.iletisim }}">{{ cfg.iletisim }}</a>{% endif %}</p>
+    <p><strong>{{ cfg.site_name }}</strong> {{ year }}. Fiyatlar {{ site_listesi }} sitelerinden, {{ son_kontrol|tarih }} tarihinde alındı. Satıcının sayfasındaki fiyat geçerlidir.</p>
+    <p class="alt-link"><a href="{{ link('nasil-calisiyoruz/') }}">Nasıl çalışıyoruz</a><a href="{{ link('nasil-calisiyoruz/') }}#gizlilik">Gizlilik</a><a href="{{ link('nasil-calisiyoruz/') }}#kosullar">Kullanım koşulları</a>{% if cfg.iletisim %}<a href="mailto:{{ cfg.iletisim }}">{{ cfg.iletisim }}</a>{% endif %}</p>
   </div>
 </footer>
 <div class="kbar" data-cmpbar hidden>
@@ -79,7 +80,8 @@
     <a class="btn btn-ana btn-kucuk" data-cmplink href="{{ link('karsilastir/') }}">Karşılaştır</a>
   </div>
 </div>
-<script src="{{ link('assets/data.js') }}"></script>
-<script src="{{ link('assets/app.js') }}" defer></script>
+{% if body_page in ('karsilastir', 'takip') %}<script src="{{ link('assets/data.js') }}?v={{ surum }}" defer></script>
+{% endif %}
+<script src="{{ link('assets/app.js') }}?v={{ surum }}" defer></script>
 </body>
 </html>

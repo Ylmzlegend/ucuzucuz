@@ -7,16 +7,20 @@ Kullanım:
   python build.py --preview   dosyadan çift tıklayıp açılabilen dist/ üretir
                               (klasör linklerine index.html eklenir)
 
-Veri: data/urunler/<kategori>.csv, data/sellers.csv, data/offers.csv, data/price_history.csv
+Veri: data/urunler/<kategori>.csv, data/sellers.csv, data/offers.csv, data/puanlar.csv,
+      data/fiyat_gecmisi.csv
 Ayarlar ve kategori tanımları: config.json  |  Şablonlar: templates/  |  Stil/JS: static/
 """
 import argparse
 import csv
+import hashlib
 import io
 import json
 import re
 import shutil
+import statistics
 import sys
+from urllib.parse import urlparse
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -34,6 +38,10 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 AYLAR_KISA = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 OZELLIK_TIPLERI = ("sayi", "evet_hayir", "metin")
 TEMEL_SUTUNLAR = ("id", "marka", "model", "gtin", "gorsel", "aciklama")
+TEKLIF_SUTUN = ["id", "urun_id", "satici_id", "url", "fiyat_tl", "liste_tl", "kargo_tl", "garanti_tipi",
+                "garanti_ay", "stok", "son_kontrol", "not"]
+GECMIS_SUTUN = ["urun_id", "tarih", "en_dusuk", "oneri", "tipik", "satici"]
+MIN_TIPIK = 4  # "normal fiyat" demek için gereken en az satıcı sayısı
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -126,6 +134,10 @@ def ek_in(ad):
     return f"{ad}'{'n' if w and w[-1] in 'aeıioöuü' else ''}{u}n"
 
 
+def f_bin(n):
+    return f"{round(n):,}".replace(",", ".")
+
+
 def f_puan(v):
     return f"{v:.1f}".replace(".", ",") if v else ""
 
@@ -203,6 +215,39 @@ def parse_num(raw, key, where, errors):
         return None
 
 
+def guvenilir_mi(puan, ad, platform, esik):
+    """Puanı eşiğin üstünde olan satıcı ya da sitenin kendi satışı (Trendyol, Vatan, Teknosa...)."""
+    return (puan or 0) >= esik or slugify(ad) == slugify(platform)
+
+
+def tipik_fiyat(toplamlar):
+    """Satıcıların ortanca fiyatı: ürünün piyasadaki normal fiyatı."""
+    return statistics.median(toplamlar) if len(toplamlar) >= MIN_TIPIK else None
+
+
+def gecmise_yaz(tarih):
+    """offers.csv'deki o günün tekliflerinden ürün başına bir satır: en düşük, önerilen, normal fiyat, satıcı sayısı."""
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    _, offers, _ = read_table(DATA / "offers.csv")
+    _, sellers, _ = read_table(DATA / "sellers.csv")
+    st = {r["id"]: r for r in sellers}
+    urun = {}
+    for o in offers:
+        if o["son_kontrol"] == tarih and o["stok"] != "0":
+            r = st[o["satici_id"]]
+            t = float(o["fiyat_tl"]) + float(o.get("kargo_tl") or 0)
+            urun.setdefault(o["urun_id"], []).append(
+                (t, guvenilir_mi(float(r["puan"] or 0), r["ad"], r["platform"], cfg["guvenilir_puan"])))
+    path = DATA / "fiyat_gecmisi.csv"
+    rows = [r for r in (read_table(path)[1] if path.exists() else []) if r["tarih"] != tarih]
+    for pid, ts in sorted(urun.items()):
+        guv = [t for t, g in ts if g]
+        tip = tipik_fiyat([t for t, _ in ts])
+        rows.append({"urun_id": pid, "tarih": tarih, "en_dusuk": f"{min(t for t, _ in ts):.0f}",
+                     "oneri": f"{min(guv):.0f}" if guv else "", "tipik": f"{tip:.0f}" if tip else "", "satici": len(ts)})
+    write_table(path, GECMIS_SUTUN, rows)
+
+
 # ---------------------------------------------------------------- ayar kontrolü
 def check_config(cfg):
     errors = []
@@ -235,8 +280,9 @@ def load_catalog(cfg, today):
 
     _, srow, _ = read_table(DATA / "sellers.csv")
     _, orow, _ = read_table(DATA / "offers.csv")
-    hpath = DATA / "price_history.csv"
+    hpath, ppath = DATA / "fiyat_gecmisi.csv", DATA / "puanlar.csv"
     _, hrow, _ = read_table(hpath) if hpath.exists() else ([], [], ",")
+    _, prow, _ = read_table(ppath) if ppath.exists() else ([], [], ",")
 
     sellers = {}
     for i, r in enumerate(srow, start=2):
@@ -359,7 +405,8 @@ def load_catalog(cfg, today):
         ay = parse_num(araw, "garanti_ay", w, errors) if araw else None
         o = {
             "id": oid, "urun_id": pid, "satici": sellers[sid], "url": r.get("url", ""),
-            "fiyat": fiyat, "kargo": kargo, "kargo_bilinmiyor": kargo is None,
+            "fiyat": fiyat, "liste": float(r["liste_tl"]) if r.get("liste_tl") else None,
+            "kargo": kargo, "kargo_bilinmiyor": kargo is None,
             "toplam": fiyat + (kargo or 0.0),
             "garanti_tipi": gt, "garanti_ay": int(ay) if ay else None,
             "stok": stok == "1", "son_kontrol": d, "gun": gun, "not": r.get("not", ""),
@@ -378,46 +425,41 @@ def load_catalog(cfg, today):
             o["kontrol_sinifi"] = "eski"
         offers.append(o)
 
-    hist = {}
+    hist, hist_satici = {}, {}
     for i, r in enumerate(hrow, start=2):
-        w = f"price_history.csv satır {i}"
         try:
             d = datetime.strptime(r.get("tarih", ""), "%Y-%m-%d").date()
-            v = float((r.get("toplam_tl") or "").replace(",", "."))
-        except ValueError:
-            errors.append(f"{w}: tarih (YYYY-AA-GG) veya toplam_tl hatalı")
+            v = float(r["en_dusuk"])
+        except (ValueError, KeyError):
+            errors.append(f"fiyat_gecmisi.csv satır {i}: tarih (YYYY-AA-GG) veya en_dusuk hatalı")
             continue
-        hist.setdefault(r.get("offer_id", ""), []).append((d, v))
+        hist.setdefault(r["urun_id"], []).append((d, v))
+        hist_satici[(r["urun_id"], d)] = int(r.get("satici") or 0)
     for k in hist:
         hist[k].sort()
+    for r in prow:
+        if r["urun_id"] in products:
+            products[r["urun_id"]].setdefault("puanlar", []).append(
+                {"platform": r["platform"], "puan": float(r["puan"]), "adet": int(r["adet"])})
 
     if errors:
         raise DataError("\n".join(errors))
+    linkli = {o["urun_id"] for o in offers}
+    products = {k: p for k, p in products.items() if k in linkli}  # hiç linki kalmayan model gösterilmez
+    for p in products.values():
+        p["hist_satici"] = {}
+    for (pid, d), n in hist_satici.items():
+        if pid in products:
+            products[pid]["hist_satici"][d] = n
     return products, sellers, offers, hist, warns
 
 
 # ---------------------------------------------------------------- hesaplar
-def daily_series(hists, start, end):
-    n = len(hists)
-    ptr, last = [0] * n, [None] * n
-    out = []
-    d = start
-    while d <= end:
-        for i, h in enumerate(hists):
-            while ptr[i] < len(h) and h[ptr[i]][0] <= d:
-                last[i] = h[ptr[i]][1]
-                ptr[i] += 1
-        vals = [v for v in last if v is not None]
-        out.append((d, min(vals) if vals else None))
-        d += timedelta(days=1)
-    return out
-
-
-def chart_svg(series, W=640, H=220):
-    pts = [(d, v) for d, v in series if v is not None]
+def chart_svg(pts, W=640, H=200):
+    """Kontrol günlerindeki en düşük fiyat. Her nokta bir kontrol; aradaki günler için tahmin yürütülmez."""
     if len(pts) < 2 or (pts[-1][0] - pts[0][0]).days < 7:
         return None
-    padL, padR, padT, padB = 78, 16, 16, 30
+    padL, padR, padT, padB = 116, 18, 22, 36
     x0, x1 = pts[0][0], pts[-1][0]
     span = max((x1 - x0).days, 1)
     vals = [v for _, v in pts]
@@ -434,14 +476,7 @@ def chart_svg(series, W=640, H=220):
     def Y(v):
         return padT + (hi - v) / (hi - lo) * (H - padT - padB)
 
-    path = [f"M{X(pts[0][0]):.1f} {Y(pts[0][1]):.1f}"]
-    prev = pts[0][1]
-    for d, v in pts[1:]:
-        if v != prev:
-            path.append(f"H{X(d):.1f} V{Y(v):.1f}")
-            prev = v
-    path.append(f"H{X(x1):.1f}")
-
+    path = "M" + " L".join(f"{X(d):.1f} {Y(v):.1f}" for d, v in pts)
     grid = []
     for v in sorted({vmin, vmax}):
         y = Y(v)
@@ -450,12 +485,12 @@ def chart_svg(series, W=640, H=220):
     yb = H - 8
     lab = (f'<text class="t" x="{padL}" y="{yb}" text-anchor="start">{x0.day} {AYLAR_KISA[x0.month - 1]}</text>'
            f'<text class="t" x="{W - padR}" y="{yb}" text-anchor="end">{x1.day} {AYLAR_KISA[x1.month - 1]}</text>')
-    last = pts[-1][1]
-    label = (f"Son {span} günde en düşük toplam fiyat {f_tl(vmin)} ile {f_tl(vmax)} arasında değişti, "
-             f"şu an {f_tl(last)}.")
+    label = (f"{f_tarih(x0)} ile {f_tarih(x1)} arasında {len(pts)} kontrolde en düşük fiyat {f_tl(vmin)} ile "
+             f"{f_tl(vmax)} arasındaydı, son kontrolde {f_tl(pts[-1][1])}.")
+    nokta = "".join(f'<circle class="ara-nokta" cx="{X(d):.1f}" cy="{Y(v):.1f}" r="3"/>' for d, v in pts[:-1])
     svg = (f'<svg class="grafik" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">'
-           f'{"".join(grid)}<path class="cizgi" d="{" ".join(path)}"/>'
-           f'<circle class="nokta" cx="{X(x1):.1f}" cy="{Y(last):.1f}" r="4.5"/>{lab}</svg>')
+           f'{"".join(grid)}<path class="cizgi" d="{path}"/>{nokta}'
+           f'<circle class="nokta" cx="{X(x1):.1f}" cy="{Y(pts[-1][1]):.1f}" r="4.5"/>{lab}</svg>')
     return Markup(svg)
 
 
@@ -466,7 +501,6 @@ def enrich(cfg, products, offers, hist, today):
         by_prod.setdefault(o["urun_id"], []).append(o)
 
     win = cfg["history_window_days"]
-    dwin = cfg["drop_window_days"]
 
     for p in products.values():
         kat = cats[p["kategori"]]
@@ -496,10 +530,36 @@ def enrich(cfg, products, offers, hist, today):
                 and not p["etiket_en_dusuk"]["kargo_bilinmiyor"]):
             p["etiket_farki"] = p["etiket_en_dusuk"]["toplam"] - p["best"]["toplam"]
 
-        # güvenilir satıcı: platformun kendi satıcı puanı eşiğin üstünde
+        # öneri: puanı yüksek satıcılar (ya da sitenin kendi satışı) içinde en ucuz olan
         esik = cfg.get("guvenilir_puan", 9.0)
-        guv = [o for o in gec if (o["satici"]["puan"] or 0) >= esik]
-        p["best_guvenilir"] = guv[0] if guv else None
+        for o in offs:
+            o["guvenilir"] = guvenilir_mi(o["satici"]["puan"], o["satici"]["ad"], o["satici"]["platform"], esik)
+            o["kendi"] = slugify(o["satici"]["ad"]) == slugify(o["satici"]["platform"])
+        guv = [o for o in gec if o["guvenilir"]]
+        p["oneri"] = p["best_guvenilir"] = guv[0] if guv else None
+        # en ucuzla aynı fiyattaysa öneriyi en ucuz say (0 TL fark yazmayalım)
+        if p["oneri"] and p["oneri"]["toplam"] - p["best"]["toplam"] < 1:
+            p["best"] = p["oneri"]
+        p["oneri_farki"] = p["oneri"]["toplam"] - p["best"]["toplam"] if p["oneri"] else None
+
+        # normal fiyat: satıcıların ortancası. "Piyasadan ne kadar ucuz" ve "etiketteki indirim gerçek mi" buna göre
+        p["tipik"] = tipik_fiyat([o["toplam"] for o in gec])
+        p["ucuzluk"] = None
+        for o in gec:
+            o["etiket"] = round((1 - o["fiyat"] / o["liste"]) * 100) if o["liste"] else None
+            o["gercek"] = None
+            if p["tipik"]:
+                digerleri = [x["toplam"] for x in gec if x is not o]
+                o["gercek"] = (1 - o["toplam"] / statistics.median(digerleri)) * 100
+        if p["tipik"] and p["oneri"]:
+            p["ucuzluk"] = p["oneri"]["gercek"]
+            p["diger_tipik"] = statistics.median([x["toplam"] for x in gec if x is not p["oneri"]])
+        p["iddialar"] = [o for o in gec if (o["etiket"] or 0) >= 10 and o["gercek"] is not None]
+
+        # ürünü alanların puanı (yalnızca satın alanların puan verebildiği siteler)
+        pu = p.get("puanlar") or []
+        p["puan_adet"] = sum(x["adet"] for x in pu)
+        p["puan"] = sum(x["puan"] * x["adet"] for x in pu) / p["puan_adet"] if p["puan_adet"] >= 5 else None
 
         # platform kıyası: her platformun en düşük geçerli teklifi
         pl = {}
@@ -519,17 +579,6 @@ def enrich(cfg, products, offers, hist, today):
                 "kargo_belirsiz": any(o["kargo_bilinmiyor"] for _, o in sira),
             }
 
-        # akıllı seçim: üç öncelik, üç cevap
-        p["secimler"] = []
-        if p["best"]:
-            p["secimler"] = [
-                {"key": "ucuz", "ad": "En ucuz", "aciklama": "Kasada ödeyeceğin en düşük tutar", "o": p["best"]},
-                {"key": "resmi", "ad": "Resmi garantili en ucuz",
-                 "aciklama": "İlanında resmi veya Türkiye garantisi yazan", "o": p["best_resmi"]},
-                {"key": "guvenilir", "ad": f"{f_puan(esik)}+ puanlı satıcıdan en ucuz",
-                 "aciklama": "Platformun kendi satıcı puanına göre", "o": p["best_guvenilir"]},
-            ]
-
         # değer metriği (örn. TL/Wh, TL/inç)
         dg = kat.get("deger")
         dv = p["specs"].get(dg["key"]) if dg else None
@@ -545,31 +594,19 @@ def enrich(cfg, products, offers, hist, today):
         elif kat.get("genel_not"):
             p["yasal_not"] = kat["genel_not"]
 
-        # fiyat geçmişi
-        hs = [hist[o["id"]] for o in offs if o["id"] in hist]
-        p["grafik"] = p["son30"] = p["dusus_pct"] = p["degisim"] = None
-        if hs and p["best"]:
-            onceki = sorted({d for h in hs for d, _ in h if d < today})
+        # fiyat geçmişi: her kontrolde görülen en düşük fiyat
+        h = [(d, v) for d, v in hist.get(p["id"], []) if d >= today - timedelta(days=win)]
+        p["grafik"] = chart_svg(h)
+        p["degisim"] = p["dip"] = None
+        if p["best"]:
+            onceki = [x for x in h if x[0] < p["best"]["son_kontrol"]]
             if onceki:
-                ov = daily_series(hs, onceki[-1], onceki[-1])[0][1]
-                if ov:
-                    p["degisim"] = {"tarih": onceki[-1], "onceki": ov, "fark": p["best"]["toplam"] - ov,
-                                    "pct": (p["best"]["toplam"] - ov) / ov * 100}
-        if hs:
-            first = min(h[0][0] for h in hs)
-            start = max(today - timedelta(days=win - 1), first)
-            series = daily_series(hs, start, today)
-            p["grafik"] = chart_svg(series)
-            recent = [v for d, v in series if v is not None and d >= today - timedelta(days=dwin)]
-            known = [d for d, v in series if v is not None]
-            if recent and known and (known[-1] - known[0]).days >= 7:
-                p["son30"] = {"min": min(recent), "max": max(recent), "ort": sum(recent) / len(recent)}
-            ref = next((v for d, v in series if d == today - timedelta(days=dwin) and v is not None), None)
-            if ref and p["best"]:
-                pct = (ref - p["best"]["toplam"]) / ref * 100
-                if pct >= cfg["drop_min_pct"]:
-                    p["dusus_pct"] = pct
-                    p["dusus_tl"] = ref - p["best"]["toplam"]
+                ot, ov = onceki[-1]
+                fark = p["best"]["toplam"] - ov
+                p["degisim"] = {"tarih": ot, "onceki": ov, "fark": fark, "pct": fark / ov * 100,
+                                "satici": p["hist_satici"].get(ot, 0)}
+            if len(h) >= 3 and (h[-1][0] - h[0][0]).days >= 21 and p["best"]["toplam"] < min(v for _, v in onceki) - 1:
+                p["dip"] = h[0][0]  # bu tarihten beri gördüğümüz en düşük fiyat
     return products
 
 
@@ -609,7 +646,13 @@ def main():
         shutil.rmtree(out)
     (out / "assets").mkdir(parents=True)
     for f in (ROOT / "static").iterdir():
-        shutil.copy(f, out / "assets" / f.name)
+        if f.is_dir():
+            shutil.copytree(f, out / "assets" / f.name)
+        else:
+            shutil.copy(f, out / "assets" / f.name)
+    # tarayıcı eski dosyayı kullanmasın: içerik değişince adres de değişir
+    surum = hashlib.md5(b"".join((ROOT / "static" / n).read_bytes() for n in ("app.js", "style.css"))
+                        + (DATA / "offers.csv").read_bytes()).hexdigest()[:8]
 
     plist = sorted(products.values(), key=lambda p: (p["best"]["toplam"] if p["best"] else 1e12, p["ad"]))
 
@@ -619,14 +662,16 @@ def main():
         lst = [p for p in plist if p["kategori"] == key]
         if not lst:
             continue
-        farklar = [p["fark_pct"] for p in lst if p["fark_pct"] is not None]
+        mk = {}
+        for p in lst:
+            mk[p["marka"]] = mk.get(p["marka"], 0) + 1
         aktif.append({"key": key, "kat": kat, "urunler": lst, "sayi": len(lst),
-                      "maks_fark": max(farklar) if farklar else None})
+                      "markalar": sorted(mk.items(), key=lambda x: slugify(x[0]))})
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html", "xml"]),
                       trim_blocks=True, lstrip_blocks=True)
-    env.filters.update(tl=f_tl, num=f_num, tarih=f_tarih, gun_once=f_gun_once, img=gorsel_url, puan=f_puan,
+    env.filters.update(tl=f_tl, num=f_num, tarih=f_tarih, gun_once=f_gun_once, img=gorsel_url, puan=f_puan, bin=f_bin,
                        de=ek_de, in_=ek_in)
     # fiyat alınan siteler, teklif sayısına göre (metinlerde ve karşılaştırmada kullanılır)
     plat_say = {}
@@ -638,7 +683,9 @@ def main():
     site_listesi = (", ".join(platformlar[:-1]) + " ve " + platformlar[-1]) if len(platformlar) > 1 else "".join(platformlar)
     env.globals.update(cfg=cfg, demo=cfg["demo"], today=today, year=today.year,
                        explicit=args.preview, aktif=aktif, spec_deger=spec_deger,
-                       platformlar=platformlar, site_listesi=site_listesi)
+                       platformlar=platformlar, site_listesi=site_listesi, min_tipik=MIN_TIPIK,
+                       son_kontrol=max((o["son_kontrol"] for p in plist for o in p["gecerli_teklifler"]), default=today),
+                       surum=surum)
 
     pages = []  # sitemap için
 
@@ -646,7 +693,8 @@ def main():
         depth = 0 if rel_dir == "" else len(Path(rel_dir).parts)
         root, link = make_link(depth, args.preview)
         if tpl == "404.html" and not args.preview:  # 404 her yoldan açılabilir: mutlak yol
-            root, link = "/", (lambda path="": "/" + path)
+            kok = urlparse(cfg["base_url"]).path.rstrip("/") + "/"
+            root, link = kok, (lambda path="": kok + path)
         html = env.get_template(tpl).render(root=root, link=link, **ctx)
         target = out / rel_dir / "index.html" if tpl != "404.html" else out / "404.html"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -655,21 +703,37 @@ def main():
             pages.append(rel_dir + ("/" if rel_dir else ""))
 
     # ana sayfa
-    # vitrindeki fiş: iki platformda da satılan, bol teklifli ve teklifleri en çok ayrışan model
-    adaylar = sorted([p for p in plist if p["satici_sayisi"] >= 6 and len(p["platformlar"]) >= 2],
-                     key=lambda p: -(p["fark_tl"] or 0))
-    fis = adaylar[0] if adaylar else next((p for p in plist if p["satici_sayisi"] >= 2), None)
-    farkli = sorted([p for p in plist if p["fark_pct"] is not None], key=lambda p: -p["fark_pct"])[:6]
-    # vitrin: her kategoriden en çok satıcısı olan model (fotoğraflı olanlar önce)
-    vitrin = []
-    for k in cfg["categories"]:
-        aday = [p for p in plist if p["kategori"] == k and p["best"]]
-        if aday:
-            vitrin.append(max(aday, key=lambda p: (bool(p.get("gorsel")), p["satici_sayisi"])))
-    dusenler = sorted([p for p in plist if p["dusus_pct"]], key=lambda p: -p["dusus_pct"])[:5]
-    # son kontrole göre en çok ucuzlayanlar (fiyat geçmişi 30 güne ulaşana kadar asıl "düşenler" listesi bu)
-    ucuzlayan = sorted([p for p in plist if p["degisim"] and p["degisim"]["pct"] <= -cfg["drop_min_pct"]],
-                       key=lambda p: p["degisim"]["pct"])[:6]
+    def cesitli(liste, n, kat_basi=2):
+        """Listenin başından n ürün; aynı kategoriden en çok kat_basi tane."""
+        say, cikti = {}, []
+        for p in liste:
+            if say.get(p["kategori"], 0) < kat_basi:
+                say[p["kategori"]] = say.get(p["kategori"], 0) + 1
+                cikti.append(p)
+        return cikti[:n]
+
+    # vitrindeki fiş: en ucuz satıcının puanı düşük, az farkla puanı yüksek satıcı var
+    adaylar = [p for p in plist if p["oneri"] and p["satici_sayisi"] >= 6 and p["best"]["satici"]["puan"]
+               and p["best"]["satici"]["puan"] < 8.5 and p["oneri"]["satici"]["puan"]
+               and 0.002 <= p["oneri_farki"] / p["best"]["toplam"] <= 0.03]
+    fis = max(adaylar, key=lambda p: p["puan_adet"], default=None)
+    # gerçekten ucuz: puanı yüksek satıcıda, diğer satıcıların normal fiyatının en az %10 altında
+    ucuzlar = sorted([p for p in plist if p["ucuzluk"] and p["ucuzluk"] >= 10 and p["satici_sayisi"] >= 5],
+                     key=lambda p: -p["ucuzluk"] * min(p["puan_adet"], 400) ** 0.25)
+    ucuzlar = cesitli(ucuzlar, 10)
+    # etiketteki indirim testi: "%10 ve üstü indirim" yazan ilanlar diğer satıcılardan gerçekten ucuz mu
+    iddia = [(p, o) for p in plist for o in p["iddialar"]]
+    bos_iddia = [(p, o) for p, o in iddia if o["gercek"] < 1]
+    test = {"sayi": len(iddia), "bos": len(bos_iddia),
+            "ornek": cesitli([p | {"iddia": o} for p, o in sorted(
+                [x for x in bos_iddia if x[0]["satici_sayisi"] >= 6 and x[0]["puan_adet"] >= 50],
+                key=lambda x: -(x[1]["etiket"] - x[1]["gercek"]))], 4, 1)}
+    # son kontrole göre ucuzlayanlar
+    # önceki kontrolde tek satıcı görülmüşse "düştü" demek yanıltıcı olur: iki kontrolde de en az 3 satıcı ara
+    ucuzlayan = cesitli(sorted([p for p in plist if p["degisim"] and -45 <= p["degisim"]["pct"] <= -cfg["drop_min_pct"]
+                                and p["degisim"]["satici"] >= 3
+                                and p["satici_sayisi"] >= 3 and p["oneri"]],
+                               key=lambda p: p["degisim"]["pct"] * min(p["puan_adet"], 400) ** 0.25), 5, 1)
     # platform skor tablosu
     kiyas = [p for p in plist if p["platform_kiyas"]]
     skor = {}
@@ -684,15 +748,16 @@ def main():
         "satici": len({o["satici"]["id"] for o in tum_gecerli}),
         "son": max((o["son_kontrol"] for o in tum_gecerli), default=today),
         "kiyas": len(kiyas), "skor": skor,
-        "resmi_degil": sum(1 for p in plist if p["resmi_fark"]),
+        "onceki": max((p["degisim"]["tarih"] for p in ucuzlayan), default=None),
     }
-    render("home.html", "", title=None, description=cfg["tagline"], fis=fis, farkli=farkli, vitrin=vitrin,
-           dusenler=dusenler, ucuzlayan=ucuzlayan, ist=istatistik, canonical=cfg["base_url"] + "/")
+    render("home.html", "", title=None, description=cfg["tagline"], fis=fis, ucuzlar=ucuzlar, test=test,
+           ucuzlayan=ucuzlayan, ist=istatistik, canonical=cfg["base_url"] + "/")
 
     # kategori sayfaları
     for a in aktif:
         render("category.html", a["key"], title=a["kat"]["baslik"], description=a["kat"]["aciklama"],
-               kat=a["kat"], kat_key=a["key"], urunler=a["urunler"], maks_fark=a["maks_fark"] or 1,
+               kat=a["kat"], kat_key=a["key"], markalar=a["markalar"],
+               urunler=sorted(a["urunler"], key=lambda p: (not p["best"], -p["puan_adet"], -p["satici_sayisi"])),
                canonical=f'{cfg["base_url"]}/{a["key"]}/')
 
     # ürün sayfaları
@@ -711,9 +776,13 @@ def main():
                 "offers": {"@type": "AggregateOffer", "priceCurrency": "TRY",
                            "lowPrice": round(gec[0]["toplam"]), "highPrice": round(gec[-1]["toplam"]),
                            "offerCount": len(gec)},
+                **({"image": p["gorsel"]} if p["gorsel"] else {}),
             }, ensure_ascii=False).replace("</", "<\\/")
-        desc = (f'{p["ad"]} için {p["satici_sayisi"]} teklif, kargo dahil en düşük {f_tl(p["best"]["toplam"])}.'
-                if p["best"] else f'{p["ad"]} için güncel teklif yok.')
+        if p["best"]:
+            desc = f'{p["ad"]} fiyatı {p["satici_sayisi"]} satıcıda karşılaştırıldı. Kargo dahil en ucuzu {f_tl(p["best"]["toplam"])}'
+            desc += f', puanı yüksek satıcıda {f_tl(p["oneri"]["toplam"])}.' if p["oneri"] and p["oneri_farki"] >= 1 else "."
+        else:
+            desc = f'{p["ad"]} şu an stokta yok.'
         render("product.html", p["path"].rstrip("/"), title=f'{p["ad"]} fiyatı', description=desc, p=p,
                kat=kat, kat_key=p["kategori"], benzer=benzer[:3],
                ld=Markup(ld) if ld else None, canonical=f'{cfg["base_url"]}/{p["path"]}')
@@ -725,7 +794,7 @@ def main():
            description="Takibe aldığın modellerin fiyatı, eklediğin günden bu yana nasıl değişti.",
            canonical=cfg["base_url"] + "/takip/", noindex=True)
     render("about.html", "nasil-calisiyoruz", title="Nasıl çalışıyoruz",
-           description="Toplam maliyet, garanti ve fiyat tazeliği nasıl hesaplanıyor.",
+           description="Önerimizi nasıl seçiyoruz, indirim testini nasıl yapıyoruz, fiyatlar nereden geliyor.",
            canonical=cfg["base_url"] + "/nasil-calisiyoruz/")
     render("404.html", "", title="Sayfa bulunamadı", description="")
 
@@ -742,16 +811,19 @@ def main():
             "id": p["id"], "ad": p["ad"], "marka": p["marka"], "kategori": p["kategori"], "path": p["path"],
             "specs": p["specs"], "img": gorsel_url(p["gorsel"], 160),
             "best": round(p["best"]["toplam"]) if p["best"] else None,
-            "kargo_haric": bool(p["best"] and p["best"]["kargo_bilinmiyor"]),
-            "best_guvenilir": round(p["best_guvenilir"]["toplam"]) if p["best_guvenilir"] else None,
+            "oneri": round(p["oneri"]["toplam"]) if p["oneri"] else None,
             "plat": {k: round(o["toplam"]) for k, o in p["platform_en"].items()},
-            "best_resmi": round(p["best_resmi"]["toplam"]) if p["best_resmi"] else None,
             "sellers": p["satici_sayisi"],
+            "puan": round(p["puan"], 1) if p["puan"] else None, "adet": p["puan_adet"],
             "deger": round(p["deger"], 1) if p["deger"] else None,
         } for p in plist],
     }
-    (out / "assets" / "data.js").write_text(
-        "window.UCUZ=" + json.dumps(js, ensure_ascii=False) + ";", encoding="utf-8")
+    sikis = {"ensure_ascii": False, "separators": (",", ":")}
+    (out / "assets" / "data.js").write_text("window.UCUZ=" + json.dumps(js, **sikis) + ";", encoding="utf-8")
+    ara = {"kat": {a["key"]: [a["kat"]["ad"], a["kat"]["ikon"]] for a in aktif},
+           "u": [[p["ad"], p["kategori"], p["path"], round(p["best"]["toplam"]) if p["best"] else 0,
+                  gorsel_url(p["gorsel"], 80), p["puan_adet"]] for p in plist]}
+    (out / "assets" / "ara.js").write_text("window.ARA=" + json.dumps(ara, **sikis) + ";", encoding="utf-8")
 
     # sitemap + robots
     base = cfg["base_url"].rstrip("/")
@@ -762,8 +834,7 @@ def main():
     robots = ("User-agent: *\nDisallow: /\n" if cfg["demo"]
               else f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     (out / "robots.txt").write_text(robots, encoding="utf-8")
-    if not args.preview and not cfg["demo"]:  # GitHub Pages özel alan adı
-        from urllib.parse import urlparse
+    if not args.preview and not cfg["demo"] and not urlparse(base).hostname.endswith("github.io"):  # GitHub Pages özel alan adı
         (out / "CNAME").write_text(urlparse(base).hostname + "\n", encoding="utf-8")
 
     n_best = sum(1 for p in plist if p["best"])

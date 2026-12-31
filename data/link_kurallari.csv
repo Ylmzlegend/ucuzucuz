@@ -1,0 +1,25 @@
+﻿urun_id,desen,hedef,neden
+P44,^(?!.*thermochef xl),,"XL olmayan 3,5 L model"
+P71,1000 air,,Delta 3 1000 Air ayrı model
+P86,\blite\b,,Redmi Watch 6 Lite ayrı model
+P90,\banc\b|aktif gurultu|mxp93,P2369,AirPods 4 ANC ayrı model
+P99,freeclip 2,P2368,FreeClip 2 ayrı model
+P166,ok0049,,Közde modeli
+P1063,2502h,P1060,2502H ayrı model
+P1091,easy chefry,P2370,Easy Chefry ayrı model
+P1199,ovdss03x,P1201,OVDSS03X ayrı model
+P1219,xc8057,P1212,XC8057 ayrı model
+P1349,powerlite,,PowerLite ayrı model
+P1654,1008wh,,Düşük kapasiteli sürüm
+P1695,^(?!.*su (alma )?hazneli),,"Hüp, Közde ve Köz Sütlü ayrı modeller"
+P1741,a860 06,P1720,Renk koduyla ayrı ürün
+P1741,a860 07,P1719,Renk koduyla ayrı ürün
+P1741,a860 09,P1725,Renk koduyla ayrı ürün
+P1741,a860 15,P1727,Renk koduyla ayrı ürün
+P1741,a860 17,P1743,Renk koduyla ayrı ürün
+P1741,a860 18,P1740,Renk koduyla ayrı ürün
+P1845,.,P1844,Aynı ürün iki kez
+P1859,kaave mono,P1858,Kaave Mono ayrı model
+P1859,kaave trio,,Kaave Trio ayrı model
+P1912,7316k,,"Kablosuz cezve, ayrı ürün"
+P2010,f930,P2011,F930 ayrı model

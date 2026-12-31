@@ -4,41 +4,55 @@
 <section class="sayfa-baslik">
   <div class="wrap">
     <h1>{{ kat.ad }}</h1>
-    <p class="lead">{{ urunler|length }} model. Fiyatlar kargo dahil, en ucuz satıcıya göre.</p>
+    <p class="lead"><span data-count aria-live="polite">{{ urunler|length }} model</span>. Karttaki fiyat, kargo dahil en ucuz satıcının fiyatı.</p>
   </div>
 </section>
 
 <section class="bolum bolum-ilk">
   <div class="wrap">
     <form class="filtre" data-filters onsubmit="return false">
-      <label class="alan alan-ara"><span class="sr">Bu kategoride ara</span>
-        <input type="search" name="q" placeholder="Marka veya model" autocomplete="off">
-      </label>
-      <label class="alan"><span class="sr">Sırala</span>
-        <select name="sort">
-          <option value="satici">En çok satıcı</option>
-          <option value="fiyat">Ucuzdan pahalıya</option>
-          <option value="pahali">Pahalıdan ucuza</option>
-          {% for o in kat.ozellikler if o.tip == 'sayi' and o.iyi %}
-          <option value="sp:{{ o.key }}:{{ o.iyi }}">{{ o.ad }}: {{ 'en yüksek' if o.iyi == 'max' else 'en düşük' }}</option>
-          {% endfor %}
-        </select>
-      </label>
+      <div class="filtre-ust">
+        <label class="alan alan-ara"><span class="sr">Bu kategoride ara</span>
+          <input type="search" name="q" placeholder="Model ara" autocomplete="off">
+        </label>
+        <label class="alan"><span class="sr">Marka</span>
+          <select name="marka">
+            <option value="">Bütün markalar</option>
+            {% for ad, n in markalar %}<option value="{{ ad }}">{{ ad }} ({{ n }})</option>{% endfor %}
+          </select>
+        </label>
+        <label class="alan"><span class="sr">Sırala</span>
+          <select name="sort">
+            <option value="pop">En çok değerlendirilen</option>
+            <option value="fiyat">Ucuzdan pahalıya</option>
+            <option value="pahali">Pahalıdan ucuza</option>
+            <option value="ucuzluk">Diğer satıcılara göre en ucuz</option>
+            <option value="satici">En çok satıcı</option>
+            {% for o in kat.ozellikler if o.tip == 'sayi' and o.iyi %}
+            <option value="sp:{{ o.key }}:{{ o.iyi }}">{{ o.ad }}: {{ 'en yüksek' if o.iyi == 'max' else 'en düşük' }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <div class="alan alan-fiyat" role="group" aria-label="Fiyat aralığı">
+          <input type="number" name="enaz" inputmode="numeric" min="0" step="100" placeholder="En az TL" aria-label="En az fiyat">
+          <input type="number" name="encok" inputmode="numeric" min="0" step="100" placeholder="En çok TL" aria-label="En çok fiyat">
+        </div>
+      </div>
       <fieldset class="secenekler cipli">
         <legend class="sr">Süz</legend>
         {% for f in kat.filtreler %}
         <label><input type="checkbox" data-fkey="{{ f.key }}" data-op="{{ f.op }}" data-val="{{ f.deger }}"> {{ f.ad }}</label>
         {% endfor %}
-        <label><input type="checkbox" name="guv"> {{ cfg.guvenilir_puan|puan }}+ puanlı satıcı</label>
+        <label><input type="checkbox" name="guv"> Puanı yüksek satıcısı var</label>
+        <button type="button" class="temizle" data-temizle hidden>Seçimleri temizle</button>
       </fieldset>
     </form>
 
-    <p class="sayac sr" data-count aria-live="polite">{{ urunler|length }} model</p>
     <ul class="ukart-izgara" data-list>
       {% for p in urunler %}{{ kart(p, kat) }}{% endfor %}
     </ul>
     <p class="daha" data-more-wrap hidden><button type="button" class="btn btn-ikinci" data-more>Daha fazla göster</button></p>
-    <p class="bos" data-empty hidden>Bu seçimle eşleşen model yok.</p>
+    <p class="bos" data-empty hidden>Bu seçimle eşleşen model yok. Bir süzgeci kaldırmayı dene.</p>
     {% set iddialar = kat.ozellikler|selectattr('iddia')|map(attribute='ad')|list %}
     {% if iddialar %}
     <p class="dipnot">{{ iddialar|join(', ') }} üreticinin verdiği değerdir.</p>

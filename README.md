@@ -1,6 +1,6 @@
 # ucuzucuz
 
-E-bisiklet, e-scooter, robot ve dikey süpürge, airfryer, Türk kahvesi ve espresso makinesi, televizyon, güç istasyonu, akıllı saat ve kablosuz kulaklık tekliflerini Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM genelinde karşılaştıran statik site (10 kategori, 1.612 model).
+E-bisiklet, e-scooter, robot ve dikey süpürge, airfryer, Türk kahvesi ve espresso makinesi, televizyon, güç istasyonu, akıllı saat ve kablosuz kulaklık tekliflerini Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM genelinde karşılaştıran statik site (10 kategori, yaklaşık 1.600 model).
 Her teklifte toplam tutar, kargo, satıcı puanı ve son kontrol tarihi yazar. Sunucu ve veritabanı gerekmez.
 
 ## Klasörler
@@ -9,7 +9,8 @@ Her teklifte toplam tutar, kargo, satıcı puanı ve son kontrol tarihi yazar. S
 | `data/kaynak/YYYY-AA-GG.json` | O gün mağaza sayfalarından toplanan ham fiyatlar (kaynak kaydı) |
 | `data/urunler/<kategori>.csv` | Ürünler ve özellikleri (Excel'de açılır) |
 | `data/offers.csv`, `data/sellers.csv` | Teklifler ve satıcılar |
-| `data/price_history.csv` | Fiyat geçmişi; elle dokunma |
+| `data/fiyat_gecmisi.csv` | Ürünün her kontrol günündeki en düşük fiyatı, önerilen satıcının fiyatı, satıcı sayısı; elle dokunma |
+| `data/puanlar.csv` | Ürünü alanların Trendyol ve Hepsiburada'daki puanı ve kişi sayısı |
 | `config.json` | Kategoriler, özellikler, filtreler, metinler |
 | `build.py` | Siteyi `dist/` klasörüne üretir |
 | `tools/` | Veri aktarma ve fiyat güncelleme araçları |
@@ -28,20 +29,20 @@ Python 3 kur (python.org), sonra proje klasöründe:
 2. Depo sayfasında "uploading an existing file"a tıkla, bu klasörün içindekileri sürükle. `dist` klasörünü yükleme. Gizli `.github` klasörünün de yüklendiğini kontrol et. Yüklenmediyse GitHub Desktop uygulamasıyla yükle.
 3. Depoda Settings → Pages → Source: "GitHub Actions" seç.
 4. Actions sekmesinde "Siteyi yayınla" çalışır, birkaç dakika sonra site `kullaniciadin.github.io/ucuzucuz` adresinde açılır.
-5. Alan adı: Settings → Pages → Custom domain alanına `ucuzucuz.com` yaz. Alan adını aldığın firmanın DNS panelinde GitHub'ın gösterdiği kayıtları ekle (A kayıtları ve `www` için CNAME). "Enforce HTTPS"i işaretle.
+5. Alan adı: `config.json` içindeki `base_url` satırını yeni adresle değiştir (sitenin gerçek adresi neyse o yazmalı). Sonra Settings → Pages → Custom domain alanına `ucuzucuz.com` yaz. Alan adını aldığın firmanın DNS panelinde GitHub'ın gösterdiği kayıtları ekle (A kayıtları ve `www` için CNAME). "Enforce HTTPS"i işaretle.
 
 Bundan sonra depoya her yeni dosya yüklediğinde site kendiliğinden yeniden yayınlanır.
 
 ## Fiyatları güncel tutmak
 Büyük mağazalar sunuculardan gelen otomatik istekleri engelliyor. Bu yüzden fiyatlar bir tarayıcı üzerinden okunuyor:
 
-- **Claude ile (önerilen):** Claude masaüstü uygulaması açıkken Claude'a "ucuzucuz fiyatlarını güncelle" de. Claude `data/kaynak/modeller.json` listesindeki modellerin Trendyol ve Hepsiburada sayfalarını, ayrıca n11, MediaMarkt, Teknosa, Vatan ve PttAVM'deki ilanlarını tarayıcıda okuyup ham veriyi `data/kaynak/ham/` klasörüne yazar (`ty_`, `hb_`, `ek_` dosyaları; diğer siteler `tools/ek_siteler/` ile eşleştirilir), sonra:
+- **Claude ile (önerilen):** Claude masaüstü uygulaması açıkken Claude'a "ucuzucuz fiyatlarını güncelle" de. Yaptığı iş:
+  1. Her mağazanın `/robots.txt` sayfasını tarayıcıda açar, `tools/tarayici/topla.js` dosyasını çalıştırır. Betik `offers.csv` içindeki bütün linkleri sırayla açar; fiyatı, stoku, satıcı puanını, ürün puanını okur, kapanmış linkleri işaretler. Mağaza "dur" derse (403, 429) durur, zorlamaz.
+  2. Sonuçları bir klasöre `<site>.json` olarak kaydeder.
+  3. `python tools/fiyat_yenile.py KLASOR YYYY-AA-GG` teklifleri, satıcıları, ürün puanlarını ve fiyat geçmişini günceller; ölü linkleri siler.
+  4. `python build.py --preview` ile kontrol eder, `data/` değişikliklerini GitHub'a gönderir. Site kendiliğinden güncellenir.
 
-      python tools/build_snapshot.py YYYY-AA-GG
-      python tools/import_snapshot.py data/kaynak/YYYY-AA-GG.json
-      python build.py --preview
-
-  Değişen `data/` dosyalarını GitHub'a yükle; site kendiliğinden güncellenir.
+  Yeni model eklemek için eski yol da duruyor: `tools/build_snapshot.py` ve `tools/import_snapshot.py`.
 - **Elle, tek teklif:**
 
       python tools/set_price.py P07-TY-aldimgitti 17199
@@ -61,8 +62,15 @@ Büyük mağazalar sunuculardan gelen otomatik istekleri engelliyor. Bu yüzden 
   Bir sonraki güncellemede fotoğrafı ve teklifleri kendiliğinden gelir. Hepsiburada'da aynı ürünün farklı renk ilanları ayrı ayrı okunur; set ürünler ve aksesuarlar fiyat kuralıyla elenir.
 - **Kategori:** `config.json` → `categories` içine bir blok ekle (`ozellikler`, `filtreler`, isteğe bağlı `deger`), sonra `data/urunler/<anahtar>.csv` dosyasını aynı sütun adlarıyla oluştur. Ürünü olmayan kategori sitede görünmez. Telefon, dizüstü ve konsol tanımları hazır, yalnızca ürün bekliyor.
 
+## Bizi farklı yapan üç şey
+- **Önerimiz:** satıcı puanı `guvenilir_puan` (9,0) ve üstü olanlar ile sitelerin kendi satışı içinde kargo dahil en ucuzu. Daha ucuzu varsa puanıyla birlikte ayrıca gösterilir.
+- **Etiketteki indirim testi:** ilanda en az %10 indirim yazıyorsa fiyat, aynı ürünü satan diğer satıcıların ortanca fiyatıyla karşılaştırılır (en az 4 satıcı gerekir).
+- **Ürün puanı:** yalnızca satın alanların puan verebildiği Trendyol ve Hepsiburada'dan alınır, iki site ayrı ayrı yazılır. Arama motoru verisine (JSON-LD) puan eklenmez; başka sitenin puanını kendi puanımız gibi göstermeyiz.
+
+Sıralama ölçütü, sıralamanın olduğu yerde yazar (Reklam Yönetmeliği 28/A). Para karşılığı üst sıra yok; olursa "reklam" diye etiketlenmesi gerekir.
+
 ## Veri kuralları
-- Trendyol'da "Kargo Bedava" ilanlarda kargo 0 yazılır. Kargo net değilse alan boş kalır, sitede "Belirtilmemiş" yazar ve toplam tutara eklenmez.
+- Trendyol'da "Kargo Bedava" ilanlarda kargo 0 yazılır. Kargo net değilse alan boş kalır, sitede "+ kargo olabilir" yazar ve toplam tutara eklenmez.
 - Hepsiburada'daki sepette indirimli fiyat herkese uygulandığı için o fiyat kullanılır. Premium üyelere özel fiyat kullanılmaz. Hepsiburada ilanında ücretsiz kargo yazmıyorsa kargo "Belirtilmemiş" kalır.
 - Hepsiburada'da ürün sayfasındaki diğer satıcılar da alınır (en ucuz 8 tanesi); satıcı bağlantısı `?magaza=` ile o satıcıyı açar.
 - Yeni siteler: n11 ve MediaMarkt'ta arama sayfası, Teknosa, Vatan ve PttAVM'de marka + kategori sayfaları okunur (bu sitelerin robots.txt kuralları arama sayfasına izin vermiyor). İlan başlığı modelin desenine uymalı; aksesuar, yedek batarya, set, vitrin ve yenilenmiş ilanlar alınmaz. Teknosa'da barkod tutarsa desene bakılmaz. PttAVM'de satıcı adı ürün sayfasından okunur.

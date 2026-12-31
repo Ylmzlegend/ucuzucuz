@@ -1,9 +1,8 @@
 {
   "site_name": "ucuzucuz",
-  "tagline": "E-bisiklet, robot süpürge, airfryer, kahve makinesi, televizyon ve daha fazlasının fiyatlarını Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM genelinde kargo dahil karşılaştır.",
-  "base_url": "https://ucuzucuz.com",
+  "tagline": "Aynı ürünü 7 alışveriş sitesinde kargo dahil karşılaştırır, puanı yüksek satıcılar içinde en ucuzunu önerir. E-bisiklet, robot süpürge, airfryer, kahve makinesi, televizyon ve daha fazlası.",
+  "base_url": "https://ylmzlegend.github.io/ucuzucuz",
   "demo": false,
-  "web_fonts": true,
   "gorseller": true,
   "guvenilir_puan": 9.0,
   "fresh_days": 1,
@@ -14,7 +13,7 @@
   "drop_min_pct": 3,
   "iletisim": "",
   "veri_notu": "Fiyatlar Trendyol, Hepsiburada, n11, MediaMarkt, Teknosa, Vatan ve PttAVM sayfalarından, bir kişinin tarayıcıda göreceği haliyle okunuyor; her teklifin yanında kontrol tarihi yazıyor. Hepsiburada'da sepette uygulanan ve herkese açık indirimler fiyata yansıtılır; yalnızca Premium üyelere özel indirimleri hesaba katmıyoruz. Kargo ücreti ilanda net değilse \"Belirtilmemiş\" yazıyor ve toplam fiyata eklenmiyor. Satıcı puanı, satıcının kendi platformundaki puanıdır. Ürün fotoğrafları satıcı ilanlarından gösterilir. Satıcılar fiyat listesini bize doğrudan da iletebilir.",
-  "gelir_notu": "ucuzucuz şu an satıcılardan ücret almıyor.",
+  "gelir_notu": "Şu an hiçbir satıcıdan ya da siteden para almıyoruz. İleride bağlantılardan komisyon alırsak bunu burada ve bağlantıların yanında açıkça yazarız; öneri ve sıralama değişmez.",
   "garanti_tipleri": {
     "resmi_uretici": "Resmi garanti",
     "ithalatci": "İthalatçı garantisi",
@@ -712,5 +711,6 @@
         }
       ]
     }
-  }
+  },
+  "link_rel": "nofollow noopener noreferrer"
 }

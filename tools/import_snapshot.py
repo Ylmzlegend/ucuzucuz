@@ -8,7 +8,7 @@ Kullanım:
 - Ürün dosyaları (data/urunler/<kategori>.csv) anlık görüntüdeki ürünlerle yeniden yazılır.
 - offers.csv ve sellers.csv yeniden yazılır; teklif kimlikleri (ürün + platform + satıcı) sabittir,
   böylece aynı teklifin fiyat geçmişi birikir.
-- price_history.csv'ye o günün fiyatları eklenir (eski kayıtlar korunur).
+- fiyat_gecmisi.csv'ye o günün ürün başına en düşük fiyatı eklenir (eski kayıtlar korunur).
 
 Anlık görüntü biçimi: her teklif
   [platform (TY/HB/N11/MM/TK/VT/PT), satıcı, fiyat, kargo (0 = ücretsiz, null = bilinmiyor), garanti_tipi, garanti_ay, yol, not,
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from build import DATA, ROOT, URUNLER, read_table, slugify, write_table  # noqa: E402
+from build import DATA, ROOT, TEKLIF_SUTUN, URUNLER, gecmise_yaz, slugify, write_table  # noqa: E402
 
 PLATFORMLAR = {
     "TY": ("Trendyol", "https://www.trendyol.com"),
@@ -69,7 +69,7 @@ def main():
         write_table(URUNLER / f"{kat}.csv", ["id", "marka", "model"] + keys + ["gtin", "gorsel", "aciklama"], rows)
 
     # satıcılar ve teklifler
-    sellers, offers, hist_new = {}, [], []
+    sellers, offers = {}, []
     for u in snap["urunler"]:
         for t in u["teklifler"]:
             plat, ad, fiyat, kargo, gt, ay, yol, notu = t[:8]
@@ -90,19 +90,11 @@ def main():
                 "fiyat_tl": f"{fiyat:g}", "kargo_tl": "" if kargo is None else f"{kargo:g}",
                 "garanti_tipi": gt, "garanti_ay": ay or "", "stok": stok, "son_kontrol": kontrol, "not": notu,
             })
-            if stok:
-                hist_new.append({"offer_id": oid, "tarih": kontrol,
-                                 "toplam_tl": f"{fiyat + (kargo or 0):g}"})
 
     write_table(DATA / "sellers.csv", ["id", "ad", "tip", "platform", "puan", "web"], list(sellers.values()))
-    write_table(DATA / "offers.csv", ["id", "urun_id", "satici_id", "url", "fiyat_tl", "kargo_tl", "garanti_tipi",
-                                      "garanti_ay", "stok", "son_kontrol", "not"], offers)
+    write_table(DATA / "offers.csv", TEKLIF_SUTUN, offers)
 
-    hpath = DATA / "price_history.csv"
-    old = read_table(hpath)[1] if hpath.exists() else []
-    yeni = {(n["offer_id"], n["tarih"]) for n in hist_new}
-    keep = [h for h in old if (h["offer_id"], h["tarih"]) not in yeni]
-    write_table(hpath, ["offer_id", "tarih", "toplam_tl"], keep + hist_new)
+    gecmise_yaz(tarih)
 
     print(f"{len(snap['urunler'])} ürün, {len(offers)} teklif, {len(sellers)} satıcı aktarıldı ({tarih}).")
 

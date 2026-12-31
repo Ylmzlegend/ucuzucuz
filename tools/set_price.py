@@ -17,7 +17,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from build import DATA, read_table, write_table  # noqa: E402
+from build import DATA, read_table, write_table, gecmise_yaz  # noqa: E402
 
 
 def main():
@@ -55,15 +55,8 @@ def main():
     yeni = float(row["fiyat_tl"]) + float(row["kargo_tl"] or 0)
     write_table(DATA / "offers.csv", cols, rows, delim)
 
-    hcols, hrows, hdelim = read_table(DATA / "price_history.csv")
-    var = [h for h in hrows if h["offer_id"] == a.teklif_id]
-    if yeni != eski or not var:
-        hrows = [h for h in hrows if not (h["offer_id"] == a.teklif_id and h["tarih"] == tarih.isoformat())]
-        hrows.append({"offer_id": a.teklif_id, "tarih": tarih.isoformat(), "toplam_tl": f"{yeni:g}"})
-        write_table(DATA / "price_history.csv", hcols or ["offer_id", "tarih", "toplam_tl"], hrows, hdelim)
-        print(f"{a.teklif_id}: toplam {eski:,.0f} → {yeni:,.0f} TL, geçmişe yazıldı.")
-    else:
-        print(f"{a.teklif_id}: toplam {yeni:,.0f} TL aynı; kontrol tarihi {tarih.isoformat()} yapıldı.")
+    gecmise_yaz(tarih.isoformat())
+    print(f"{a.teklif_id}: toplam {eski:,.0f} → {yeni:,.0f} TL, kontrol tarihi {tarih.isoformat()}.")
 
 
 if __name__ == "__main__":

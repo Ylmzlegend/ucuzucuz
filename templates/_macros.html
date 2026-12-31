@@ -9,43 +9,26 @@
 
 {% macro puan(o) %}{% if o.satici.puan %}<span class="puan{{ ' puan-iyi' if o.satici.puan >= cfg.guvenilir_puan }}" title="{{ o.satici.platform }} satıcı puanı, 10 üzerinden">{{ o.satici.puan|puan }}</span>{% endif %}{% endmacro %}
 
-{% macro degisim(p) %}<p class="degisim {{ 'degisim-dus' if p.degisim.fark < 0 else 'degisim-art' }}" title="Önceki kontrol: {{ p.degisim.tarih|tarih }}, en düşük {{ p.degisim.onceki|tl }}">Önceki kontrole göre {{ '−' if p.degisim.fark < 0 else '+' }}{{ p.degisim.fark|abs|tl }}</p>{% endmacro %}
+{# satıcının adı ve sitesi: sitenin kendi satışıysa adı iki kez yazma #}
+{% macro satici(o) %}<span class="satici-ad"><strong>{{ o.satici.ad }}</strong> {{ puan(o) }}</span><span class="sat-tip">{% if o.kendi %}{{ o.satici.platform|in_ }} kendi satışı{% else %}{{ o.satici.platform }}{% endif %}</span>{% endmacro %}
 
-{% macro garanti(o) %}
-<span class="rozet rozet-{{ o.garanti_tipi }}">{{ cfg.garanti_tipleri[o.garanti_tipi] }}{% if o.garanti_ay %}, {{ o.garanti_ay }} ay{% endif %}</span>
-{% endmacro %}
+{% macro kargo_yazi(o) %}{% if o.kargo is none %}+ kargo olabilir{% elif o.kargo %}{{ o.kargo|tl }} kargo dahil{% else %}Kargo ücretsiz{% endif %}{% endmacro %}
 
-{% macro garanti_kisa(o) %}{% if o.garanti_tipi == 'resmi_uretici' %}<span class="rozet rozet-resmi_uretici">Resmi garanti</span>{% else %}<span class="garanti-yok">Garanti yazmıyor</span>{% endif %}{% endmacro %}
+{# yıldız ve adet: "4,2 (1.602)" #}
+{% macro yildiz(p) %}<span class="yildiz" title="Trendyol ve Hepsiburada'da ürünü alanların puanı, 5 üzerinden"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L10 14.4l-5.1 2.8L6 11.6 1.8 7.7l5.7-.7z"/></svg><b>{{ p.puan|puan }}</b> <span class="muted">({{ p.puan_adet|bin }})</span></span>{% endmacro %}
 
-{% macro kontrol(o) %}
-<span class="kontrol kontrol-{{ o.kontrol_sinifi }}">{{ o.gun|gun_once }}</span>
-{% endmacro %}
+{% macro git_kisa(o) %}{% if demo %}<span class="btn btn-kucuk btn-pasif">Git</span>{% else %}<a class="btn btn-kucuk" href="{{ o.url }}" target="_blank" rel="{{ cfg.link_rel }}" aria-label="{{ o.satici.ad }}, {{ o.satici.platform|de }} aç">Satıcıya git</a>{% endif %}{% endmacro %}
 
-{% macro fark(p, maks) %}
-{% if p.fark_pct is not none %}
-<div class="fark">
-  <div class="fark-bar" aria-hidden="true"><span style="width: {{ [((p.fark_pct / maks) * 100) if maks else 0, 100]|min|round(1) }}%"></span></div>
-  <p class="fark-txt"><strong>{{ p.fark_tl|tl }}</strong> fark, en pahalı teklif %{{ p.fark_pct|round|int }} daha yüksek</p>
-</div>
-{% else %}
-<p class="fark-txt muted">{{ 'Tek teklif var, fark hesaplanamadı' if p.satici_sayisi == 1 else 'Güncel teklif yok' }}</p>
-{% endif %}
-{% endmacro %}
-
-{% macro kargo(o) %}{% if o.kargo is none %}Belirtilmemiş{% elif o.kargo %}{{ o.kargo|tl }}{% else %}Ücretsiz{% endif %}{% endmacro %}
-
-{% macro git_kisa(o) %}{% if demo %}<span class="btn btn-kucuk btn-pasif">Git</span>{% else %}<a class="btn btn-kucuk" href="{{ o.url }}" target="_blank" rel="nofollow noopener noreferrer" aria-label="{{ o.satici.ad }}, {{ o.satici.platform|de }} aç">Satıcıya git</a>{% endif %}{% endmacro %}
-
-{% macro git(o, cls="btn btn-kucuk") %}{% if demo %}<span class="{{ cls }} btn-pasif" title="Demo: gerçek bağlantı yok">Mağazaya git</span>{% else %}<a class="{{ cls }}" href="{{ o.url }}" target="_blank" rel="nofollow noopener noreferrer">{% if o.satici.platform %}{{ o.satici.platform|de }} aç{% else %}Mağazaya git{% endif %}</a>{% endif %}{% endmacro %}
+{% macro git(o, cls="btn btn-kucuk") %}{% if demo %}<span class="{{ cls }} btn-pasif" title="Demo: gerçek bağlantı yok">Mağazaya git</span>{% else %}<a class="{{ cls }}" href="{{ o.url }}" target="_blank" rel="{{ cfg.link_rel }}">{% if o.satici.platform %}{{ o.satici.platform|de }} aç{% else %}Mağazaya git{% endif %}</a>{% endif %}{% endmacro %}
 
 {# ürün kartı: kategori ızgarası ve ana sayfa #}
-{% macro kart(p, kat, cmp=true) %}
+{% macro kart(p, kat, cmp=true, ucuzluk=false) %}
 <li class="ukart" data-item
-    data-name="{{ p.ara }}" data-id="{{ p.id }}"
+    data-name="{{ p.ara }}" data-id="{{ p.id }}" data-marka="{{ p.marka }}"
     data-price="{{ p.best.toplam|round|int if p.best else '' }}"
-    data-sellers="{{ p.satici_sayisi }}"
-    data-resmi="{{ '1' if p.resmi_var else '0' }}"
-    data-guv="{{ '1' if p.best_guvenilir else '0' }}"
+    data-sellers="{{ p.satici_sayisi }}" data-pop="{{ p.puan_adet }}"
+    data-ucuzluk="{{ p.ucuzluk|round(1) if p.ucuzluk is not none else '' }}"
+    data-guv="{{ '1' if p.oneri else '0' }}"
     {% for o in kat.ozellikler if o.tip != 'metin' %}
     {% set v = p.specs[o.key] %}
     data-spec-{{ o.key }}="{{ '' if v is none else ((1 if v else 0) if o.tip == 'evet_hayir' else v) }}"
@@ -53,67 +36,15 @@
   <a class="ukart-link" href="{{ link(p.path) }}">
     {{ gorsel(p, 320, "ukart-foto") }}
     <span class="ukart-ad">{{ p.ad }}</span>
-    <span class="ukart-ozet">{{ p.ozet }}</span>
+    {% if p.puan %}{{ yildiz(p) }}{% else %}<span class="ukart-ozet">{{ p.ozet }}</span>{% endif %}
     {% if p.best %}
-    <span class="ukart-fiyat">{{ p.best.toplam|tl }}</span>
-    <span class="ukart-alt">{{ p.satici_sayisi }} satıcı{% if p.degisim and p.degisim.fark <= -1 %}<span class="ukart-dus">{{ p.degisim.fark|abs|tl }} düştü</span>{% endif %}</span>
+    <span class="ukart-fiyat">{{ (p.oneri if ucuzluk else p.best).toplam|tl }}</span>
+    <span class="ukart-alt">{{ p.satici_sayisi }} satıcı{% if ucuzluk %}<span class="ukart-dus">%{{ p.ucuzluk|round|int }} daha ucuz</span>{% elif p.degisim and p.degisim.pct <= -1 %}<span class="ukart-dus" title="{{ p.degisim.tarih|tarih }} tarihine göre">{{ p.degisim.fark|abs|tl }} düştü</span>{% endif %}</span>
     {% else %}
     <span class="ukart-fiyat ukart-yok">Stokta yok</span>
     <span class="ukart-alt">Şu an satan yok</span>
     {% endif %}
   </a>
   {% if cmp %}<label class="cmp"><input type="checkbox" data-cmp data-kat="{{ p.kategori }}" value="{{ p.id }}"> Karşılaştır</label>{% endif %}
-</li>
-{% endmacro %}
-
-{% macro satir(p, maks, kat) %}
-{% set degerli = kat.deger or kat.yasal %}
-<li class="satir{{ '' if degerli else ' satir-degersiz' }}" data-item
-    data-name="{{ p.ara }}" data-id="{{ p.id }}"
-    data-price="{{ p.best.toplam|round|int if p.best else '' }}"
-    data-deger="{{ p.deger|round(1) if p.deger else '' }}"
-    data-spread="{{ p.fark_pct|round(1) if p.fark_pct is not none else '' }}"
-    data-sellers="{{ p.satici_sayisi }}"
-    data-resmi="{{ '1' if p.resmi_var else '0' }}"
-    data-guv="{{ '1' if p.best_guvenilir else '0' }}"
-    {% for o in kat.ozellikler if o.tip != 'metin' %}
-    {% set v = p.specs[o.key] %}
-    data-spec-{{ o.key }}="{{ '' if v is none else ((1 if v else 0) if o.tip == 'evet_hayir' else v) }}"
-    {% endfor %}>
-  <a class="satir-foto" href="{{ link(p.path) }}" tabindex="-1" aria-hidden="true">{{ gorsel(p, 200) }}</a>
-  <div class="satir-ad">
-    <h3><a href="{{ link(p.path) }}">{{ p.ad }}</a></h3>
-    <p class="ozet">{{ p.ozet }}</p>
-    {% if p.degisim and p.degisim.fark|abs >= 1 %}
-    {{ degisim(p) }}
-    {% endif %}
-  </div>
-  {% if degerli %}
-  <div class="satir-deger">
-    {% if p.deger %}
-    <p><strong class="sayi">{{ p.deger|round(1)|num }} TL</strong> {{ kat.deger.etiket }}</p>
-    {% endif %}
-    {% if p.yasal_kisa %}
-    <p class="uyari-mini">{{ p.yasal_kisa }}</p>
-    {% endif %}
-  </div>
-  {% endif %}
-  <div class="satir-fark">{{ fark(p, maks) }}</div>
-  <div class="satir-fiyat">
-    {% if p.best %}
-    <p class="fiyat-buyuk">{{ p.best.toplam|tl }}</p>
-    <p class="fiyat-alt">{{ 'kargo hariç' if p.best.kargo_bilinmiyor else 'kargo dahil' }}, {{ p.satici_sayisi }} teklif</p>
-    {% if p.platform_kiyas and p.platform_kiyas.fark >= 1 %}
-    <p class="fiyat-alt fiyat-plat">En ucuz {{ p.platform_kiyas.ucuz|de }}</p>
-    {% endif %}
-    {% if p.resmi_fark %}
-    <p class="fiyat-alt">Resmi garantili en düşük: {{ p.best_resmi.toplam|tl }}</p>
-    {% endif %}
-    {% else %}
-    <p class="fiyat-buyuk muted">Güncel fiyat yok</p>
-    <p class="fiyat-alt">Teklifler eski veya stokta yok</p>
-    {% endif %}
-    <label class="cmp"><input type="checkbox" data-cmp data-kat="{{ p.kategori }}" value="{{ p.id }}"> Karşılaştır</label>
-  </div>
 </li>
 {% endmacro %}
