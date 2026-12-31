@@ -1,11 +1,11 @@
-# Her push'ta siteyi derleyip GitHub Pages'e yayınlar.
+# Her push'ta siteyi derler: GitHub Pages'e ve ucuzucuz.com hostingine (yayin dalındaki paket) gönderir.
 name: Siteyi yayınla
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -24,6 +24,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Hosting paketi
+        run: |
+          python build.py --adres https://ucuzucuz.com --out /tmp/natro
+          rm -f /tmp/natro/CNAME
+          echo "$GITHUB_SHA" > /tmp/natro/surum.txt
+          mkdir /tmp/paket && cp /tmp/natro/surum.txt /tmp/paket/
+          (cd /tmp/natro && zip -qr -X /tmp/paket/site.zip .)
+          cd /tmp/paket
+          git init -q -b yayin
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Paket $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" yayin
   yayinla:
     needs: derle
     runs-on: ubuntu-latest

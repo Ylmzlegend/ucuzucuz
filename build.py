@@ -626,9 +626,12 @@ def main():
     ap.add_argument("--preview", action="store_true", help="dosyadan açılabilir çıktı (index.html linkleri)")
     ap.add_argument("--today", help="YYYY-AA-GG (test için)")
     ap.add_argument("--out", default="dist")
+    ap.add_argument("--adres", help="sitenin adresi (config.json base_url yerine)")
     args = ap.parse_args()
 
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    if args.adres:
+        cfg["base_url"] = args.adres
     today = datetime.strptime(args.today, "%Y-%m-%d").date() if args.today else date.today()
     try:
         check_config(cfg)
