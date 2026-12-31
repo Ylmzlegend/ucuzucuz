@@ -80,9 +80,9 @@ window.ucuzTopla = (() => {
     'pttavm.com'(h, d) {
       const p = ld(d).find(x => x['@type'] === 'Product'); if (!p) return null;
       const a = p.offers || {}, r = a.shippingDetails?.shippingRate?.value;
-      const s = h.match(/\\"(?:merchantScore|sellerScore|shopScore|score)\\":\s*\\?"?([\d.]+)/);
+      const s = h.match(/merchantRating[^>]*>\s*([\d.,]+)\s*</);
       return { t: kisa(p.name, 110), g: Array.isArray(p.image) ? p.image[0] : p.image || '', p: p.aggregateRating?.reviewCount ? [+p.aggregateRating.ratingValue, +p.aggregateRating.reviewCount] : null,
-        o: a.price ? [[a.seller?.name || '', a.highPrice > a.price ? a.highPrice : null, a.price, r === 0 ? 0 : r ?? null, /InStock/.test(a.availability || '') ? 1 : 0, s ? +s[1] : null, '', '']] : [] };
+        o: a.price ? [[a.seller?.name || '', a.highPrice > a.price ? a.highPrice : null, a.price, r === 0 ? 0 : r ?? null, /InStock/.test(a.availability || '') ? 1 : 0, s ? +s[1].replace(',', '.') : null, '', '']] : [] };
     },
     'mediamarkt.com.tr'(h, d) {
       const x = ld(d).map(y => y.object || y).find(y => /Product/.test(y['@type'] || '') && y.offers); if (!x) return null;
@@ -127,11 +127,13 @@ window.ucuzTopla = (() => {
   }
 
   return {
-    async baslat({ dal = 'main', tarih, sinir = 0 }) {
+    async baslat({ dal = 'main', tarih, sinir = 0, yollar = null }) {
       S.anahtar = '__ucuz_' + tarih; S.dur = ''; S.bitti = false; S.k = 0;
       try { S.D = JSON.parse(localStorage.getItem(S.anahtar) || '{}'); } catch (e) { S.D = {}; }
-      const csv = await (await fetch(`https://raw.githubusercontent.com/Ylmzlegend/ucuzucuz/${dal}/data/offers.csv`)).text();
-      const yollar = csv.split('\n').map(l => (l.match(/https:\/\/www\.([a-z0-9.]+)(\/[^,"\r]*)/) || [])).filter(m => m[1] === host).map(m => m[2]);
+      if (!yollar) { // Teknosa dış adrese istek attırmıyor; orada yollar elle verilir
+        const csv = await (await fetch(`https://raw.githubusercontent.com/Ylmzlegend/ucuzucuz/${dal}/data/offers.csv`)).text();
+        yollar = csv.split('\n').map(l => (l.match(/https:\/\/www\.([a-z0-9.]+)(\/[^,"\r]*)/) || [])).filter(m => m[1] === host).map(m => m[2]);
+      }
       // n11'de adresteki ?magaza= hangi satıcının ilanı olduğunu belirler; diğerlerinde sayfa tektir
       S.liste = [...new Set(yollar.map(y => host === 'n11.com' ? y : y.split('?')[0]))];
       if (sinir) S.liste = S.liste.slice(0, sinir);
